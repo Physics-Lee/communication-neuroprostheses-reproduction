@@ -1,0 +1,39 @@
+1426 trials
+loading rescoring LM from .\20260710_Design_of_Large_Corpus\LLM\opt-6.7b (float16)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1129 05:39:30.771000 240724 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/516 [00:00<?, ?it/s]Loading weights:   0%|          | 2/516 [00:00<00:53,  9.62it/s]Loading weights:   3%|▎         | 16/516 [00:00<00:08, 61.80it/s]Loading weights:   6%|▌         | 31/516 [00:00<00:05, 88.25it/s]Loading weights:   9%|▊         | 44/516 [00:00<00:04, 99.82it/s]Loading weights:  12%|█▏        | 62/516 [00:00<00:03, 125.04it/s]Loading weights:  15%|█▍        | 76/516 [00:00<00:03, 126.17it/s]Loading weights:  17%|█▋        | 90/516 [00:00<00:03, 127.50it/s]Loading weights:  20%|██        | 104/516 [00:00<00:03, 117.43it/s]Loading weights:  23%|██▎       | 120/516 [00:01<00:03, 120.25it/s]Loading weights:  26%|██▋       | 136/516 [00:01<00:03, 124.13it/s]Loading weights:  29%|██▉       | 151/516 [00:01<00:02, 126.33it/s]Loading weights:  32%|███▏      | 167/516 [00:01<00:02, 131.46it/s]Loading weights:  36%|███▌      | 184/516 [00:01<00:02, 138.15it/s]Loading weights:  39%|███▉      | 200/516 [00:01<00:02, 134.22it/s]Loading weights:  42%|████▏     | 216/516 [00:01<00:02, 122.57it/s]Loading weights:  45%|████▍     | 232/516 [00:01<00:02, 119.79it/s]Loading weights:  48%|████▊     | 246/516 [00:02<00:02, 123.26it/s]Loading weights:  51%|█████     | 262/516 [00:02<00:02, 117.40it/s]Loading weights:  53%|█████▎    | 274/516 [00:02<00:02, 115.97it/s]Loading weights:  55%|█████▌    | 286/516 [00:02<00:02, 110.72it/s]Loading weights:  58%|█████▊    | 300/516 [00:02<00:01, 117.27it/s]Loading weights:  60%|██████    | 312/516 [00:02<00:01, 115.40it/s]Loading weights:  63%|██████▎   | 327/516 [00:02<00:01, 124.58it/s]Loading weights:  66%|██████▌   | 340/516 [00:02<00:01, 123.99it/s]Loading weights:  68%|██████▊   | 353/516 [00:03<00:01, 112.17it/s]Loading weights:  71%|███████   | 365/516 [00:03<00:01, 103.63it/s]Loading weights:  73%|███████▎  | 376/516 [00:03<00:01, 104.70it/s]Loading weights:  76%|███████▌  | 392/516 [00:03<00:01, 112.22it/s]Loading weights:  79%|███████▉  | 408/516 [00:03<00:00, 116.30it/s]Loading weights:  82%|████████▏ | 422/516 [00:03<00:00, 110.93it/s]Loading weights:  85%|████████▌ | 440/516 [00:03<00:00, 116.83it/s]Loading weights:  88%|████████▊ | 454/516 [00:03<00:00, 122.41it/s]Loading weights:  91%|█████████ | 467/516 [00:04<00:00, 122.43it/s]Loading weights:  93%|█████████▎| 480/516 [00:04<00:00, 112.50it/s]Loading weights:  95%|█████████▌| 492/516 [00:04<00:00, 104.58it/s]Loading weights:  98%|█████████▊| 504/516 [00:04<00:00, 100.13it/s]Loading weights: 100%|██████████| 516/516 [00:04<00:00, 115.10it/s]
+model ready
+scoring 71174 candidates with OPT...
+  scored 2400/71174
+  scored 4800/71174
+  scored 7200/71174
+  scored 9600/71174
+  scored 12000/71174
+  scored 14400/71174
+  scored 16800/71174
+  scored 19200/71174
+  scored 21600/71174
+  scored 24000/71174
+  scored 26400/71174
+  scored 28800/71174
+  scored 31200/71174
+  scored 33600/71174
+  scored 36000/71174
+  scored 38400/71174
+  scored 40800/71174
+  scored 43200/71174
+  scored 45600/71174
+  scored 48000/71174
+  scored 50400/71174
+  scored 52800/71174
+  scored 55200/71174
+  scored 57600/71174
+  scored 60000/71174
+  scored 62400/71174
+  scored 64800/71174
+  scored 67200/71174
+  scored 69600/71174
+  scored 71174/71174
+alpha=0.55: WER = 663/9445 = 7.02% over 1426
+saved communication-neuroprostheses-reproduction/studies/20240815_card/results/20261129_dryad_dncjsxm85__npy__opt_rescore__repro_p4_opt/p4_repro_opt_fx_sas0325.tsv

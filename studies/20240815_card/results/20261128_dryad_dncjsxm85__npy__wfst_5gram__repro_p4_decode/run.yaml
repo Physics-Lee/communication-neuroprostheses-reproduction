@@ -1,0 +1,18 @@
+id: 20261128_dryad_dncjsxm85__npy__wfst_5gram__repro_p4_decode
+study: 20240815_card
+dataset_id: dryad_dncjsxm85
+release_id: null
+input_format: npy
+split: validation
+decoder: wfst_5gram
+rescorer: null
+vocoder: null
+command: null
+artifacts:
+  trials.csv: runtime/final.tsv
+source_logits: /mnt/d/repositories/communication-neuroprostheses-reproduction/studies/20240815_card/results/20261128_dryad_dncjsxm85__hdf5__ctc_greedy__repro_p4_eval/runtime/t15_logits_fixed.hdf5
+graph: /mnt/d/repositories/20261106_communication_neuroprostheses_reproduction/studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_test/TLG.fst
+words: /mnt/d/repositories/20261106_communication_neuroprostheses_reproduction/studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_test/words.txt
+acoustic_scale: 0.325
+blank_penalty: 90
+nbest: 100

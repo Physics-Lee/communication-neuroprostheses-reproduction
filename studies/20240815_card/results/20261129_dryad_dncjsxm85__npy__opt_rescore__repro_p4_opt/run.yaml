@@ -1,0 +1,29 @@
+id: 20261129_dryad_dncjsxm85__npy__opt_rescore__repro_p4_opt
+study: 20240815_card
+dataset_id: dryad_dncjsxm85
+release_id: null
+input_format: npy
+decoder: opt_rescore
+experiment: repro_p4_opt
+artifacts:
+  default_args: p4_repro_opt_fx.tsv
+  default_args_upperhyp: p4_repro_opt_fx.upperhyp.tsv
+  default_args_eval: wer_eval_20261129_default_args.txt
+  sas0325: p4_repro_opt_fx_sas0325.tsv
+  sas0325_upperhyp: p4_repro_opt_fx_sas0325.upperhyp.tsv
+  sas0325_eval: wer_eval_20261129_sas0325.txt
+source_run: 20261128_dryad_dncjsxm85__npy__wfst_5gram__repro_p4_decode
+source_nbest: runtime/nbest.tsv
+model: OPT-6.7B FP16 (local 20260710_Design_of_Large_Corpus/LLM/opt-6.7b)
+alpha: 0.55
+acs: 0.3
+augment: 20
+variants:
+  default_args:
+    search_acscale: 0.4
+    candidates: 69434
+    wer: 662/9445 = 7.01%
+  sas0325_archived_match:
+    search_acscale: 0.325
+    candidates: 71174
+    wer: 663/9445 = 7.02% (matches archived p4_fixed_opt_fx.tsv)

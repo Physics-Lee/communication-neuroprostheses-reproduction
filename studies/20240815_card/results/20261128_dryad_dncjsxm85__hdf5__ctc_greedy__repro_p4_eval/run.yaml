@@ -1,0 +1,7 @@
+id: 20261128_dryad_dncjsxm85__hdf5__ctc_greedy__repro_p4_eval
+study: 20240815_card
+dataset_id: dryad_dncjsxm85
+release_id: null
+input_format: hdf5
+decoder: ctc_greedy
+experiment: repro_p4_eval
