@@ -10,6 +10,8 @@ The [published bundle](results/20261124_repository_migration/) contains the figu
 | 3a–b | [Matched offline evaluation points](results/20261124_repository_migration/figure3ab_session_points.csv). Each marker uses the same trials for greedy PER or CER and post-language-model WER. The table includes the available raw counts and the source of both axes. |
 | 3c–d | [Host RAM and GPU VRAM values](results/20261124_repository_migration/figure3cd_memory.csv) from the benchmark annotations. Per-run monitor records are still unlinked for historical values without a verified log. |
 
+Since 2026-11-30 the interactive HTML mirrors the paper manuscript's merged Figure 2: the phase row (g)–(i) — speech PER, typing CER, handwriting CER — sits inside the Overview box beneath the Figure 2 SVG, with the CER panels reading the frozen [pre-2026-11-24 snapshot](results/20261124_repository_migration/session_cer_vs_wer_pre20261124.json) (`git show 66ba87b:session_cer_vs_wer.json`; its Fan arm is the v6-batch slice matching Table 2). The standalone `figure3.{png,pdf}` keeps the combined-CER panel (b) and the memory-wall panels (c, d).
+
 Edit [`reproduction_benchmark.yaml`](reproduction_benchmark.yaml) for figure inputs. Study outputs and their original file names are described by the imported `run.yaml` files in `studies/`. The online daily counts are shipped with the published bundle. The [extraction instructions](docs/20261124_evaluation_protocol/figure2cd.md#reproduce-the-numbers) describe rebuilding them from the released recordings.
 
 From the repository root with `bci-repro` active:

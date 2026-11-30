@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """Standalone renderer for the 8-Study Consumer-GPU (16 GB VRAM / 64 GB RAM)
 Communication Neuroprostheses Reproduction Benchmark (Figure 2) and its
-interactive HTML edition (Figure 2 + the phase-diagram companion panels in
-an "Insights" section and the memory-wall panels in a "Memory Savings"
-section, both at native size + Figure 6: The Limit of CTC-TLG).
+interactive HTML edition (the merged Figure 2 -- panels a-f plus the
+phase-diagram row g-i in the Overview box -- at native size + Figure 6:
+The Limit of CTC-TLG).
 
 Reads `reproduction_benchmark.yaml` in this repository, syncs
 `reproduction_benchmark.json`, verifies zero text overlaps,
@@ -242,99 +242,99 @@ def check_figure_overlaps(fig, tol_px=1.0):
 
 
 _STUDIES_B64 = (
-    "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"
-    "BMe0ubmbstw//D/wqQjc"
+    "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"
 )
 
 _WORLD_110M_B64 = (
@@ -3430,17 +3430,15 @@ document.documentElement.classList.add('js');</script>
   .nav-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
 
   /* ---------- figure boxes ---------- */
-  #benchbox, #fig6box, #pmbox, #mmbox { position: relative; background: var(--card); border: 1px solid var(--line);
+  #benchbox, #fig6box { position: relative; background: var(--card); border: 1px solid var(--line);
                         border-radius: 14px; padding: 10px 10px 6px; }
   #benchbox:fullscreen, #benchbox:-webkit-full-screen, #benchbox.is-fullscreen,
-  #fig6box:fullscreen, #fig6box:-webkit-full-screen, #fig6box.is-fullscreen,
-  #pmbox:fullscreen, #pmbox:-webkit-full-screen, #pmbox.is-fullscreen,
-  #mmbox:fullscreen, #mmbox:-webkit-full-screen, #mmbox.is-fullscreen {
+  #fig6box:fullscreen, #fig6box:-webkit-full-screen, #fig6box.is-fullscreen {
     background: var(--card); border: none; border-radius: 0; padding: 14px 18px;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
     overflow: auto; width: 100vw; height: 100vh;
   }
-  #benchbox.is-fullscreen, #fig6box.is-fullscreen, #pmbox.is-fullscreen, #mmbox.is-fullscreen { position: fixed; inset: 0; z-index: 9999; }
+  #benchbox.is-fullscreen, #fig6box.is-fullscreen { position: fixed; inset: 0; z-index: 9999; }
   #f2-svg, #f6-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
   /* 2026-11-12 Insights round (user: "算了，还是新开一个section吧，就叫 Insights";
      "四个 panel 在网页中打开看上去很大，和其他图片不太适应，不要动 pdf 和 png，
@@ -3452,25 +3450,34 @@ document.documentElement.classList.add('js');</script>
      2026-11-13 split round (user: "把 Insights 拆成两节吧，a b 是 insights，
      c d 是节约"): the companion is split into two 1x2 SVGs — #pm-svg (a, b)
      stays in "Insights", #mm-svg (c, d) goes to the new "Memory Savings"
-     section; both keep the 1210 px cap. */
-  #pm-svg, #mm-svg { width: 100%; max-width: 1210px; height: auto; display: block; margin: 0 auto; border-radius: 8px; }
+     section; both keep the 1210 px cap.
+     2026-11-30 removal round (user: "隔壁论文仓库已经把fig3cd删掉了，你也把
+     它从html里面删掉吧"): the "Memory Savings" section leaves the page with
+     the paper manuscript dropping fig3cd; #pm-svg keeps the 1210 px cap and
+     the memory-wall panels stay only in the figure3 .png/.pdf companion.
+     2026-11-30 merge round (user: "隔壁论文仓库把fig23合并，并且把CERvsWER
+     拆成了两个，并且修改了一些title，并且把raw都改成greedy，你也加入
+     html"): mirroring the paper's merged a-i Figure 2, the phase SVG becomes
+     the 1x3 (g)/(h)/(i) row and moves from the retired "Insights" section
+     into the Overview box beneath the Figure 2 SVG, with breathing room
+     above it; the 1210 px cap stays. */
+  #pm-svg { width: 100%; max-width: 1210px; height: auto; display: block; margin: 16px auto 0; border-radius: 8px; }
   #benchbox:fullscreen #f2-svg, #benchbox:-webkit-full-screen #f2-svg, #benchbox.is-fullscreen #f2-svg,
   #fig6box:fullscreen #f6-svg, #fig6box:-webkit-full-screen #f6-svg, #fig6box.is-fullscreen #f6-svg {
     width: 100%; height: auto; max-width: 100%;
   }
-  #pmbox:fullscreen #pm-svg, #pmbox:-webkit-full-screen #pm-svg, #pmbox.is-fullscreen #pm-svg,
-  #mmbox:fullscreen #mm-svg, #mmbox:-webkit-full-screen #mm-svg, #mmbox.is-fullscreen #mm-svg {
+  #benchbox:fullscreen #pm-svg, #benchbox:-webkit-full-screen #pm-svg, #benchbox.is-fullscreen #pm-svg {
     width: 100%; height: auto; max-width: 100%;
   }
-  #f2-fs-btn, #f6-fs-btn, #pm-fs-btn, #mm-fs-btn { position: absolute; top: 14px; right: 16px; z-index: 10;
+  #f2-fs-btn, #f6-fs-btn { position: absolute; top: 14px; right: 16px; z-index: 10;
                            display: inline-flex; align-items: center; gap: 6px;
                            border: 1px solid var(--line); background: rgba(255, 255, 255, .92);
                            backdrop-filter: blur(4px); border-radius: 999px; padding: 5px 12px;
                            font-size: 12px; font-weight: 500; color: var(--muted); cursor: pointer;
                            box-shadow: 0 1px 4px rgba(15, 36, 64, .06); transition: all .12s ease; }
-  #f2-fs-btn:hover, #f6-fs-btn:hover, #pm-fs-btn:hover, #mm-fs-btn:hover { color: var(--ink); border-color: var(--faint);
+  #f2-fs-btn:hover, #f6-fs-btn:hover { color: var(--ink); border-color: var(--faint);
                                        box-shadow: 0 2px 8px rgba(15, 36, 64, .10); }
-  #f2-fs-btn svg, #f6-fs-btn svg, #pm-fs-btn svg, #mm-fs-btn svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.8;
+  #f2-fs-btn svg, #f6-fs-btn svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.8;
                                    fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   #f2-svg text, #f6-svg text { font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif; }
 
@@ -3517,22 +3524,23 @@ document.documentElement.classList.add('js');</script>
   .f6-leg-item.active rect { stroke-width: 2.3px; }
   .f6-dimmed { opacity: 0.16 !important; }
 
-  /* ---------- Insights / Memory Savings interactive SVG classes ----------
+  /* ---------- Insights interactive SVG classes ----------
      2026-11-16 round (user: "给Insights和Memory Savings的四个panel也加上
      可点击的交互，就像Overview和Limits of CTC-TLG"): the companion SVGs
      carry pmS--/pmP--/mmB-- gid hooks that the page JS promotes to these
      classes. Visual feedback uses drop-shadow filters instead of
      stroke-width because the matplotlib-exported markers carry inline
      styles a page stylesheet cannot override; dim/hide states reuse the
-     same inline-opacity logic the Figure 2 slots follow in apply(). */
-  #pm-svg .pm-sess, #pm-svg .pm-pool, #mm-svg .mm-bar {
+     same inline-opacity logic the Figure 2 slots follow in apply().
+     2026-11-30 removal round (user: "隔壁论文仓库已经把fig3cd删掉了，你也把
+     它从html里面删掉吧"): the .mm-bar rules leave the page together with
+     the "Memory Savings" section (the paper manuscript dropped fig3cd). */
+  #pm-svg .pm-sess, #pm-svg .pm-pool {
     cursor: pointer; transition: opacity .15s ease, filter .15s ease; }
   #pm-svg .pm-sess:hover, #pm-svg .pm-sess.hovered,
-  #pm-svg .pm-pool:hover, #pm-svg .pm-pool.hovered,
-  #mm-svg .mm-bar:hover, #mm-svg .mm-bar.hovered {
+  #pm-svg .pm-pool:hover, #pm-svg .pm-pool.hovered {
     filter: drop-shadow(0 0 2.6px rgba(15, 36, 64, .8)); }
-  #pm-svg .pm-sess.selected, #pm-svg .pm-pool.selected,
-  #mm-svg .mm-bar.selected {
+  #pm-svg .pm-sess.selected, #pm-svg .pm-pool.selected {
     filter: drop-shadow(0 0 3.2px rgba(15, 76, 129, .95)); }
   /* 2026-11-16 legend round (user: "insights中的两张图的legend也改成可以交
      互"): phase-panel legend handles/labels carry pmLh--/pmLt-- gids promoted
@@ -3698,6 +3706,8 @@ document.documentElement.classList.add('js');</script>
       <span id="f2-fs-lbl">Full screen</span>
     </button>
     <svg id="f2-svg" viewBox="0 0 __F2_VW__ __F2_VH__" xmlns="http://www.w3.org/2000/svg">__FIG2_FULL__</svg>
+    __PM_PHASE_SVG__
+    <p class="cohort-sub">Panels (g)–(i) pool matched held-out trials from the offline reproduction within each recording day (open markers: sessions; stars: pooled; dash-dotted: no-LM baseline; dashed: WER = error rate). WER falls below greedy PER in 45/57 speech sessions (79%) below the 25% PER crossover and 4/20 (20%) above it. Panels (h)/(i) split the character-level arms by study type — typing (Jude et al., 2026a, T17/T18) and handwriting (Willett et al., 2021; Fan et al., 2023) — on the pre-2026-11-24 evaluation slice whose Fan arm matches Table 2 (no-LM exponent 5.1 characters per word). Figure 2(c) uses selected online blocks, so its dates and trials can differ.</p>
   </div>
   <p class="rv" style="font-size:13px;color:var(--muted)">
     For each day, WER uses the total word edits and reference words, and speed uses
@@ -3707,35 +3717,6 @@ document.documentElement.classList.add('js');</script>
     See the
     <a href="https://github.com/Physics-Lee/communication-neuroprostheses-reproduction/tree/main/figures">Figure 2(c,d) methods and data</a>.
   </p>
-
-  <div class="sec rv" id="pm-sec">
-    <h2>Insights</h2>
-    <span class="count" id="pm-count">Session-level phase diagrams (post-LM WER vs. greedy PER / raw CER)</span>
-    <span class="rule"></span>
-    <button id="pm-toggle" class="sec-btn" type="button">Hide</button>
-  </div>
-  <div id="pmbox" class="rv">
-    <button id="pm-fs-btn" type="button" title="Toggle full screen" aria-label="Toggle full screen">
-      <svg id="pm-fs-ico" viewBox="0 0 16 16"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>
-      <span id="pm-fs-lbl">Full screen</span>
-    </button>
-    __PM_PHASE_SVG__
-    <p class="cohort-sub">Each point pools matched held-out trials from the offline reproduction within a recording day. Figure 2(c) uses selected online blocks, so its dates and trials can differ. Several offline splits also served as checkpoint validation.</p>
-  </div>
-
-  <div class="sec rv" id="mm-sec">
-    <h2>Memory Savings</h2>
-    <span class="count" id="mm-count">The memory wall: our 64 GB RAM / 16 GB VRAM stack vs. official pipelines</span>
-    <span class="rule"></span>
-    <button id="mm-toggle" class="sec-btn" type="button">Hide</button>
-  </div>
-  <div id="mmbox" class="rv">
-    <button id="mm-fs-btn" type="button" title="Toggle full screen" aria-label="Toggle full screen">
-      <svg id="mm-fs-ico" viewBox="0 0 16 16"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>
-      <span id="mm-fs-lbl">Full screen</span>
-    </button>
-    __PM_MEMORY_SVG__
-  </div>
 
   <div class="sec rv" id="fig6-sec">
     <h2>Limits of CTC-TLG</h2>
@@ -3915,8 +3896,6 @@ const repoHref = rec.repro ? `https://github.com/Physics-Lee/communication-neuro
         <div class="sc-grid">
           <div class="sc-cell"><div class="k">Acoustic / Synthesis (Ours vs. Paper)</div><div class="v" style="color:var(--repro)">${esc(rp.acoustic_ours)} <span style="color:var(--muted);font-weight:500">vs. ${esc(rp.acoustic_paper)}</span></div></div>
           <div class="sc-cell"><div class="k">Full-Pipeline WER (Ours vs. Paper)</div><div class="v" style="color:var(--repro)">${esc(rp.wer_ours)} <span style="color:var(--muted);font-weight:500">vs. ${esc(rp.wer_paper)}</span></div></div>
-          <div class="sc-cell"><div class="k">Host RAM (64 GB Ceiling)</div><div class="v">${esc(rp.ram_ours)} vs. ${esc(rp.ram_off)} (${esc(rp.ram_note)})</div></div>
-          <div class="sc-cell"><div class="k">GPU VRAM (16 GB RTX 5060 Ti)</div><div class="v">${esc(rp.vram_ours)} vs. ${esc(rp.vram_off)} (${esc(rp.vram_note)})</div></div>
         </div>
         <div class="repro-note"><b>Engineering &amp; Reproduction Notes:</b> ${esc(rp.notes)}</div>
       </div>`;
@@ -3980,7 +3959,7 @@ function highlightStudy(sid, on, phaseArm){
   document.querySelectorAll(
     `.f2-slot[data-id="${sid}"], .f2-sess[data-id="${sid}"],` +
     ` .pm-sess[data-id="${sid}"], .pm-pool[data-id="${sid}"],` +
-    ` .pm-leg[data-id="${sid}"], .mm-bar[data-id="${sid}"]`
+    ` .pm-leg[data-id="${sid}"]`
   ).forEach(el => {
     const sameArm = !phaseArm || !el.dataset.phaseArm || el.dataset.phaseArm === phaseArm;
     el.classList.toggle('hovered', on && sameArm);
@@ -3989,7 +3968,7 @@ function highlightStudy(sid, on, phaseArm){
 
 function selectStudy(id, scrollPage){
   selectedId = id;
-  document.querySelectorAll('.study-card, .f2-slot, .f2-sess, .repro-row, .pm-sess, .pm-pool, .pm-leg, .mm-bar').forEach(c =>
+  document.querySelectorAll('.study-card, .f2-slot, .f2-sess, .repro-row, .pm-sess, .pm-pool, .pm-leg').forEach(c =>
     c.classList.toggle('selected', Boolean(id && c.dataset.id === id)));
   const sp = document.getElementById('spotlight');
   if (!id){ sp.style.display = 'none'; return; }
@@ -4037,7 +4016,7 @@ function apply(){
   document.getElementById('vis-count').textContent = vis.length + ' / ' + N;
   document.getElementById('vis-people').textContent = visPids.size + ' / ' + TOTAL_PIDS;
 
-  document.querySelectorAll('.f2-slot, .f2-drop, .f2-sess, .pm-sess, .pm-pool, .pm-leg, .mm-bar').forEach(el => {
+  document.querySelectorAll('.f2-slot, .f2-drop, .f2-sess, .pm-sess, .pm-pool, .pm-leg').forEach(el => {
     const sid = el.dataset.id;
     const on = visIds.has(sid);
     // SVG has no flow layout, so display:none keeps every remaining mark
@@ -4339,7 +4318,7 @@ document.querySelectorAll('#f6-svg .f6-belt, #f6-svg .f6-node').forEach(el => {
   });
 });
 
-/* ---------- Insights / Memory Savings interactivity ----------
+/* ---------- Insights interactivity ----------
    2026-11-16 round (user: "给Insights和Memory Savings的四个panel也加上
    可点击的交互，就像Overview和Limits of CTC-TLG"): the companion SVGs
    stamp <g id="pmS--…/pmP--…/mmB--…"> hooks (render_phase_memory_figure
@@ -4349,7 +4328,8 @@ document.querySelectorAll('#f6-svg .f6-belt, #f6-svg .f6-node').forEach(el => {
    slots use:
      pmS--<per|cer>--<sid>--<participant>--<session>--<x>--<y>--<n>
      pmP--<per|cer>--<sid>--<participant>--<x>--<y>
-     mmB--<RAM|VRAM>--<ours|off>--<sid>--<gb>
+   (the mmB-- memory-bar hooks left the page with the "Memory Savings"
+   section on 2026-11-30; the paper manuscript dropped fig3cd)
    Legend round (user: "insights中的两张图的legend也改成可以交互"):
    each phase-panel legend handle + label carries
      pmLh--<per|cer>--<sid>--<participant>  /  pmLt--<per|cer>--<sid>--<participant>
@@ -4382,7 +4362,7 @@ document.querySelectorAll('#pm-svg g[id^="pmS--"], #pm-svg g[id^="pmP--"]').forE
   el.classList.add(kind === 'pmS' ? 'pm-sess' : 'pm-pool');
   el.dataset.id = sid;
   el.dataset.phaseArm = `${panel}--${sid}--${participant}`;
-  const metric = panel === 'per' ? 'greedy PER' : 'raw CER';
+  const metric = panel === 'per' ? 'greedy PER' : 'greedy CER';
   const tip = kind === 'pmS'
     ? pmArmLabel(sid) + '  /  session ' + values[0] +
       '\nsentences n = ' + (values[3] || '—') +
@@ -4406,17 +4386,6 @@ document.querySelectorAll('#pm-svg g[id^="pmLh--"], #pm-svg g[id^="pmLt--"]').fo
     '\nClick to dim the other series. Click again to restore them.';
   pmBind(el, sid, tip, arm);
 });
-document.querySelectorAll('#mm-svg g[id^="mmB--"]').forEach(el => {
-  const p = el.id.split('--');
-  const sid = p[3];
-  el.classList.add('mm-bar');
-  el.dataset.id = sid;
-  const tip = pmArmLabel(sid) + '  ·  ' +
-    (p[2] === 'ours' ? 'our reproduction' : 'official / naive stack') +
-    '\npeak ' + (p[1] === 'RAM' ? 'host RAM' : 'GPU VRAM') + ': ' + p[4] + ' GB';
-  pmBind(el, sid, tip);
-});
-
 /* ---------- full screen & collapsible sections ---------- */
 const benchbox = document.getElementById('benchbox');
 const f2FsBtn = document.getElementById('f2-fs-btn');
@@ -4429,18 +4398,6 @@ const f6FsBtn = document.getElementById('f6-fs-btn');
 const f6FsLbl = document.getElementById('f6-fs-lbl');
 const f6FsIco = document.getElementById('f6-fs-ico');
 const fig6Toggle = document.getElementById('fig6-toggle');
-
-const pmbox = document.getElementById('pmbox');
-const pmFsBtn = document.getElementById('pm-fs-btn');
-const pmFsLbl = document.getElementById('pm-fs-lbl');
-const pmFsIco = document.getElementById('pm-fs-ico');
-const pmToggle = document.getElementById('pm-toggle');
-
-const mmbox = document.getElementById('mmbox');
-const mmFsBtn = document.getElementById('mm-fs-btn');
-const mmFsLbl = document.getElementById('mm-fs-lbl');
-const mmFsIco = document.getElementById('mm-fs-ico');
-const mmToggle = document.getElementById('mm-toggle');
 
 const reprobox = document.getElementById('reprobox');
 const reproToggle = document.getElementById('repro-toggle');
@@ -4455,7 +4412,7 @@ function isBoxFs(box){
                  document.webkitFullscreenElement === box ||
                  box.classList.contains('is-fullscreen'));
 }
-function isFs(){ return isBoxFs(benchbox) || isBoxFs(fig6box) || isBoxFs(pmbox) || isBoxFs(mmbox); }
+function isFs(){ return isBoxFs(benchbox) || isBoxFs(fig6box); }
 function syncFsUI(){
   const on2 = isBoxFs(benchbox);
   f2FsLbl.textContent = on2 ? 'Exit full screen' : 'Full screen';
@@ -4463,28 +4420,17 @@ function syncFsUI(){
   const on6 = isBoxFs(fig6box);
   f6FsLbl.textContent = on6 ? 'Exit full screen' : 'Full screen';
   f6FsIco.innerHTML = `<path d="${on6 ? FS_EXIT_PATH : FS_ENTER_PATH}"/>`;
-  const onP = isBoxFs(pmbox);
-  pmFsLbl.textContent = onP ? 'Exit full screen' : 'Full screen';
-  pmFsIco.innerHTML = `<path d="${onP ? FS_EXIT_PATH : FS_ENTER_PATH}"/>`;
-  const onM = isBoxFs(mmbox);
-  mmFsLbl.textContent = onM ? 'Exit full screen' : 'Full screen';
-  mmFsIco.innerHTML = `<path d="${onM ? FS_EXIT_PATH : FS_ENTER_PATH}"/>`;
   document.body.style.overflow =
-    (benchbox.classList.contains('is-fullscreen') || fig6box.classList.contains('is-fullscreen') ||
-     pmbox.classList.contains('is-fullscreen') || mmbox.classList.contains('is-fullscreen')) ? 'hidden' : '';
+    (benchbox.classList.contains('is-fullscreen') || fig6box.classList.contains('is-fullscreen')) ? 'hidden' : '';
 }
 function exitFs(){
-  if ((document.fullscreenElement === benchbox || document.fullscreenElement === fig6box ||
-       document.fullscreenElement === pmbox || document.fullscreenElement === mmbox) && document.exitFullscreen)
+  if ((document.fullscreenElement === benchbox || document.fullscreenElement === fig6box) && document.exitFullscreen)
     document.exitFullscreen().catch(() => {});
-  else if ((document.webkitFullscreenElement === benchbox || document.webkitFullscreenElement === fig6box ||
-            document.webkitFullscreenElement === pmbox || document.webkitFullscreenElement === mmbox) &&
+  else if ((document.webkitFullscreenElement === benchbox || document.webkitFullscreenElement === fig6box) &&
            document.webkitExitFullscreen)
     document.webkitExitFullscreen();
   benchbox.classList.remove('is-fullscreen');
   fig6box.classList.remove('is-fullscreen');
-  pmbox.classList.remove('is-fullscreen');
-  mmbox.classList.remove('is-fullscreen');
   syncFsUI();
 }
 function toggleBoxFs(box){
@@ -4505,8 +4451,6 @@ function toggleBoxFs(box){
 }
 f2FsBtn.addEventListener('click', ev => { ev.stopPropagation(); toggleBoxFs(benchbox); });
 f6FsBtn.addEventListener('click', ev => { ev.stopPropagation(); toggleBoxFs(fig6box); });
-pmFsBtn.addEventListener('click', ev => { ev.stopPropagation(); toggleBoxFs(pmbox); });
-mmFsBtn.addEventListener('click', ev => { ev.stopPropagation(); toggleBoxFs(mmbox); });
 document.addEventListener('fullscreenchange', syncFsUI);
 document.addEventListener('webkitfullscreenchange', syncFsUI);
 
@@ -4519,16 +4463,6 @@ fig6Toggle.addEventListener('click', () => {
   const hidden = fig6box.style.display === 'none';
   fig6box.style.display = hidden ? '' : 'none';
   fig6Toggle.textContent = hidden ? 'Hide' : 'Show';
-});
-pmToggle.addEventListener('click', () => {
-  const hidden = pmbox.style.display === 'none';
-  pmbox.style.display = hidden ? '' : 'none';
-  pmToggle.textContent = hidden ? 'Hide' : 'Show';
-});
-mmToggle.addEventListener('click', () => {
-  const hidden = mmbox.style.display === 'none';
-  mmbox.style.display = hidden ? '' : 'none';
-  mmToggle.textContent = hidden ? 'Hide' : 'Show';
 });
 reproToggle.addEventListener('click', () => {
   const hidden = reprobox.style.display === 'none';
@@ -4623,10 +4557,9 @@ def export_interactive_html(
     verify_overlaps=True,
     pm_svgs=None,
 ):
-    """Write the single-file interactive HTML edition showcasing Figure 2
-    (Panels a-f), the phase-diagram panels (a)/(b) in the "Insights"
-    section, the memory-wall panels (c)/(d) in their own "Memory Savings"
-    section, and Figure 6 (The Limit of CTC-TLG, Panels a-d).
+    """Write the single-file interactive HTML edition showcasing the merged
+    Figure 2 (Panels a-f plus the phase-diagram row g-i inside the Overview
+    box) and Figure 6 (The Limit of CTC-TLG, Panels a-d).
 
     Parameters
     ----------
@@ -4637,7 +4570,7 @@ def export_interactive_html(
     verify_overlaps : bool, optional
         Whether to run the pairwise text overlap check on Figure 6.
     pm_svgs : dict of str to tuple of (str, int, int), optional
-        ``{"phase": (svg, vw, vh), "memory": (svg, vw, vh)}`` produced by
+        ``{"phase": (svg, vw, vh)}`` produced by
         ``render_phase_memory_figure.build_html_svgs``. When ``None``
         (default) it is built in-process via a deferred import, so CI can
         run ``render_figure2.py`` before ``render_phase_memory_figure.py``
@@ -4682,6 +4615,22 @@ def export_interactive_html(
     panels' legend handles/labels carry ``pmLh--/pmLt--`` gids promoted to
     ``.pm-leg`` groups that dim other series on click (see
     ``render_phase_memory_figure._stamp_legend_gids``).
+    2026-11-30 removal round (user: "隔壁论文仓库已经把fig3cd删掉了，你也把
+    它从html里面删掉吧"): the "Memory Savings" section (companion panels
+    c, d) leaves the interactive HTML together with the paper manuscript
+    dropping fig3cd -- ``build_html_svgs`` now serialises the phase pair
+    only, and the spotlight study cards drop the ours-vs-official host
+    RAM / GPU VRAM cells. The memory-wall panels remain in the figure3
+    ``.png``/``.pdf`` companion.
+    2026-11-30 merge round (user: "隔壁论文仓库把fig23合并，并且把CERvsWER
+    拆成了两个，并且修改了一些title，并且把raw都改成greedy，你也加入
+    html"): mirroring the paper's merged a-i Figure 2, the "Insights"
+    section retires and its phase SVG -- now the 1x3 (g)/(h)/(i) row
+    (speech PER / typing CER / handwriting CER; the CER arms read the
+    pre-20261124 snapshot whose Fan v6 slice matches Table 2) -- moves
+    into the Overview box beneath the Figure 2 SVG, so one box carries
+    the merged (a)-(i) figure; "raw CER" wording is retired for
+    "greedy CER" page-wide.
     2026-11-23 study-card order round (user: "两个pinned单独作为第一行，随后是
     其他6个被复现的文章，随后是其他的"; same width as the other cards, user:
     "同宽"): the Study Cards grid is now three bands separated by the dashed
@@ -4698,10 +4647,10 @@ def export_interactive_html(
         from render_figure3 import build_html_svgs
         results_dir = os.path.dirname(os.path.abspath(out_html))
         has_phase_data = all(os.path.isfile(os.path.join(results_dir, name))
-                             for name in ("session_per_vs_wer.json", "session_cer_vs_wer.json"))
+                             for name in ("session_per_vs_wer.json",
+                                          "session_cer_vs_wer_pre20261124.json"))
         pm_svgs = build_html_svgs(results_dir if has_phase_data else PUBLISHED)
     pm_svg_element = pm_svgs["phase"][0]
-    mm_svg_element = pm_svgs["memory"][0]
     f6_svg_inner, f6_vw, f6_vh = _build_fig6_svg(verify_overlaps=verify_overlaps)
     studies_list = json.loads(
         zlib.decompress(base64.b64decode(_STUDIES_B64)).decode("utf-8")
@@ -4725,7 +4674,6 @@ def export_interactive_html(
         .replace("__F2_VW__", str(f2_vw))
         .replace("__F2_VH__", str(f2_vh))
         .replace("__PM_PHASE_SVG__", pm_svg_element)
-        .replace("__PM_MEMORY_SVG__", mm_svg_element)
         .replace("__FIG6_SVG__", f6_svg_inner)
         .replace("__F6_VW__", str(f6_vw))
         .replace("__F6_VH__", str(f6_vh))

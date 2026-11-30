@@ -29,12 +29,20 @@ four panels.
 Usage:
     python render_phase_memory_figure.py
 
-``build_html_svgs`` additionally serialises the same panels as two
-self-contained inline SVGs consumed by ``render_figure2.export_interactive_html``
-(the interactive HTML shows panels (a)+(b) in its "Insights" section and the
-memory-wall panels (c)+(d) in its own "Memory Savings" section, each capped at
-the figure's natural 1210 px CSS width — the ``.pdf``/``.png`` outputs remain
-the single 4-panel figure either way).
+``build_html_svgs`` additionally serialises the merged-figure phase row —
+panels (g) speech PER, (h) typing CER, (i) handwriting CER — as a single
+self-contained inline SVG consumed by ``render_figure2.export_interactive_html``
+(the interactive HTML appends it to the Overview box as the g-i row of the
+merged Figure 2, capped at the figure's natural 1210 px CSS width). The
+memory-wall panels (c)/(d) left the interactive HTML on 2026-11-30 (user:
+"隔壁论文仓库已经把fig3cd删掉了，你也把
+它从html里面删掉吧"; the paper manuscript dropped fig3cd) and now live only
+in the ``.pdf``/``.png`` 4-panel companion; the same day's fig23-merge round
+(user: "隔壁论文仓库把fig23合并，并且把CERvsWER拆成了两个，并且修改了一些
+title，并且把raw都改成greedy，你也加入html") mirrors the paper's merged
+a-i figure: the phase row is re-lettered (g)-(i), the CER diagram splits by
+study type, titles/labels follow the paper, and "raw" is retired for
+"greedy".
 """
 import argparse
 import io
@@ -263,6 +271,164 @@ def _draw_cer_panel(ax, session_path):
                  fontsize=11.5, fontweight="bold")
 
 
+def _draw_phase_triptych(ax_g, ax_h, ax_i, results_dir):
+    """Draw the merged-figure phase row: panels (g)/(h)/(i).
+
+    2026-11-30 merge round (user: "隔壁论文仓库把fig23合并，并且把CERvsWER
+    拆成了两个，并且修改了一些title，并且把raw都改成greedy，你也加入
+    html"): the paper manuscript merged its Figures 2+3 into one (a)-(i)
+    figure, so the interactive HTML now appends this row to the Overview
+    box as panels (g)-(i): the speech PER diagram plus the character-level
+    CER diagram split by study type into (h) typing and (i) handwriting.
+    Titles, axis labels ("greedy PER/CER per session (%)", "WER after
+    LM (%)"), short study labels, and the compact "PER = 25%" crossover
+    label mirror the paper renderer (its old three-line count annotation
+    moved to the page caption; "raw" is retired in favour of "greedy").
+    The CER panels read the verbatim pre-20261124 snapshot
+    ``session_cer_vs_wer_pre20261124.json`` — extracted with ``git show
+    66ba87b:session_cer_vs_wer.json``, the exact file the paper's (h)/(i)
+    render from — whose Fan arm is the released v6-batch slice that
+    Table 2 / panel (e) carry (pooled WER 4.10, cpw 5.092); the current
+    ``session_cer_vs_wer.json`` carries the v7 held-out Fan slice
+    instead and keeps feeding the standalone figure3 panel (b).
+
+    Parameters
+    ----------
+    ax_g, ax_h, ax_i : matplotlib.axes.Axes
+        Speech-PER, typing-CER, and handwriting-CER axes (equal aspect
+        is applied to each).
+    results_dir : str
+        Directory containing ``session_per_vs_wer.json`` and
+        ``session_cer_vs_wer_pre20261124.json``.
+
+    Returns
+    -------
+    None
+    """
+    with open(os.path.join(results_dir, "session_per_vs_wer.json"),
+              encoding="utf-8") as f:
+        per = json.load(f)
+    with open(os.path.join(results_dir,
+                           "session_cer_vs_wer_pre20261124.json"),
+              encoding="utf-8") as f:
+        cer = json.load(f)
+    cpw = cer.pop("_meta")["chars_per_word_pooled"]
+
+    def _arm_scatter(ax, data, style, xkey, panel):
+        """Per-session markers + pooled star with pmS--/pmP-- gid hooks."""
+        for name, v in data.items():
+            if name not in style:
+                continue
+            c, m, lab = style[name]
+            sid, participant = _ARM_IDS[name]
+            for j, sess in enumerate(v["sessions"]):
+                coll = ax.scatter([sess[xkey]], [sess["wer"]], s=34,
+                                  marker=m, facecolor="none", edgecolor=c,
+                                  lw=1.5, alpha=0.85, zorder=3,
+                                  label=lab if j == 0 else None)
+                coll.set_gid(f"pmS--{panel}--{sid}--{participant}--"
+                             f"{sess['session']}--{sess[xkey]:g}--"
+                             f"{sess['wer']:g}--{sess.get('n', '')}")
+            pool = ax.scatter([v["pooled"][xkey]], [v["pooled"]["wer"]],
+                              s=120, marker="*", color=c, edgecolor="white",
+                              lw=0.6, zorder=4)
+            pool.set_gid(f"pmP--{panel}--{sid}--{participant}--"
+                         f"{v['pooled'][xkey]:g}--{v['pooled']['wer']:g}")
+
+    def _cer_frame(ax):
+        """Shared (h)/(i) furniture: no-LM curve, diagonal, frame, ticks."""
+        x_curve = np.linspace(
+            0.0, 100.0 * (1.0 - 0.001 ** (1.0 / cpw)), 200)
+        y_curve = 100.0 * (1.0 - (1.0 - x_curve / 100.0) ** cpw)
+        ax.plot(x_curve, y_curve, ls="-.", lw=1.3, color="#888888",
+                zorder=1.2)
+        ax.plot([0, 30], [0, 30], ls="--", lw=1.3, color="#999999",
+                zorder=1)
+        ax.set_xlim(0, 30)
+        ax.set_ylim(0, 35)
+        ax.set_xticks([0, 10, 20, 30])
+        ax.set_yticks([0, 10, 20, 30])
+        ax.set_aspect("equal", adjustable="box")
+        ax.set_xlabel("greedy CER per session (%)")
+        ax.set_ylabel("WER after LM (%)")
+
+    # (g) speech: greedy PER vs post-LM WER (3 studies, 77 sessions)
+    style_g = {
+        "Willett 2023 (T12)":   ("#3C5488", "o", "Willett '23 (T12)"),
+        "Card 2024 (T15)":      ("#4DBBD5", "s", "Card '24 (T15)"),
+        "Jude 2026 (LIS, T17)": ("#1B6CA8", "D", "Jude '26b (T17)"),
+    }
+    x_curve = np.linspace(0, 41.0, 200)
+    y_curve = 100.0 * (1.0 - (1.0 - x_curve / 100.0) ** 3.4)
+    ax_g.plot(x_curve, y_curve, ls="-.", lw=1.3, color="#888888", zorder=1.2)
+    ax_g.plot([0, 80], [0, 80], ls="--", lw=1.3, color="#999999", zorder=1)
+    ax_g.axvline(25.0, color=C_NORM, lw=1.1, linestyle=(0, (4, 2)), zorder=1.5)
+    _arm_scatter(ax_g, per, style_g, "per", "per")
+    ax_g.text(53.5, 90.5, "no-LM:\n1 \u2212 (1 \u2212 PER)$^{3.4}$",
+              fontsize=7.8, color="#666666", ha="left", va="top",
+              linespacing=1.12)
+    ax_g.text(1.5, 92.5, "PER = 25%", fontsize=7.6, color="#555555",
+              ha="left", va="top", zorder=4,
+              bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none",
+                        alpha=0.88))
+    ax_g.text(58.5, 54.0, "WER = PER", fontsize=8.4, color="#777777",
+              ha="left", va="top", rotation=45, rotation_mode="anchor")
+    leg_g = ax_g.legend(fontsize=8.2, frameon=False, loc="lower right",
+                        title="\u25cb = session, \u2605 = pooled",
+                        title_fontsize=8.2, borderaxespad=0.3,
+                        labelspacing=0.4)
+    _stamp_legend_gids(leg_g, "per", style_g)
+    ax_g.set_xlim(0, 80)
+    ax_g.set_ylim(0, 93)
+    ax_g.set_xticks([0, 20, 40, 60, 80])
+    ax_g.set_yticks([0, 20, 40, 60, 80])
+    ax_g.set_aspect("equal", adjustable="box")
+    ax_g.set_xlabel("greedy PER per session (%)")
+    ax_g.set_ylabel("WER after LM (%)")
+    ax_g.set_title("(g) 3 speech studies", fontsize=11.5, fontweight="bold")
+
+    # (h) typing: greedy CER vs post-LM WER (Jude 2026a T17/T18)
+    style_h = {
+        "Jude 2026a (T17)":  ("#1B6CA8", "D", "Jude '26a (T17)"),
+        "Jude 2026a (T18)":  ("#7B9ACC", "^", "Jude '26a (T18)"),
+    }
+    _cer_frame(ax_h)
+    _arm_scatter(ax_h, cer, style_h, "cer", "cerT")
+    ax_h.text(6.0, 24.0, f"no-LM:\n1 \u2212 (1 \u2212 CER)$^{{{cpw:.1f}}}$",
+              fontsize=7.8, color="#666666", ha="left", va="top",
+              linespacing=1.12)
+    ax_h.text(17.0, 16.2, "WER = CER", fontsize=8.4, color="#777777",
+              ha="left", va="top", rotation=45, rotation_mode="anchor")
+    leg_h = ax_h.legend(fontsize=8.2, frameon=False, loc="upper center",
+                        bbox_to_anchor=(0.60, 0.955),
+                        title="\u25cb = session, \u2605 = pooled",
+                        title_fontsize=8.2, borderaxespad=0.0,
+                        labelspacing=0.4)
+    _stamp_legend_gids(leg_h, "cerT", style_h)
+    ax_h.set_title("(h) 1 typing study", fontsize=11.5, fontweight="bold")
+
+    # (i) handwriting: greedy CER vs post-LM WER (Willett 2021 + Fan 2023)
+    style_i = {
+        "Willett 2021 (T5)": ("#3C5488", "o", "Willett '21 (T5)"),
+        "Fan 2023 (T5)":     ("#4DBBD5", "s", "Fan '23 (T5)"),
+    }
+    _cer_frame(ax_i)
+    _arm_scatter(ax_i, cer, style_i, "cer", "cerH")
+    ax_i.text(6.0, 25.5, f"no-LM:\n1 \u2212 (1 \u2212 CER)$^{{{cpw:.1f}}}$",
+              fontsize=7.8, color="#666666", ha="left", va="top",
+              linespacing=1.12)
+    ax_i.text(12.0, 12.4, "WER = CER", fontsize=8.4, color="#777777",
+              ha="left", va="bottom", rotation=45, rotation_mode="anchor")
+    leg_i = ax_i.legend(fontsize=8.2, frameon=False, loc="upper right",
+                        bbox_to_anchor=(0.99, 0.956),
+                        title="\u25cb = session, \u2605 = pooled",
+                        title_fontsize=8.2, borderaxespad=0.0,
+                        labelspacing=0.4)
+    _stamp_legend_gids(leg_i, "cerH", style_i)
+    ax_i.set_title("(i) 2 handwriting studies", fontsize=11.5,
+                   fontweight="bold")
+
+
 def _draw_memory_panel(ax, rows, ceiling, title, ylabel, y_max, y_ticks,
                        label_pad):
     """Draw panels (c)/(d): ours-vs-official memory bar pairs.
@@ -301,6 +467,10 @@ def _draw_memory_panel(ax, rows, ceiling, title, ylabel, y_max, y_ticks,
     # 2026-11-16 interactivity round: gid each bar patch so the page JS can
     # bind tooltips / selectStudy() exactly like the Figure 2 slots. The
     # unit tag disambiguates host RAM from GPU VRAM in the tooltip copy.
+    # 2026-11-30 removal round: the HTML "Memory Savings" section is retired
+    # (the paper manuscript dropped fig3cd), so no page JS consumes these
+    # gids any more; they stay stamped so the archived gid scheme stays
+    # documented alongside the surviving .png/.pdf memory panels.
     unit = "RAM" if ceiling > 32 else "VRAM"
     for i, r in enumerate(rows):
         sid = _CATEGORY_IDS[r["category"]]
@@ -407,37 +577,20 @@ def _build_figure(results_dir):
 
 
 def _build_phase_figure(results_dir):
-    """Assemble the 1x2 phase-diagram figure (panels a+b only).
+    """Assemble the 1x3 phase-diagram row (panels g+h+i) for the HTML.
 
     Returns
     -------
     matplotlib.figure.Figure
-        Unchecked figure instance for the HTML "Insights" section; the
-        caller is responsible for ``check_figure_overlaps`` and closing.
+        Unchecked figure instance for the merged Overview box (2026-11-30
+        fig23-merge round); the caller is responsible for
+        ``check_figure_overlaps`` and closing.
     """
-    fig = plt.figure(figsize=(12.6, 6.4))
-    ax_a, ax_b = fig.subplots(1, 2)
-    _draw_phase_row(ax_a, ax_b, results_dir)
-    fig.subplots_adjust(left=0.075, right=0.985, top=0.94, bottom=0.10,
-                        wspace=0.24)
-    return fig
-
-
-def _build_memory_figure():
-    """Assemble the 1x2 memory-wall figure (panels c+d only).
-
-    Returns
-    -------
-    matplotlib.figure.Figure
-        Unchecked figure instance for the HTML "Memory Savings" section;
-        the caller is responsible for ``check_figure_overlaps`` and closing.
-    """
-    data = _load_yaml()
-    fig = plt.figure(figsize=(12.6, 5.4))
-    ax_c, ax_d = fig.subplots(1, 2)
-    _draw_memory_row(ax_c, ax_d, data)
-    fig.subplots_adjust(left=0.075, right=0.985, top=0.92, bottom=0.12,
-                        wspace=0.24)
+    fig = plt.figure(figsize=(16.4, 5.9))
+    ax_g, ax_h, ax_i = fig.subplots(1, 3)
+    _draw_phase_triptych(ax_g, ax_h, ax_i, results_dir)
+    fig.subplots_adjust(left=0.06, right=0.99, top=0.93, bottom=0.11,
+                        wspace=0.22)
     return fig
 
 
@@ -509,7 +662,7 @@ def _checked_svg(fig, svg_id):
 
 
 def build_html_svgs(results_dir=PUBLISHED):
-    """Serialise the two HTML section figures as inline SVGs.
+    """Serialise the merged-figure phase row as an inline SVG.
 
     2026-11-12 HTML rounds (user: "把 phase_memory 图加入 html 的 Overview
     之后"; then "算了，还是新开一个 section 吧，就叫 Insights"; "四个 panel
@@ -532,17 +685,27 @@ def build_html_svgs(results_dir=PUBLISHED):
     legend handles/labels carry ``pmLh--/pmLt--`` gids (see
     ``_stamp_legend_gids``). The ``.png``/``.pdf`` outputs are
     pixel-identical (gids only live in the SVG serialisation).
+    2026-11-30 removal round (user: "隔壁论文仓库已经把fig3cd删掉了，你也把
+    它从html里面删掉吧"): the memory SVG is retired from the HTML export
+    together with the paper manuscript dropping fig3cd; this helper now
+    serialises the phase pair only. The standalone 4-panel ``.png``/``.pdf``
+    outputs keep the memory-wall panels.
+    2026-11-30 merge round (user: "隔壁论文仓库把fig23合并，并且把CERvsWER
+    拆成了两个，并且修改了一些title，并且把raw都改成greedy，你也加入
+    html"): mirroring the paper's merged a-i Figure 2, the phase SVG becomes
+    the 1x3 (g)/(h)/(i) row — speech PER, typing CER, handwriting CER (the
+    CER arms read the pre-20261124 snapshot; see
+    ``_draw_phase_triptych``) — and moves from the retired "Insights"
+    section into the Overview box beneath the Figure 2 SVG.
 
     Returns
     -------
     dict of str to tuple of (str, int, int)
-        ``{"phase": (svg_element, vw, vh), "memory": (svg_element, vw,
-        vh)}`` for the panels-(a)+(b) and panels-(c)+(d) 1x2 figures,
-        stamped ``#pm-svg`` and ``#mm-svg`` respectively.
+        ``{"phase": (svg_element, vw, vh)}`` for the panels-(g)+(h)+(i) 1x3
+        figure, stamped ``#pm-svg``.
     """
     return {
         "phase": _checked_svg(_build_phase_figure(results_dir), "pm-svg"),
-        "memory": _checked_svg(_build_memory_figure(), "mm-svg"),
     }
 
 
