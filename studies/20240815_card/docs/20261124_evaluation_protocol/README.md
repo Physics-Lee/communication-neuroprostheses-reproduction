@@ -5,7 +5,8 @@ Figure 3a uses the validation trials and day-index-corrected decode from the P4 
 For a word-decoder replay on the authors' exact released Figure 2 trials,
 see [Same-trial WER](same_trial_replay.md).
 For from-scratch GRU training and the separate mapped neural cohort,
-see [Figure 2 neural reproduction](neural_reproduction.md).
+see the [Figure 2 reproduction note (HTML)](neural_reproduction.html) or
+the [detailed protocol and commands](neural_reproduction.md).
 
 ## Archived verification
 

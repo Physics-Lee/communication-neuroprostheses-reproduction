@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card 2024 · Figure 2 reproduction note</title>
+  <style>
+    :root { color-scheme: light; --ink: #172638; --muted: #47596b; --accent: #125c59; --line: #cad7df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7fa; color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 56rem; margin: auto; padding: 2rem 1.25rem 3rem; }
+    header, section { background: #fff; border: 1px solid var(--line); border-radius: .75rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1rem; }
+    header { border-top: .35rem solid var(--accent); }
+    h1, h2 { line-height: 1.2; margin: 0 0 .7rem; }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+    h2 { font-size: 1.35rem; }
+    p, ol { margin: .65rem 0; }
+    li + li { margin-top: .4rem; }
+    a { color: var(--accent); text-underline-offset: .16em; }
+    .eyebrow { color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .secondary { color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; color: var(--muted); margin-bottom: .4rem; }
+    th, td { text-align: left; border-bottom: 1px solid var(--line); padding: .55rem .4rem; }
+    thead th { vertical-align: bottom; }
+    tbody th { font-weight: 600; }
+    .result { background: #e9f5f2; }
+    @media print {
+      body { background: #fff; }
+      main { max-width: none; padding: 0; }
+      header, section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Reproduction note · T15 · Figure 2</p>
+      <h1>Card 2024: from neural recordings to WER</h1>
+      <p>On <strong>1,617 matched copy-task trials</strong> across 14 days, the from-scratch GRU and 5-gram word decoder scored <strong>5.79% pooled word error rate (WER)</strong>, versus <strong>4.42%</strong> for the authors’ released online outputs on those same trials.</p>
+      <p class="secondary"><a href="https://doi.org/10.1056/NEJMoa2314132">NEJM paper</a> · <a href="https://doi.org/10.5061/dryad.dncjsxm85">Dryad release</a> · <a href="../../../../fresh_machine_setup.md">Fresh-machine setup</a></p>
+    </header>
+
+    <section>
+      <h2>Same-trial comparison</h2>
+      <table>
+        <caption>Large-vocabulary Figure 2 subset · 10,266 reference words</caption>
+        <thead>
+          <tr><th scope="col">Decoder</th><th scope="col">Mean daily WER ± sample SD</th><th scope="col">Pooled WER</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Authors’ online decoder</th><td>4.85% ± 3.35 pp</td><td>4.42% (454 / 10,266)</td></tr>
+          <tr class="result"><th scope="row">From-scratch GRU + 5-gram</th><td>5.67% ± 1.19 pp</td><td>5.79% (594 / 10,266)</td></tr>
+        </tbody>
+      </table>
+      <p>Our decoder made <strong>140 more word errors</strong>: +0.82 percentage points by the daily mean and +1.36 points pooled, using unrounded rates. The daily mean weights each day equally; pooled WER divides total edits by total reference words. Both arms used the same references and text normalization.</p>
+    </section>
+
+    <section>
+      <h2>What was done</h2>
+      <ol>
+        <li><strong>Matched the recordings.</strong> Linked 1,337 online rows by unique cues and within-day order, and another 280 by frame count and order. These are inferred links, not a publisher-provided crosswalk.</li>
+        <li><strong>Trained from scratch.</strong> Fit a five-layer GRU on 7,007 neural trials for 12,000 optimizer steps, and selected the checkpoint on 1,085 validation trials. Blocks containing matched trials or candidate recordings were excluded from both splits.</li>
+        <li><strong>Decoded and scored.</strong> Ran neural inference with the correct day-specific layer, then a fixed 1-best 5-gram word decoder. Verified one prediction with the same reference for every matched trial.</li>
+      </ol>
+      <p><strong>Run time: about 3 h 21 min</strong> — 2 h 59 min for training and validation, about 2 min for inference, and 20 min for decoding and scoring. Setup and trial matching are excluded.</p>
+    </section>
+
+    <section id="training-time">
+      <h2>Why training took about three hours</h2>
+      <p><strong>The main reason was the shorter training schedule.</strong> We ran 12,000 optimizer updates from random initialization, one-tenth of the 120,000-update schedule in the released Brain-to-Text ’25 competition baseline. We set the learning-rate decay for the shorter run and finished all 12,000 updates; this was not an early stop or a pretrained checkpoint. We did not run the 120,000-update schedule on this split, so this is a comparison of step counts, not a measured 10× speedup or a claim of equivalent WER.</p>
+      <ul>
+        <li><strong>Smaller batches kept long trials manageable on a 16 GB GPU.</strong> Instead of holding 64 padded trials in memory at once, the trainer processed 16 at a time and accumulated gradients over four batches before each update. That preserved a nominal 64-trial effective batch. It is a memory workaround, not a reduction in the number of trial examples processed.</li>
+        <li><strong>Training used CUDA with bfloat16 mixed precision.</strong> PyTorch used lower precision where supported to reduce memory use. Training read the released HDF5 neural features directly through a split-specific view; it did not re-extract features from raw signals.</li>
+        <li><strong>Validation ran every 1,000 updates.</strong> The trainer selected the checkpoint by phoneme error rate on the separate validation split, without running the word decoder at each check. The 5-gram decode ran only after training and inference.</li>
+      </ul>
+      <p>The log recorded <strong>48,000 batches of 16</strong> and <strong>179.43 minutes</strong> for training and validation, or about <strong>0.90 seconds per optimizer update</strong> including validation overhead. We did not time the individual techniques in isolation.</p>
+    </section>
+
+    <section>
+      <h2>What this result does not cover</h2>
+      <p>Eleven of the 1,628 released Figure 2 trials could not be linked unambiguously to neural recordings. The run was offline and did not reproduce the paper’s chronological training, online adaptation, or second-pass language-model rescoring. The paper’s 2.5% headline is for its final five evaluation sessions, not this cohort.</p>
+      <p>The earlier <a href="same_trial_replay.md">decoder-only replay</a> used the authors’ released logits on all 1,628 trials: 5.67% pooled WER for our word decoder versus 4.50% for the authors. That replay did not train a neural model and is separate from the result above.</p>
+    </section>
+
+    <section>
+      <h2>Files for checking or rerunning the result</h2>
+      <ul>
+        <li><a href="neural_reproduction.md#commands">Reproduction commands</a></li>
+        <li><a href="../../results/20261126_dryad_dncjsxm85__hdf5__gru_wfst__figure2_neural/daily.csv">Per-day WER</a> and <a href="../../results/20261126_dryad_dncjsxm85__hdf5__gru_wfst__figure2_neural/trials.csv">scored trials</a></li>
+        <li><a href="../../results/20261126_dryad_dncjsxm85__hdf5__gru_wfst__figure2_neural/cohort.csv">Trial linkage</a>, <a href="../../results/20261126_dryad_dncjsxm85__hdf5__gru_wfst__figure2_neural/unresolved.csv">unresolved trials</a>, and <a href="../../results/20261126_dryad_dncjsxm85__hdf5__gru_wfst__figure2_neural/run.yaml">run configuration</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
