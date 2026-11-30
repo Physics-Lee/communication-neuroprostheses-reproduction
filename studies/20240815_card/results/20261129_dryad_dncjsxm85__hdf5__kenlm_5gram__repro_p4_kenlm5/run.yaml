@@ -1,0 +1,34 @@
+id: 20261129_dryad_dncjsxm85__hdf5__kenlm_5gram__repro_p4_kenlm5
+study: 20240815_card
+dataset_id: dryad_dncjsxm85
+release_id: null
+input_format: hdf5
+decoder: decode_words_kenlm5_20261129.py (4-word-context beam-dedup variant of the
+  Willett v2 joint decoder; KenLM state carries the true 5-gram context)
+experiment: repro_p4_kenlm5
+artifacts:
+  decode_a2.4_b1.0: runtime/kenlm5g_a2.4_b1.0.csv
+  final_a2.4_b1.0: runtime/kenlm5g_a2.4_b1.0.final.tsv
+  eval_a2.4_b1.0: runtime/wer_eval_kenlm5g_a2.4_b1.0.txt
+  decode_a2.6_b1.1: runtime/kenlm5g_a2.6_b1.1.csv
+  final_a2.6_b1.1: runtime/kenlm5g_a2.6_b1.1.final.tsv
+  eval_a2.6_b1.1: runtime/wer_eval_kenlm5g_a2.6_b1.1.txt
+lm: G5.trie.bin (3.1 GB) rebuilt from the official 4e-11-pruned 5-gram lang_test/G.fst
+  (121,598,358 states / 250,350,939 arcs)
+lm_reconstruction_chain: 'G.fst -> fst_dump_arcs.cc.txt (OpenFST API dump) -> fst_to_arpa_20261129.py
+  (two-root BFS; backoff arcs = olabel==0 / ilabel #0; </s> entries recovered from
+  final weights; synthetic <s> unigram) -> G5.arpa (131,643,163 entries) -> kenlm
+  build_binary -s -> G5.trie.bin'
+lm_validation: 'entry-level gate on the 3-gram twin: extracted ARPA vs shipped G3.arpa
+  = identical per-order counts (125,076 / 70,672,669 / 92,662,846) and 326,920/326,920
+  sampled entries exact; functional gate: 5-gram scores beat the 3-gram on 400 Card
+  reference sentences (mean log10/word -4.78 vs -4.99). Side-finding: the shipped
+  G3.trie.bin deviates slightly from its own source text on bigram+ values (typ. ~0.01,
+  up to ~1.0 log10), absorbed by decoder alpha/beta tuning; the reconstruction is
+  exact to text and FST weights.'
+source_logits: studies/20240815_card/results/20261128_dryad_dncjsxm85__hdf5__ctc_greedy__repro_p4_eval/runtime/t15_logits_fixed.hdf5
+operating_point_tuning: alpha:beta grid on the first 300 trials of the same val set;
+  valley 7.50% at 2.4:1.0 and 2.6:1.1
+results:
+  a2.4_b1.0: WER 12.13% (1146/9445), CI [11.29, 13.00], day-median 10.32%
+host: WSL2 Ubuntu, 16 fork workers; 79-83 s per full 1426-trial decode

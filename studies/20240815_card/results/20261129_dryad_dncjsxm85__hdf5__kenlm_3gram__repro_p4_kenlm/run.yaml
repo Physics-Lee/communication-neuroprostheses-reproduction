@@ -1,0 +1,22 @@
+id: 20261129_dryad_dncjsxm85__hdf5__kenlm_3gram__repro_p4_kenlm
+study: 20240815_card
+dataset_id: dryad_dncjsxm85
+release_id: null
+input_format: hdf5
+decoder: decode_words_btot24_v2.py (Willett 3-gram KenLM joint beam, unmodified)
+experiment: repro_p4_kenlm
+artifacts:
+  decode_a2.5_b1.0: runtime/kenlm3g_a2.5_b1.0.csv
+  final_a2.5_b1.0: runtime/kenlm3g_a2.5_b1.0.final.tsv
+  eval_a2.5_b1.0: runtime/wer_eval_kenlm3g_a2.5_b1.0.txt
+  decode_a2.6_b1.05: runtime/kenlm3g_a2.6_b1.05.csv
+  final_a2.6_b1.05: runtime/kenlm3g_a2.6_b1.05.final.tsv
+  eval_a2.6_b1.05: runtime/wer_eval_kenlm3g_a2.6_b1.05.txt
+lm: official 3-gram G3.trie.bin (OpenWebText2, SRILM 1e-9 pruned; Dryad release)
+source_logits: studies/20240815_card/results/20261128_dryad_dncjsxm85__hdf5__ctc_greedy__repro_p4_eval/runtime/t15_logits_fixed.hdf5
+operating_point_tuning: alpha:beta grid-searched on the first 300 trials (~6 sessions)
+  of the same val set; 9 grid rounds, valley at alpha 2.4-2.75
+results:
+  a2.5_b1.0: WER 13.38% (1264/9445), CI [12.58, 14.21], day-median 11.48%
+host: WSL2 Ubuntu, 16 fork workers; 75-77 s per full 1426-trial decode
+oov_note: 'reference vocabulary OOV vs 125,074-word lexicon: 3/9445 tokens (0.03%)'

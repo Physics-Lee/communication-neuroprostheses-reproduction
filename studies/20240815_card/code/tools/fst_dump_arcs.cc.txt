@@ -1,0 +1,113 @@
+// fst_dump_arcs.cc.txt - flat binary dump of an OpenFST vector FST (Card 2024
+// KenLM 5-gram arm, 2026-11-29 experiment).
+//
+// Stored with the .cc.txt double extension (same convention as
+// studies/20210512_willett/code/latgen_lazy.cc.txt): the host machine's
+// DLP policy encrypts bare .cc files at rest, so the source is kept in a
+// readable extension. Copy to <name>.cc inside WSL before building.
+//
+// The Willett 2023 Dryad release ships its n-gram language models only as
+// OpenFST grammar WFSTs; fst_to_arpa_20261129.py reconstructs an ARPA from
+// them but needs the arcs in a simple flat layout first. This helper reads
+// the FST through the official OpenFST API (no binary-format guessing) and
+// writes:
+//
+//   [int64 start][int64 numstates][int64 numarcs]
+//   [float32 final_weight  x numstates]
+//   [int32  narcs          x numstates]
+//   [arc record x numarcs, state order, 16 B each:
+//        float32 weight, int32 ilabel, int32 olabel, int32 nextstate]
+//
+// Build (WSL, OpenFST installed under /usr/local):
+//   cp fst_dump_arcs.cc.txt /tmp/fst_dump_arcs.cc
+//   g++ -O2 -std=c++17 -I/usr/local/include /tmp/fst_dump_arcs.cc \
+//       -o ~/bin/fst_dump_arcs -L/usr/local/lib -lfst
+//
+// Usage: fst_dump_arcs <in.fst> <out.dump>
+
+#include <fst/fst.h>
+#include <fst/vector-fst.h>
+
+#include <cstdint>
+#include <cstdio>
+#include <memory>
+#include <vector>
+
+namespace {
+
+constexpr size_t kArcFlush = 4u << 20;  // flush after 4M buffered arcs
+
+}  // namespace
+
+int main(int argc, char** argv) {
+  if (argc < 3) {
+    std::fprintf(stderr, "usage: fst_dump_arcs <in.fst> <out.dump>\n");
+    return 1;
+  }
+  std::unique_ptr<fst::VectorFst<fst::StdArc>> fst(
+      fst::VectorFst<fst::StdArc>::Read(argv[1]));
+  if (!fst) {
+    std::fprintf(stderr, "fst read failed: %s\n", argv[1]);
+    return 1;
+  }
+  const int64_t start = fst->Start();
+  const int64_t n_states = fst->NumStates();
+  int64_t n_arcs = 0;
+  for (int64_t s = 0; s < n_states; ++s) {
+    n_arcs += fst->NumArcs(s);
+  }
+  std::fprintf(stderr,
+               "loaded: start=%lld states=%lld arcs=%lld\n",
+               static_cast<long long>(start),
+               static_cast<long long>(n_states),
+               static_cast<long long>(n_arcs));
+
+  FILE* out = std::fopen(argv[2], "wb");
+  if (!out) {
+    std::fprintf(stderr, "open failed: %s\n", argv[2]);
+    return 1;
+  }
+  const int64_t meta[3] = {start, n_states, n_arcs};
+  std::fwrite(meta, sizeof(int64_t), 3, out);
+
+  std::vector<float> finals(n_states);
+  for (int64_t s = 0; s < n_states; ++s) {
+    finals[s] = static_cast<float>(fst->Final(s).Value());
+  }
+  std::fwrite(finals.data(), sizeof(float), n_states, out);
+
+  std::vector<int32_t> narcs(n_states);
+  for (int64_t s = 0; s < n_states; ++s) {
+    narcs[s] = fst->NumArcs(s);
+  }
+  std::fwrite(narcs.data(), sizeof(int32_t), n_states, out);
+
+  std::vector<fst::StdArc> buffer;
+  buffer.reserve(kArcFlush + 1024);
+  int64_t written = 0;
+  for (int64_t s = 0; s < n_states; ++s) {
+    for (fst::ArcIterator<fst::VectorFst<fst::StdArc>> it(*fst, s);
+         !it.Done(); it.Next()) {
+      buffer.push_back(it.Value());
+      if (buffer.size() >= kArcFlush) {
+        std::fwrite(buffer.data(), sizeof(fst::StdArc), buffer.size(), out);
+        written += static_cast<int64_t>(buffer.size());
+        buffer.clear();
+      }
+    }
+  }
+  if (!buffer.empty()) {
+    std::fwrite(buffer.data(), sizeof(fst::StdArc), buffer.size(), out);
+    written += static_cast<int64_t>(buffer.size());
+  }
+  std::fclose(out);
+  if (written != n_arcs) {
+    std::fprintf(stderr, "arc count mismatch: %lld != %lld\n",
+                 static_cast<long long>(written),
+                 static_cast<long long>(n_arcs));
+    return 1;
+  }
+  std::fprintf(stderr, "dumped %lld arcs -> %s\n",
+               static_cast<long long>(written), argv[2]);
+  return 0;
+}

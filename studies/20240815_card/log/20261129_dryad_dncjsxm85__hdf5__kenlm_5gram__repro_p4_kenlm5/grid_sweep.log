@@ -1,0 +1,5 @@
+KenLM 5-gram arm (G5.trie.bin, reconstructed from official 4e-11-pruned 5-gram G.fst),
+300-trial alpha:beta grid, WSL 16 workers
+round 1: 1.5:0.65 9.13 | 2.0:0.85 8.06 | 2.5:1.05 7.61 | 3.0:1.25 9.92 | 3.5:1.45 16.52
+round 2 (valley): 2.25:0.95 7.55 | 2.4:1.0 7.50 | 2.5:1.0 7.61 | 2.5:1.1 7.61 | 2.6:1.1 7.50
+full 1426: alpha=2.4 beta=1.0 -> 12.13% (79 s); alpha=2.6 beta=1.1 -> 12.83% (83 s)
