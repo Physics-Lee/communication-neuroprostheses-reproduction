@@ -1,0 +1,7 @@
+id: 20261130_dryad_hqbzkh1p6__zip__char_5gram_beam__rescore_official_outputs
+study: 20231201_fan
+dataset_id: dryad_hqbzkh1p6
+release_id: null
+input_format: zip
+decoder: char_5gram_beam
+experiment: rescore_official_outputs

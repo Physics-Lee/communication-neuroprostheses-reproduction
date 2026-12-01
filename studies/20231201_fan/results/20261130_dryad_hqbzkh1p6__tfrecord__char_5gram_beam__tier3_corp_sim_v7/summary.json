@@ -1,0 +1,104 @@
+{
+ "sessions": [
+  {
+   "session": "t5.2022.09.29",
+   "n": 40,
+   "pool": 34,
+   "pre": 17.6,
+   "mid": 6.8,
+   "post": 5.9
+  },
+  {
+   "session": "t5.2022.10.06",
+   "n": 40,
+   "pool": 34,
+   "pre": 42.4,
+   "mid": 16.2,
+   "post": 14.6
+  },
+  {
+   "session": "t5.2022.10.18",
+   "n": 40,
+   "pool": 34,
+   "pre": 24.1,
+   "mid": 17.6,
+   "post": 19.1
+  },
+  {
+   "session": "t5.2022.10.25",
+   "n": 37,
+   "pool": 31,
+   "pre": 24.6,
+   "mid": 12.2,
+   "post": 10.8
+  },
+  {
+   "session": "t5.2022.10.27",
+   "n": 40,
+   "pool": 34,
+   "pre": 28.5,
+   "mid": 18.4,
+   "post": 13.9
+  },
+  {
+   "session": "t5.2022.11.01",
+   "n": 40,
+   "pool": 34,
+   "pre": 27.7,
+   "mid": 10.0,
+   "post": 11.2
+  },
+  {
+   "session": "t5.2022.11.03",
+   "n": 40,
+   "pool": 34,
+   "pre": 18.4,
+   "mid": 13.2,
+   "post": 10.8
+  },
+  {
+   "session": "t5.2022.12.08",
+   "n": 40,
+   "pool": 34,
+   "pre": 15.2,
+   "mid": 7.6,
+   "post": 7.8
+  },
+  {
+   "session": "t5.2022.12.15",
+   "n": 20,
+   "pool": 14,
+   "pre": 28.5,
+   "mid": 11.2,
+   "post": 9.2
+  },
+  {
+   "session": "t5.2023.02.28",
+   "n": 40,
+   "pool": 34,
+   "pre": 31.6,
+   "mid": 21.7,
+   "post": 20.9
+  }
+ ],
+ "protocol": {
+  "pseudo": "official lm_decoded labels",
+  "scope": "FULL decoder (per-session input layer + shared backend)",
+  "eval": "final 6 trials per session NEVER trained on (leakage-free)",
+  "steps": 500,
+  "lr": 5e-05,
+  "replay_frac": 0.3,
+  "grad_global_norm_clip": 10.0,
+  "backend_vars": 9
+ },
+ "summary": {
+  "mean_pre": 25.9,
+  "mean_post": 12.4,
+  "v6_ref": {
+   "mean_pre": 26.9,
+   "mean_post": 6.2,
+   "eval": "batch"
+  },
+  "static_ref": 50.85
+ }
+}

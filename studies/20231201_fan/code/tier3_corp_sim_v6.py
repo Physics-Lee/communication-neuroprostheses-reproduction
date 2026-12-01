@@ -42,7 +42,7 @@ from tier3_corp_sim_v5 import cer  # noqa: E402
 from neuralDecoder.neuralSequenceDecoder import NeuralSequenceDecoder  # noqa: E402
 from omegaconf import OmegaConf  # noqa: E402
 
-DATA = (study_path("20231201_fan", 'data/extracted/CORP_data_release/'))
+DATA = (study_path("20231201_fan", 'data/extracted/CORP_data_release/') + os.sep)
 STEPS = 500
 LR = 5e-5
 REPLAY_FRAC = 0.3

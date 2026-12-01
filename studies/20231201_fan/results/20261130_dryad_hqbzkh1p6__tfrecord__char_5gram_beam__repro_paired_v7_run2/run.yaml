@@ -1,0 +1,13 @@
+id: 20261130_dryad_hqbzkh1p6__tfrecord__char_5gram_beam__repro_paired_v7_run2
+study: 20231201_fan
+dataset_id: dryad_hqbzkh1p6
+release_id: null
+input_format: tfrecord
+decoder: char_5gram
+split: final_six_trials_per_session
+backend: torch-cuda
+note: "Nondeterminism diagnostic: identical invocation to the parent run (seed 9,\
+  \ torch-cuda, 10 x 500 steps) yet greedy 231/500 = 46.2% and beam 224/500 = 44.8%\
+  \ differ from run1 (242/227) \u2014 the cuDNN GRU backward (atomicAdd) makes the\
+  \ torch-cuda adaptation path nondeterministic at fixed seed, so replay-arm reconciliation\
+  \ is distributional, not byte-exact. Online arm again 60/60 exact (8/500)."

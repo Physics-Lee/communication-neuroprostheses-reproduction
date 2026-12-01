@@ -34,7 +34,7 @@ NSD_ROOT = os.path.abspath(os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
     "../open_source_code_for_reference/CORP/NeuralDecoder"))
 sys.path.insert(0, NSD_ROOT)
-DATA = (study_path("20231201_fan", 'data/extracted/CORP_data_release/'))
+DATA = (study_path("20231201_fan", 'data/extracted/CORP_data_release/') + os.sep)
 OUT = (study_path("20231201_fan", 'result/tier2_seed_model_inference.json'))
 
 SEED_SESSIONS = [

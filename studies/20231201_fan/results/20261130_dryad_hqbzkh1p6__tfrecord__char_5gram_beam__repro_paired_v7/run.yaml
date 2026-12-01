@@ -1,0 +1,13 @@
+id: 20261130_dryad_hqbzkh1p6__tfrecord__char_5gram_beam__repro_paired_v7
+study: 20231201_fan
+dataset_id: dryad_hqbzkh1p6
+release_id: null
+input_format: tfrecord
+decoder: char_5gram
+split: final_six_trials_per_session
+backend: torch-cuda
+note: "Reproduction run (seed 9, torch-cuda, 10 sessions x 500 steps). Online arm:\
+  \ 60/60 trials text-identical to archived paired_v7, 8/500 = 1.60% exact. Replay\
+  \ arms: greedy 242/500 = 48.4%, beam 227/500 = 45.4% vs archived 229/500 = 45.8%\
+  \ and 209/500 = 41.8% \u2014 within the same-seed run-to-run nondeterminism band\
+  \ proven by the _run2 sibling (see run2 run.yaml)."

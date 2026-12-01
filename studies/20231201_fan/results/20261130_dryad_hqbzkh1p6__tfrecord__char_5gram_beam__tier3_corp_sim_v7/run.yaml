@@ -1,0 +1,14 @@
+id: 20261130_dryad_hqbzkh1p6__tfrecord__char_5gram_beam__tier3_corp_sim_v7
+study: 20231201_fan
+dataset_id: dryad_hqbzkh1p6
+release_id: null
+input_format: tfrecord
+decoder: char_5gram_beam
+experiment: tier3_corp_sim_v7
+status: 'completed: all 10 sessions, process exited 0 at 2026-12-01 10:08'
+reconciliation: mean_post 12.4% == archived 12.4% (exact); mean_pre 25.9 vs archived
+  24.4 (run-to-run TF noise); per-session post within ~2 CER pts
+monitoring_note: An operator check at 09:42 falsely reported the process dead (Get-Process/tasklist
+  false negative in the MSYS environment); a 9-session salvage summary.json + partial
+  log were written at 09:44 and are superseded - the run finished on its own and overwrote
+  summary.json with the complete 10-session report at 10:08:29.

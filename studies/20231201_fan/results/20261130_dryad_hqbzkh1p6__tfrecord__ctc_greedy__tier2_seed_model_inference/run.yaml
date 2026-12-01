@@ -1,0 +1,7 @@
+id: 20261130_dryad_hqbzkh1p6__tfrecord__ctc_greedy__tier2_seed_model_inference
+study: 20231201_fan
+dataset_id: dryad_hqbzkh1p6
+release_id: null
+input_format: tfrecord
+decoder: ctc_greedy
+experiment: tier2_seed_model_inference
