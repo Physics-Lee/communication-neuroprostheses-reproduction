@@ -293,10 +293,10 @@ panel_b_dataset_size:
     span 89 d'
   openness_code: 2
 - label: Jude et al., 2026a (T18)
-  released_sentences: 1033
-  sentences_display: 1,033
+  released_sentences: 1035
+  sentences_display: 1,035
   study_key: Jude et al., 2026a
-  span_note: '9 d/sess
+  span_note: '8 d/sess
 
     89 blks
 
@@ -379,7 +379,7 @@ panel_cd_online_wer_speed:
   vocab_tag: 125k
   openness_code: 2
   daily_series: jude26a_t18
-  released_days: 9
+  released_days: 8
 - label: Jude et al., 2026b (T17)
   study_key: Jude et al., 2026b
   vocab_tag: 125k

@@ -311,30 +311,30 @@ _STUDIES_B64 = (
     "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"
-    "+iIR0Qps6HS9RIoPvVUcwaMnRdoXVq2llcLpQNrmzlBXjZ3OkJ+10d7b1FcVc/KOH0OlmmuYehJWWyw8wFKnbXf74N/A0mgdUdZX"
-    "hHMbZ9FGYtT0dtpxMfn1Srd0YzF2kVOJlhOjdvc553L3e3xlXzizN2/O7mT3m2s65acItUbumEqw4k2UjH2VMHDEGKc6VmTnjIlt"
-    "8AxjG7bBQQcwF+YhORG6itvfuqaceWvBUu0jbh3b39x4mG9wD4nMGyt2vxmTaTNi93u0XrpJQlbhMl5hxS/cvANjLIjcicgUq6TY"
-    "kN39Q8qLqt9Y6rt1rC2T3dgR5935Y3i8qdZze1u8O42M9dRtF8+Hz9V9ss0RddxM1ZYbxWBAjLDWiw0WlDxexh1xZE3uSttZM3gS"
-    "0HzQtztObZWjUEvuRVsih4DhBjVTDSolFV+vlXun0I7H1Wyz9jiG6A9r6HCOlXy4VXscDfPxq5vs5ZMw3NOHXp3ySSz5INnOul18"
-    "8ZbH345hbGGqaoXbTw6pKM87ErvDEakpya5h/fN7oK4Ek8XSbIca3mSdeoo/gRVCnH1DMIKMEDoXtQ9kWthiFaR+cejtwo0XSpLC"
-    "Eoen7xQXug89Is5/JuLAWqZG1aOc+ZKMQ+cKPzOKu6vEwfwMxXk6sS8+hdvQDELSIbuPjl7KwjsneCz15cHTRvU3ViZcX5XbbyIB"
-    "rknAv+vYNeu0dqnd4GDaJOFOUT08/Ojo6ZPnRJqik7wW3CpMPE+WCxSOBAMYDI1a4d/rb7g1eviyGfA5bLj1a8BNNgmACFVqM+f+"
-    "Dv0wo2XajraatqM2rAyFNWClb7dtR1sq8KAW5dFiPyRHT1+WfiTnHWiiuS3bU4SnLfCnlMq5wQ+07iq+og+4ZfQWVRCTVj/YYypc"
-    "6zzZk+dgguKqMipBLcq3VFc4/87WR2eGTe/IDjWY3bJDRRYmMLtKDBO9LHyq3PpEGPRanxa3lYm/INcuHQxGxq8vvFBX7Puur/C5"
-    "ZF/qjupY7946Mj2xkluX1RCkTNg6ahH07jm2oIs0Ry5rAHcVTTCwiNi7t9RUHUyXkELROOI2jHJZv1Y86tfE4KJWsKwe0M6xNDXs"
-    "DsxZmskCw0rMIxhoMrHvwyozPr4UJxJgcct1DL10ED71xIGbpDE+je6z397IEyphZazmUwpDDeOjnji0mqxDcC4W3t6gUscAp6WW"
-    "64g2nRhDHJQkVY6eiVV711/AW50LczGsWYl/NsFzaDybG47nUdw0CcukxXXUvTfwW7i+xQxEv7bOV0aLr1pitv5+kBeKn0bykspG"
-    "gK5agEQMDd+oyH2H0J/otsDHSAABUXnmr9wKwAhBGasExYzB93WbGwSVua1XwjdVY8s+gdgqsJhjafdXIovxZo0svq1GVidUqNGA"
-    "irmtRlYfVHTxc0xzMocFpMSIptqK3mfO9XhFVUl3C4zP4Ye0Pk6FLDCABng+s8+cy+etpvsm33hQm8qgomFQ4x4ParNK/mA0m3Vp"
-    "/iFc36L5WHChrvlm6+dQWmJ6NF9GXFZJNVlQVx3F7uAFvnEnbHjCqPyvhzrKrn7KjLF5Owz/EsMo/2I33iKTArJvNwDHb+09UTrg"
-    "GusFXK4wN8jXsFQ8/qY7hn6P+RplpuEIzMxA/BRXezdaNm3BnNNim/ZmdIegjQWvH868RJw7L36PKwegVkEfHmfJ0qD2aYwIEzUx"
-    "hvt8U/HrhuyfbPHSOMOSrCOCf/AN9UzFjfKuWyQWmllhphp2TPHrPXll08RL5W/b1RyK7jQP7QbFTYtNMcPgyv2Ussrm2EUvC0ah"
-    "C0rHZfMgSxgEl9i4FZp6ZG3/rdTGWWsYtBxJ4mC/LB2//VdRr3uiGh4wji782Kth5/yzNuMO+svH36bmL+ptExbZtYq+53f1aPsN"
-    "dDqvCH9xcaFWNFYdR4th6F0kw8pFJS87oBRzn53kVACkoXe5yjJK4eMChtaLFVE2ferK4i1bsCMISHCRU/2JSK19jIRvP0bSpiWq"
-    "NY6RAJDM7cdI+mjpyJ/N0308x1k5p6XRnSFT9UqRAk277h5RIfDL7tB97g5p2l0exyom/DalFIF9HMO6vx9XLRMMl9EKC6u6naG2"
-    "47xxK35YI8nQbm27dsvqgRD+/s2a+IslaHta7ursHzyVmLLM8hcmzWpJuPIMySvhRr0SyHrVUx2uv5trIA1/lf106geLGtzmnzVl"
-    "vcqdplc52l71Vo57ReWN8q67OkHSZjSzWRbL6i4Wp7HhYpWolmbo9xd60FlnjTh+rRpxHchhitbYWXWuVyOuDzmijhaTBZewZlRH"
-    "DUX8pb6b1IhriPzMSejzKxhHdrurBO71VljEGb5BFIGr4CVZusn1u85p/8P/A3WfMEM="
+    "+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"
 )
 
 _WORLD_110M_B64 = (
@@ -3743,7 +3743,7 @@ document.documentElement.classList.add('js');</script>
       <b>Table 2. Released data and decoding performance across eight open-data datasets (11 participant splits).</b>
       Text WERs are equal-day means ± sample SD of daily WERs (100 × word edits/reference words; SD denominator N − 1 for N days). Single-day SD is omitted.
       Online and reproduced WERs use the same evaluation dates; the eval-sent columns quantify how the evaluated sentence sets differ (Kunz rows coincide). Reproduced WER is after language modeling. Voice WER is a listener median.
-      Released blocks counts the experimental blocks in each release (—, none defined). Online eval sents counts the released sentences scored behind the online columns (voice: the 90 listener-transcription trials); reproduced eval sents counts archived offline sentences on the same dates (—, none).
+      Released sentences and recording days count the released trials with reference transcripts and the recording days that hold them (label-withheld blind test partitions excluded; Jude et al., 2026a rows: typing sessions only, with short and single-character copy cues counted as sentences). Released blocks counts the experimental blocks in each release (—, none defined). Online eval sents counts the released sentences scored behind the online columns (voice: the 90 listener-transcription trials); reproduced eval sents counts archived offline sentences on the same dates (—, none).
     </p>
     <!-- Eval-sent counts: per-study sums of figure2cd_daily.csv (wer_trials) and figure2f_daily.csv (trials), audited 2026-11-27; Wairagkar's 90 is the published listener-transcription cohort. -->
     <table class="cohort-tbl" aria-label="Table 2: Reproduction benchmark values">
@@ -3766,7 +3766,7 @@ document.documentElement.classList.add('js');</script>
         <tr class="repro-row" data-id="kunz2025"><td>Kunz et al., 2025 [12]</td><td>T15</td><td>720</td><td>18</td><td>3</td><td>2</td><td>—</td><td>43.3±23.8</td><td>91.65±1.71</td><td>55</td><td>55</td></tr>
         <tr class="repro-row" data-id="kunz2025"><td>Kunz et al., 2025 [12]</td><td>T16</td><td>450</td><td>14</td><td>2</td><td>1</td><td>—</td><td>44.4</td><td>105.61</td><td>35</td><td>35</td></tr>
         <tr class="repro-row" data-id="jude2026a"><td>Jude et al., 2026a [8]</td><td>T17</td><td>668</td><td>47</td><td>8</td><td>6</td><td>6.8±1.8</td><td>10.5±3.1</td><td>11.28±6.67</td><td>161</td><td>104</td></tr>
-        <tr class="repro-row" data-id="jude2026a"><td>Jude et al., 2026a [8]</td><td>T18</td><td>1,033</td><td>89</td><td>9</td><td>7</td><td>14.0±4.5</td><td>3.5±0.6</td><td>7.61±2.69</td><td>580</td><td>140</td></tr>
+        <tr class="repro-row" data-id="jude2026a"><td>Jude et al., 2026a [8]</td><td>T18</td><td>1,035</td><td>89</td><td>8</td><td>7</td><td>14.0±4.5</td><td>3.5±0.6</td><td>7.61±2.69</td><td>580</td><td>140</td></tr>
         <tr class="repro-row" data-id="jude2026b"><td>Jude et al., 2026b [7]</td><td>T17</td><td>3,674</td><td>96</td><td>13</td><td>4</td><td>34.1±7.7</td><td>66.5±18.1</td><td>46.08±22.30</td><td>469</td><td>131</td></tr>
       </tbody>
     </table>
