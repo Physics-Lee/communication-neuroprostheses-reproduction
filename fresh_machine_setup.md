@@ -12,7 +12,8 @@ Yes — all eight studies use one layout, so everything you learn in one study t
 
 ```text
 studies/yyyymmdd_author/            # eight of these, structurally identical
-├── tutorial.ipynb                  # THE per-study guide: prepare data → reproduce → score
+├── README.md                       # THE per-study step-by-step guide: download → environment → convert → train → metric (Card and Jude 26a written; the rest in progress)
+├── tutorial.ipynb                  # interactive companion: zero-download archive-scoring cells + the same command blocks
 ├── code/                           # train.py · infer.py · decode.py · evaluate.py (same names everywhere)
 ├── data/
 │   ├── raw/<release>/              # publisher archives land here, never modified
@@ -76,7 +77,7 @@ python shared/tools/validate_session.py <study>/data/processed/<participant>/<fi
 | Jude 2026a | per-session NPZ | `train.py --participant t17` (joint) or `pytorch_port/train.py --npz FILE` (single) |
 | Jude 2026b | trainer HDF5 | `train.py 1000 RUN 500` (21 min) |
 
-Then `infer.py` exports only the evaluation split's predictions (880 trials for W2023, 1426 for Card, 417 for Jude 2026b, 100 for Kunz, 63 sentences for W2021 — see Q5 for why those exact counts). Full arguments for every command are each tutorial's "Reproduce and score" section.
+Then `infer.py` exports only the evaluation split's predictions (880 trials for W2023, 1426 for Card, 417 for Jude 2026b, 100 for Kunz, 63 sentences for W2021 — see Q5 for why those exact counts). Full arguments for every command are each study guide's "Reproduce and score" section (the READMEs for Card and Jude 26a; the tutorial Notebooks for the rest).
 
 ## 4. Which code computes the metrics?
 

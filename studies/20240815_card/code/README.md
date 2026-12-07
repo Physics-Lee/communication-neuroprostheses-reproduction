@@ -68,7 +68,8 @@ Figures: plot_btot25.py, plot_card24_figs.py, plot_card24_scopes.py,
 | `train_btot25_step2.py` | Step-2 baseline of the rapid-calibration plan: 40 training days, last 5 val days excluded. |
 | `train_bigrun.py` | Scratch training with session subsets and/or the BiGRU architecture (T2a 44-sess, T2b 39-sess, T4 biGRU); monkeypatches `calib_models.BiGRUDecoder` into the trainer. |
 | `calib_models.py` | `BiGRUDecoder`: Yoon-2026-style bidirectional upgrade of the official GRUDecoder (same CTC interface). |
-| `eval_val_per.py` | Phase-1 evaluation: pretrained or self-trained RNN inference + greedy CTC PER (mirrors official `evaluate_model.py` semantics). Produces `val_greedy_per_trial.csv`. |
+| `eval_val_per.py` | Phase-1 evaluation: pretrained or self-trained RNN inference + greedy CTC PER (mirrors official `evaluate_model.py` semantics). Produces `val_greedy_per_trial.csv`. Note: kept for provenance — it passes the *val-subset position* as the day index, the routing bug `dump_logits_fixed.py` fixes. |
+| `score_logits_per.py` | Greedy CTC PER scorer over a dumped `t15_logits_fixed.hdf5` (official fold: argmax → collapse repeats → drop blank; pooled + per-session). No GPU or model rebuild needed; the day-index routing in the logits dump is already fixed. |
 | `eval_btot25_fromscratch.py` | Final eval of the from-scratch `run_120k` checkpoint (same semantics as `eval_val_per.py`). |
 | `eval_p4_retrain.py` | Final eval of the P4 retrain checkpoint (`run_p4_20261013`). |
 | `run_zeroshot_all.py` | Driver: zero-shot `eval_val_per.py` for all 5 excluded days. |
