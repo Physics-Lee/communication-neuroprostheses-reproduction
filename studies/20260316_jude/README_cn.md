@@ -5,10 +5,11 @@
 | 预算 | 耗时 |
 |---|---|
 | 第 0–5 步（单个 session，1,000 批） | ≈ 15 分钟 |
-| 单个 session，完整 10,000 批 | 0.3–5 小时 |
-| 全部 16 个 session，多会话联合 + 热启动 | ≈ 2 小时（T17）/ 5–10 小时（T18） |
+| 全部 16 个 session，多会话联合 + 热启动（第 6 步——归档数字的来源） | 训练 ≈ 2 小时（T17）/ 5–10 小时（T18），另加 16 个 session 的一次性转换 |
 
 ## 第 0 步 —— 环境（一次性）
+
+硬件检查——这就是全部的"选机器"：**一块 ≥ 8 GB 显存的 NVIDIA CUDA GPU**（训练峰值 11.5 GB）。其余无要求，台式和笔记本都验证过。用 `nvidia-smi` 查看。没有 GPU 时：在 CPU 上跑零下载的[伴侣 notebook](tutorial.ipynb) 代替。
 
 ```powershell
 conda env create -f environment.yml
@@ -29,6 +30,8 @@ python -m zipfile -e "studies/20260316_jude/data/raw/dryad_cz8w9gjjk/dryad_cz8w9
 预期：`data/extracted/dryad_cz8w9gjjk/Data/t17/` 与 `.../Data/t18/`，各 8 个 session 文件夹，内含发布方 `.mat` 打字 block。
 
 ## 第 3 步 —— 转换单个 session（MAT → TFRecord → NPZ）
+
+*测试集在此选取*：第一条命令末尾的 `20` 是该 session 官方的 `num_test_trials`——合格 trial 用固定 NumPy seed-9 洗牌后，最后 20 个即测试集（60/20）。这是作者逐 session 的官方转换参数（各 session 的 `mat_to_tfrecord_params.json` 有记录），因此任何新跑一遍得到的测试集与归档 run 逐 trial 一致。
 
 ```powershell
 python studies/20260316_jude/code/prepare_data.py t17.2024.04.25 1,3,4,5 20
@@ -53,7 +56,7 @@ FINAL val CER 0.6735 | best 0.6735 | total 0.20 h
 TRAIN_DONE
 ```
 
-该 session 的完整预算（`--batches 10000`；归档 5,451 批带早停）：best CER **0.27**；多会话臂（第 6 步）：**0.2031**。两位参与者都用 `--n-features 768`。
+同一条命令改 `--batches 10000` 即可把该 session 训到完整预算（归档早停 run：best CER **0.27**）；多会话臂（第 6 步）在本 session 达 **0.2031**。两位参与者都用 `--n-features 768`。
 
 ## 第 5 步 —— 导出留出集预测
 

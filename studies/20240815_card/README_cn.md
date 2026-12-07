@@ -10,6 +10,8 @@
 
 ## 第 0 步 —— 环境（一次性）
 
+硬件检查——这就是全部的"选机器"：**一块 ≥ 8 GB 显存的 NVIDIA CUDA GPU**（训练峰值 13 GB；纯推理 8 GB 够）。其余无要求，台式和笔记本都验证过。用 `nvidia-smi` 查看。低于此配置：只在 8 GB 卡上跑第 3 步（发布权重、不训练），或在 CPU 上跑零下载的[伴侣 notebook](tutorial.ipynb)。
+
 ```powershell
 conda env create -f environment.yml
 conda activate bci-repro
@@ -35,6 +37,8 @@ python -m zipfile -e "studies/20240815_card/data/raw/dryad_dncjsxm85/dryad_dncjs
 预期：`data/extracted/dryad_dncjsxm85/hdf5_data_final/` 下有 **45 个 session 文件夹**（这就是训练器的原生输入——无需转换），以及 `data/checkpoints/dryad_dncjsxm85/t15_pretrained_rnn_baseline/checkpoint/best_checkpoint`。
 
 ## 第 3 步 —— 给作者发布的 RNN 打分（不训练）
+
+*测试集在此出现*：打分的 1,426 个 trial 是作者发布的**验证 split**（41 sessions）——发布数据中唯一可打分的留出数据（`data_test.hdf5` 不带标签）。切分是作者预先切在每个 `data_val.hdf5` 里的，没有需要运行的选取步骤。
 
 ```powershell
 python studies/20240815_card/code/infer.py "studies/20240815_card/data/checkpoints/dryad_dncjsxm85/t15_pretrained_rnn_baseline"

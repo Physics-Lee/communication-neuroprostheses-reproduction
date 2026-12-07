@@ -10,6 +10,8 @@ All commands run from the repository root. Verified 2026-12-07 on a 16 GB laptop
 
 ## Step 0 — Environment (once)
 
+Hardware check — this is the whole "machine selection": an **NVIDIA CUDA GPU with ≥ 8 GB VRAM** (training peaks at 13 GB; inference fits in 8 GB). No other machine requirement; both a desktop and a laptop were verified. Check with `nvidia-smi`. Below that, run only Step 3 (released weights, no training) on any 8 GB card, or the zero-download [companion notebook](tutorial.ipynb) on CPU.
+
 ```powershell
 conda env create -f environment.yml
 conda activate bci-repro
@@ -35,6 +37,8 @@ python -m zipfile -e "studies/20240815_card/data/raw/dryad_dncjsxm85/dryad_dncjs
 Expected: `data/extracted/dryad_dncjsxm85/hdf5_data_final/` with **45 session folders** (this is already the trainer's native input — no conversion step), and `data/checkpoints/dryad_dncjsxm85/t15_pretrained_rnn_baseline/checkpoint/best_checkpoint`.
 
 ## Step 3 — Score the authors' released RNN (no training)
+
+*Where the test set appears:* the 1,426 trials scored here are the authors' released **validation split** (41 sessions) — the only scoreable held-out data in the release (`data_test.hdf5` ships without labels). The split is the authors', pre-cut in every `data_val.hdf5`; there is no selection step to run.
 
 ```powershell
 python studies/20240815_card/code/infer.py "studies/20240815_card/data/checkpoints/dryad_dncjsxm85/t15_pretrained_rnn_baseline"

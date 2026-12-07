@@ -5,10 +5,11 @@ All commands run from the repository root. Verified 2026-12-07 on a 16 GB laptop
 | Budget | Wall time |
 |---|---|
 | Steps 0–5 (one session, 1,000 batches) | ≈ 15 min |
-| One session, full 10,000 batches | 0.3–5 h |
-| All 16 sessions, multisession joint + warm-start | ≈ 2 h (T17) / 5–10 h (T18) |
+| All 16 sessions, multisession joint + warm-start (Step 6 — the archived numbers) | ≈ 2 h (T17) / 5–10 h (T18) of training, plus one-time conversion of all 16 sessions |
 
 ## Step 0 — Environment (once)
+
+Hardware check — this is the whole "machine selection": an **NVIDIA CUDA GPU with ≥ 8 GB VRAM** (training peaks at 11.5 GB). No other machine requirement; both a desktop and a laptop were verified. Check with `nvidia-smi`. Without a GPU, run the zero-download [companion notebook](tutorial.ipynb) on CPU instead.
 
 ```powershell
 conda env create -f environment.yml
@@ -29,6 +30,8 @@ python -m zipfile -e "studies/20260316_jude/data/raw/dryad_cz8w9gjjk/dryad_cz8w9
 Expected: `data/extracted/dryad_cz8w9gjjk/Data/t17/` and `.../Data/t18/`, 8 session folders each with the publisher's `.mat` typing blocks.
 
 ## Step 3 — Convert one session (MAT → TFRecord → NPZ)
+
+*Where the test set is selected:* the trailing `20` in the first command is the official `num_test_trials` for this session — kept trials are shuffled with a fixed NumPy seed 9 and the last 20 become the test set (60/20). These are the authors' per-session conversion parameters (recorded per session in `mat_to_tfrecord_params.json`), so any fresh run gets trial-identical test sets to the archived runs.
 
 ```powershell
 python studies/20260316_jude/code/prepare_data.py t17.2024.04.25 1,3,4,5 20
@@ -53,7 +56,7 @@ FINAL val CER 0.6735 | best 0.6735 | total 0.20 h
 TRAIN_DONE
 ```
 
-Full budget on this session (`--batches 10000`, archived 5,451 batches with early stop): best CER **0.27**; the multisession arm (Step 6): **0.2031**. Both participants take `--n-features 768`.
+Same command with `--batches 10000` trains this single session to its full budget (archived early-stop run: best CER **0.27**); the multisession arm (Step 6) reaches **0.2031** on this session. Both participants take `--n-features 768`.
 
 ## Step 5 — Export held-out predictions
 
