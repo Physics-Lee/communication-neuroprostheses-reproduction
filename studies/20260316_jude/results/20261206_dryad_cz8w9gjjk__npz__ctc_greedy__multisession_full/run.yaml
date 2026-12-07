@@ -1,0 +1,25 @@
+id: 20261206_dryad_cz8w9gjjk__npz__ctc_greedy__multisession_full
+study: 20260316_jude
+source: https://doi.org/10.5061/dryad.cz8w9gjjk
+scope: Full multisession training reproduction of the archived 20261124_import_multisession run
+data:
+  raw_archive: studies/20260316_jude/data/raw/dryad_cz8w9gjjk/dryad_cz8w9gjjk__Data.zip
+  raw_sha256: 7c13aaefa1fa1bae8132401deccd6110fc0abc63d11e0bea4ee041bf92914fed
+  converted_sessions: 16/16 via data/splits/dryad_cz8w9gjjk__typing_conversion.csv
+  session_export_validation: 16/16 PASS (shared/tools/validate_session.py --source trials)
+environment:
+  machine: laptop (RTX 4090 Laptop 16 GB, 32 GB RAM)
+  python: 3.14.5, torch 2.14.0+cu126, tensorflow 2.22.0 (conversion only)
+training:
+  command: python studies/20260316_jude/code/train.py --participant <t17|t18> --out-root <this run>/runtime/runs_multisess
+  batches: 10000 joint + 1500 fine-tune per session (upstream defaults, seed 1234)
+  t17: completed first attempt
+  t18: attempt 1 crashed at joint step 8700/10000 (exit 0xC0000005, VRAM 16.0/16.4 GiB);
+       four relaunch attempts with PYTORCH_CUDA_ALLOC_CONF=expandable_segments failed at
+       the first training forward with 'CUDA driver error: device not ready' after the crash;
+       final attempt used the original plain configuration and completed (see
+       training_log_crashed_attempt1 for the crashed attempt's joint-phase trajectory).
+outputs:
+  summary: summary.json
+  per_session: runtime/runs_multisess/<arm>/<session>/ (best.pt, test_logits.npz, final_report.json)
+comparison_target: studies/20260316_jude/results/20261124_import_multisession

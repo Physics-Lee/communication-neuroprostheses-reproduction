@@ -1,0 +1,183 @@
+{
+ "run_id": "20261206_dryad_cz8w9gjjk__npz__ctc_greedy__multisession_full",
+ "study": "20260316_jude",
+ "date": "2026-12-07",
+ "t17": {
+  "participant": "t17",
+  "archived_total_hours": 2.334,
+  "new_total_hours": 1.906,
+  "sessions": [
+   {
+    "session": "t17.2024.04.25",
+    "n_train": 60,
+    "n_test": 20,
+    "archived_best_cer": 0.203085,
+    "archived_step": "joint+1075",
+    "new_best_cer": 0.197943,
+    "new_step": "joint+650",
+    "diff_pp": -0.51
+   },
+   {
+    "session": "t17.2024.06.03",
+    "n_train": 120,
+    "n_test": 20,
+    "archived_best_cer": 0.195822,
+    "archived_step": "joint+925",
+    "new_best_cer": 0.182768,
+    "new_step": "joint+175",
+    "diff_pp": -1.31
+   },
+   {
+    "session": "t17.2024.06.04",
+    "n_train": 65,
+    "n_test": 20,
+    "archived_best_cer": 0.185864,
+    "archived_step": "joint+375",
+    "new_best_cer": 0.204188,
+    "new_step": "7850",
+    "diff_pp": 1.83
+   },
+   {
+    "session": "t17.2024.06.05",
+    "n_train": 40,
+    "n_test": 20,
+    "archived_best_cer": 0.242857,
+    "archived_step": "9800",
+    "new_best_cer": 0.259184,
+    "new_step": "8400",
+    "diff_pp": 1.63
+   },
+   {
+    "session": "t17.2024.06.13",
+    "n_train": 27,
+    "n_test": 10,
+    "archived_best_cer": 0.245033,
+    "archived_step": "joint+675",
+    "new_best_cer": 0.231788,
+    "new_step": "joint+700",
+    "diff_pp": -1.32
+   },
+   {
+    "session": "t17.2024.07.09",
+    "n_train": 45,
+    "n_test": 20,
+    "archived_best_cer": 0.184818,
+    "archived_step": "joint+700",
+    "new_best_cer": 0.188119,
+    "new_step": "joint+200",
+    "diff_pp": 0.33
+   },
+   {
+    "session": "t17.2024.07.10",
+    "n_train": 16,
+    "n_test": 4,
+    "archived_best_cer": 0.082278,
+    "archived_step": "joint+475",
+    "new_best_cer": 0.094937,
+    "new_step": "8250",
+    "diff_pp": 1.27
+   },
+   {
+    "session": "t17.2024.07.22",
+    "n_train": 39,
+    "n_test": 20,
+    "archived_best_cer": 0.273517,
+    "archived_step": "joint+1175",
+    "new_best_cer": 0.273517,
+    "new_step": "joint+950",
+    "diff_pp": 0.0
+   }
+  ],
+  "mean_archived_best_cer": 0.201659,
+  "mean_new_best_cer": 0.204056
+ },
+ "t18": {
+  "participant": "t18",
+  "archived_total_hours": 9.787,
+  "new_total_hours": 4.736,
+  "sessions": [
+   {
+    "session": "t18.2024.12.04",
+    "n_train": 56,
+    "n_test": 1,
+    "archived_best_cer": 0.026316,
+    "archived_step": "2800",
+    "new_best_cer": 0.026316,
+    "new_step": "2650",
+    "diff_pp": 0.0
+   },
+   {
+    "session": "t18.2024.12.05",
+    "n_train": 53,
+    "n_test": 20,
+    "archived_best_cer": 0.087859,
+    "archived_step": "joint+450",
+    "new_best_cer": 0.083067,
+    "new_step": "joint+150",
+    "diff_pp": -0.48
+   },
+   {
+    "session": "t18.2025.01.14",
+    "n_train": 60,
+    "n_test": 20,
+    "archived_best_cer": 0.113565,
+    "archived_step": "joint+225",
+    "new_best_cer": 0.108833,
+    "new_step": "7550",
+    "diff_pp": -0.47
+   },
+   {
+    "session": "t18.2025.01.15",
+    "n_train": 78,
+    "n_test": 20,
+    "archived_best_cer": 0.0768,
+    "archived_step": "joint+875",
+    "new_best_cer": 0.0816,
+    "new_step": "8600",
+    "diff_pp": 0.48
+   },
+   {
+    "session": "t18.2025.01.21",
+    "n_train": 90,
+    "n_test": 20,
+    "archived_best_cer": 0.070492,
+    "archived_step": "joint+1125",
+    "new_best_cer": 0.07541,
+    "new_step": "joint+750",
+    "diff_pp": 0.49
+   },
+   {
+    "session": "t18.2025.01.22",
+    "n_train": 88,
+    "n_test": 20,
+    "archived_best_cer": 0.059748,
+    "archived_step": "joint+800",
+    "new_best_cer": 0.070755,
+    "new_step": "joint+325",
+    "diff_pp": 1.1
+   },
+   {
+    "session": "t18.2025.02.04",
+    "n_train": 106,
+    "n_test": 20,
+    "archived_best_cer": 0.071429,
+    "archived_step": "joint+1275",
+    "new_best_cer": 0.061462,
+    "new_step": "joint+825",
+    "diff_pp": -1.0
+   },
+   {
+    "session": "t18.2025.02.05",
+    "n_train": 128,
+    "n_test": 20,
+    "archived_best_cer": 0.109091,
+    "archived_step": "joint+725",
+    "new_best_cer": 0.105785,
+    "new_step": "joint+425",
+    "diff_pp": -0.33
+   }
+  ],
+  "mean_archived_best_cer": 0.076912,
+  "mean_new_best_cer": 0.076653
+ }
+}
