@@ -1,0 +1,115 @@
+{
+  "arm": "kunz25_t15",
+  "n_trials": 105,
+  "n_aug_cands": 16623,
+  "elapsed_sec": 53.18,
+  "peak_vram_gb": 12.98,
+  "fixed_acs030_a055": {
+    "acs": 0.3,
+    "alpha": 0.55,
+    "word_bonus": 0.0,
+    "pooled_wer": 77.881,
+    "equal_day_wer_mean": 78.8575,
+    "equal_day_wer_sd": 24.7728,
+    "n_days": 3,
+    "n_trials": 105,
+    "exact_match_trials": 11,
+    "exact_match_pct": 10.48,
+    "word_errors": 419,
+    "ref_words": 538,
+    "per_day": {
+      "2024.03.03": {
+        "edits": 95,
+        "words": 189,
+        "n_trials": 50,
+        "wer": 50.2646
+      },
+      "2024.12.15": {
+        "edits": 92,
+        "words": 98,
+        "n_trials": 15,
+        "wer": 93.8776
+      },
+      "2025.01.05": {
+        "edits": 232,
+        "words": 251,
+        "n_trials": 40,
+        "wer": 92.4303
+      }
+    },
+    "per_session": {
+      "t15.2024.03.03_imagined_50words_eval": {
+        "edits": 95,
+        "words": 189,
+        "n_trials": 50,
+        "wer": 50.2646
+      },
+      "t15.2024.12.15_imagined_125kwords_eval": {
+        "edits": 92,
+        "words": 98,
+        "n_trials": 15,
+        "wer": 93.8776
+      },
+      "t15.2025.01.05_imagined_125kwords_eval": {
+        "edits": 232,
+        "words": 251,
+        "n_trials": 40,
+        "wer": 92.4303
+      }
+    }
+  },
+  "swept_best": {
+    "acs": 0.4,
+    "alpha": 0.3,
+    "word_bonus": 0.5,
+    "pooled_wer": 74.7212,
+    "equal_day_wer_mean": 76.1206,
+    "equal_day_wer_sd": 27.4994,
+    "n_days": 3,
+    "n_trials": 105,
+    "exact_match_trials": 13,
+    "exact_match_pct": 12.38,
+    "word_errors": 402,
+    "ref_words": 538,
+    "per_day": {
+      "2024.03.03": {
+        "edits": 84,
+        "words": 189,
+        "n_trials": 50,
+        "wer": 44.4444
+      },
+      "2024.12.15": {
+        "edits": 92,
+        "words": 98,
+        "n_trials": 15,
+        "wer": 93.8776
+      },
+      "2025.01.05": {
+        "edits": 226,
+        "words": 251,
+        "n_trials": 40,
+        "wer": 90.0398
+      }
+    },
+    "per_session": {
+      "t15.2024.03.03_imagined_50words_eval": {
+        "edits": 84,
+        "words": 189,
+        "n_trials": 50,
+        "wer": 44.4444
+      },
+      "t15.2024.12.15_imagined_125kwords_eval": {
+        "edits": 92,
+        "words": 98,
+        "n_trials": 15,
+        "wer": 93.8776
+      },
+      "t15.2025.01.05_imagined_125kwords_eval": {
+        "edits": 226,
+        "words": 251,
+        "n_trials": 40,
+        "wer": 90.0398
+      }
+    }
+  }
+}

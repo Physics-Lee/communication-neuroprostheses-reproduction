@@ -1,0 +1,67 @@
+{
+  "arm": "kunz25_t12",
+  "n_trials": 100,
+  "n_aug_cands": 14901,
+  "elapsed_sec": 37.53,
+  "peak_vram_gb": 12.98,
+  "fixed_acs030_a055": {
+    "acs": 0.3,
+    "alpha": 0.55,
+    "word_bonus": 0.0,
+    "pooled_wer": 92.1376,
+    "equal_day_wer_mean": 92.1376,
+    "equal_day_wer_sd": 0.0,
+    "n_days": 1,
+    "n_trials": 100,
+    "exact_match_trials": 1,
+    "exact_match_pct": 1.0,
+    "word_errors": 375,
+    "ref_words": 407,
+    "per_day": {
+      "2023.11.28": {
+        "edits": 375,
+        "words": 407,
+        "n_trials": 100,
+        "wer": 92.1376
+      }
+    },
+    "per_session": {
+      "t12.2023.11.28_imagined_50words_eval": {
+        "edits": 375,
+        "words": 407,
+        "n_trials": 100,
+        "wer": 92.1376
+      }
+    }
+  },
+  "swept_best": {
+    "acs": 0.4,
+    "alpha": 0.7,
+    "word_bonus": 0.5,
+    "pooled_wer": 81.5725,
+    "equal_day_wer_mean": 81.5725,
+    "equal_day_wer_sd": 0.0,
+    "n_days": 1,
+    "n_trials": 100,
+    "exact_match_trials": 2,
+    "exact_match_pct": 2.0,
+    "word_errors": 332,
+    "ref_words": 407,
+    "per_day": {
+      "2023.11.28": {
+        "edits": 332,
+        "words": 407,
+        "n_trials": 100,
+        "wer": 81.5725
+      }
+    },
+    "per_session": {
+      "t12.2023.11.28_imagined_50words_eval": {
+        "edits": 332,
+        "words": 407,
+        "n_trials": 100,
+        "wer": 81.5725
+      }
+    }
+  }
+}
