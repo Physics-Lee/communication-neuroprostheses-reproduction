@@ -214,7 +214,7 @@ def cuda_decoder(original, seed):
     return verify_and_predict, make_step
 
 
-def reproduce(study, output, seed, sessions, steps, backend):
+def reproduce(study, output, seed, sessions, steps, backend, save_logits=False):
     """Train the held-out adaptation experiment and score both outputs.
 
     Parameters
@@ -227,6 +227,9 @@ def reproduce(study, output, seed, sessions, steps, backend):
         Random seed, number of ordered sessions, and updates per session.
     backend : {"tensorflow", "torch-cuda"}
         Native TensorFlow or converted CUDA decoder.
+    save_logits : bool, optional
+        Save each held-out trial's native CTC logits and a JSON manifest for
+        independent decoder experiments. The default is False.
     """
     sys.path.insert(0, str(study / "code"))
     from tier3_corp_sim_official_labels import (
@@ -240,6 +243,9 @@ def reproduce(study, output, seed, sessions, steps, backend):
     from extract_online_trials import display_text, words
 
     output.mkdir(parents=True, exist_ok=False)
+    logits_records = []
+    if save_logits:
+        (output / "logits").mkdir()
     run = {
         "id": output.name, "study": "20231201_fan", "dataset_id": "dryad_hqbzkh1p6",
         "release_id": None, "input_format": "tfrecord", "decoder": "char_5gram",
@@ -329,9 +335,15 @@ def reproduce(study, output, seed, sessions, steps, backend):
                 ))
                 ref_words = words(ref)
                 errors = tuple(editdistance.eval(ref_words, words(h)) for h in (online, greedy, beam))
-                writer.writerow(dict(zip(FIELDS, (
+                row = dict(zip(FIELDS, (
                     session, online_index, i, ref, online, greedy, beam, len(ref_words), *errors,
-                ), strict=True)))
+                ), strict=True))
+                writer.writerow(row)
+                if save_logits:
+                    filename = f"{session}__trial_{i:03d}.npz"
+                    np.savez_compressed(output / "logits" / filename,
+                                        logits=logits.astype(np.float32))
+                    logits_records.append({**row, "logits": f"logits/{filename}"})
                 scores.append((len(ref_words), *errors))
             denominators, online_errors, greedy_errors, beam_errors = map(sum, zip(*scores, strict=True))
             record = {"session": session, "matched_trials": len(scores),
@@ -346,6 +358,10 @@ def reproduce(study, output, seed, sessions, steps, backend):
             stream.flush()
             (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
             print(record, flush=True)
+    if save_logits:
+        (output / "logits_manifest.json").write_text(
+            json.dumps({"trials": logits_records}, indent=2) + "\n", encoding="utf-8",
+        )
 
 
 def main():
@@ -357,11 +373,13 @@ def main():
     parser.add_argument("--sessions", type=int, choices=range(1, 11), default=10)
     parser.add_argument("--steps", type=int, default=500)
     parser.add_argument("--backend", choices=("tensorflow", "torch-cuda"), default="tensorflow")
+    parser.add_argument("--save-logits", action="store_true",
+                        help="Save held-out CTC logits for independent decoder experiments")
     args = parser.parse_args()
     if args.steps < 1:
         parser.error("--steps must be positive")
     reproduce(args.study.resolve(), args.output.resolve(), args.seed, args.sessions, args.steps,
-              args.backend)
+              args.backend, save_logits=args.save_logits)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2 @@
+session,heldout_trial_index,rank,text,acoustic_cost,graph_cost,bigram_selection_cost,gpt2_nll,gpt2_selection_cost,selected_bigram,selected_gpt2
+t5.2022.09.29,34,0,but this year prospects may be better.,1070.400345,125.49878,1321.397905,41.573699951171875,1153.5477449023438,True,True

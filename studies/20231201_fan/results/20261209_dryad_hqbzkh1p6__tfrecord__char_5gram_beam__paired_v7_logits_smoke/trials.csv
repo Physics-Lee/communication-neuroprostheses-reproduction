@@ -1,0 +1,7 @@
+session,online_trial_index,heldout_trial_index,reference,online_text,greedy_text,beam_text,reference_words,online_word_errors,greedy_word_errors,beam_word_errors
+t5.2022.09.29,34,34,but this year prospects may be better.,but this year prospects may be better.,but this year prospecs may be better.,but this year prospecs may be better.,7,0,1,1
+t5.2022.09.29,35,35,"hub, you stick by the stage door.","hub, you stick by the stage door.",hubh you stick by the stage door.,hubh you stick by the stage door.,7,0,1,1
+t5.2022.09.29,36,36,"attica, though important, was not the only teacher of this age.","attica, though important, was not the only teacher of this age.","atiica,r though ipornant, wos not the only teecher of this age.","atiica,r though ipornant, wos not the only teecher of this age.",11,0,4,4
+t5.2022.09.29,37,37,i'll see you wednesday.,i'll see you wednesday.,i'l see you wedpesday.,i'l see you wedpesday.,4,0,2,2
+t5.2022.09.29,38,38,"when suitably lighted, what would it look like?","when suitably lighted, what would it look like?","when suitably lighted, what would hit look like?","when suitably lighted, what would hit look like?",8,0,1,1
+t5.2022.09.29,39,39,"by the time we arrived, the party was already going strong.","by the time we arrived, the party was already going strong.","by the time we arrined, the party was slready going strong.","by the time we arrined, the party was already going strong.",11,0,2,1

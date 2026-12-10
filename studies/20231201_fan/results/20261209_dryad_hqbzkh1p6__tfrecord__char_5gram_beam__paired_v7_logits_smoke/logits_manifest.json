@@ -1,0 +1,88 @@
+{
+  "trials": [
+    {
+      "session": "t5.2022.09.29",
+      "online_trial_index": 34,
+      "heldout_trial_index": 34,
+      "reference": "but this year prospects may be better.",
+      "online_text": "but this year prospects may be better.",
+      "greedy_text": "but this year prospecs may be better.",
+      "beam_text": "but this year prospecs may be better.",
+      "reference_words": 7,
+      "online_word_errors": 0,
+      "greedy_word_errors": 1,
+      "beam_word_errors": 1,
+      "logits": "logits/t5.2022.09.29__trial_034.npz"
+    },
+    {
+      "session": "t5.2022.09.29",
+      "online_trial_index": 35,
+      "heldout_trial_index": 35,
+      "reference": "hub, you stick by the stage door.",
+      "online_text": "hub, you stick by the stage door.",
+      "greedy_text": "hubh you stick by the stage door.",
+      "beam_text": "hubh you stick by the stage door.",
+      "reference_words": 7,
+      "online_word_errors": 0,
+      "greedy_word_errors": 1,
+      "beam_word_errors": 1,
+      "logits": "logits/t5.2022.09.29__trial_035.npz"
+    },
+    {
+      "session": "t5.2022.09.29",
+      "online_trial_index": 36,
+      "heldout_trial_index": 36,
+      "reference": "attica, though important, was not the only teacher of this age.",
+      "online_text": "attica, though important, was not the only teacher of this age.",
+      "greedy_text": "atiica,r though ipornant, wos not the only teecher of this age.",
+      "beam_text": "atiica,r though ipornant, wos not the only teecher of this age.",
+      "reference_words": 11,
+      "online_word_errors": 0,
+      "greedy_word_errors": 4,
+      "beam_word_errors": 4,
+      "logits": "logits/t5.2022.09.29__trial_036.npz"
+    },
+    {
+      "session": "t5.2022.09.29",
+      "online_trial_index": 37,
+      "heldout_trial_index": 37,
+      "reference": "i'll see you wednesday.",
+      "online_text": "i'll see you wednesday.",
+      "greedy_text": "i'l see you wedpesday.",
+      "beam_text": "i'l see you wedpesday.",
+      "reference_words": 4,
+      "online_word_errors": 0,
+      "greedy_word_errors": 2,
+      "beam_word_errors": 2,
+      "logits": "logits/t5.2022.09.29__trial_037.npz"
+    },
+    {
+      "session": "t5.2022.09.29",
+      "online_trial_index": 38,
+      "heldout_trial_index": 38,
+      "reference": "when suitably lighted, what would it look like?",
+      "online_text": "when suitably lighted, what would it look like?",
+      "greedy_text": "when suitably lighted, what would hit look like?",
+      "beam_text": "when suitably lighted, what would hit look like?",
+      "reference_words": 8,
+      "online_word_errors": 0,
+      "greedy_word_errors": 1,
+      "beam_word_errors": 1,
+      "logits": "logits/t5.2022.09.29__trial_038.npz"
+    },
+    {
+      "session": "t5.2022.09.29",
+      "online_trial_index": 39,
+      "heldout_trial_index": 39,
+      "reference": "by the time we arrived, the party was already going strong.",
+      "online_text": "by the time we arrived, the party was already going strong.",
+      "greedy_text": "by the time we arrined, the party was slready going strong.",
+      "beam_text": "by the time we arrined, the party was already going strong.",
+      "reference_words": 11,
+      "online_word_errors": 0,
+      "greedy_word_errors": 2,
+      "beam_word_errors": 1,
+      "logits": "logits/t5.2022.09.29__trial_039.npz"
+    }
+  ]
+}

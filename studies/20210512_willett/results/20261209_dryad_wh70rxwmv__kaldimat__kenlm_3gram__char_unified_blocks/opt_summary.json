@@ -1,0 +1,100 @@
+{
+  "arm": "willett21_blocks_3g",
+  "model": "D:\\repositories\\20260710_Design_of_Large_Corpus\\LLM\\opt-6.7b",
+  "n_trials": 228,
+  "n_augmented_cands": 27137,
+  "runtime_sec": 126.59,
+  "peak_vram_gb": 13.12,
+  "kenlm_pool_check_a0": {
+    "acs": 0.7692,
+    "alpha": 0.0,
+    "word_bonus": 0.0,
+    "pooled_wer": 2.6123,
+    "pooled_cer": 0.8907,
+    "equal_day_wer_mean": 2.6748,
+    "equal_day_wer_sd": 2.0162,
+    "exact_match_trials": 190,
+    "exact_match_pct": 83.33,
+    "word_errors": 57,
+    "ref_words": 2182,
+    "per_group": {
+      "t5": {
+        "n_sessions": 7,
+        "pooled_wer": 2.6123,
+        "equal_day_mean": 2.6748,
+        "equal_day_sd": 2.0162,
+        "word_errors": 57,
+        "ref_words": 2182
+      }
+    }
+  },
+  "opt_fixed_a05": {
+    "acs": 0.7692,
+    "alpha": 0.5,
+    "word_bonus": 0.0,
+    "pooled_wer": 1.9248,
+    "pooled_cer": 0.6658,
+    "equal_day_wer_mean": 1.9606,
+    "equal_day_wer_sd": 1.3461,
+    "exact_match_trials": 194,
+    "exact_match_pct": 85.09,
+    "word_errors": 42,
+    "ref_words": 2182,
+    "per_group": {
+      "t5": {
+        "n_sessions": 7,
+        "pooled_wer": 1.9248,
+        "equal_day_mean": 1.9606,
+        "equal_day_sd": 1.3461,
+        "word_errors": 42,
+        "ref_words": 2182
+      }
+    }
+  },
+  "opt_pure_a10": {
+    "acs": 0.7692,
+    "alpha": 1.0,
+    "word_bonus": 0.0,
+    "pooled_wer": 1.879,
+    "pooled_cer": 0.6838,
+    "equal_day_wer_mean": 1.9223,
+    "equal_day_wer_sd": 1.4611,
+    "exact_match_trials": 196,
+    "exact_match_pct": 85.96,
+    "word_errors": 41,
+    "ref_words": 2182,
+    "per_group": {
+      "t5": {
+        "n_sessions": 7,
+        "pooled_wer": 1.879,
+        "equal_day_mean": 1.9223,
+        "equal_day_sd": 1.4611,
+        "word_errors": 41,
+        "ref_words": 2182
+      }
+    }
+  },
+  "opt_swept_best": {
+    "acs": 0.6538,
+    "alpha": 1.0,
+    "word_bonus": 0.0,
+    "pooled_wer": 1.8332,
+    "pooled_cer": 0.6568,
+    "equal_day_wer_mean": 1.8773,
+    "equal_day_wer_sd": 1.4766,
+    "exact_match_trials": 198,
+    "exact_match_pct": 86.84,
+    "word_errors": 40,
+    "ref_words": 2182,
+    "per_group": {
+      "t5": {
+        "n_sessions": 7,
+        "pooled_wer": 1.8332,
+        "equal_day_mean": 1.8773,
+        "equal_day_sd": 1.4766,
+        "word_errors": 40,
+        "ref_words": 2182
+      }
+    }
+  }
+}

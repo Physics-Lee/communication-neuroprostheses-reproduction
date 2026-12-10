@@ -1,0 +1,229 @@
+key	ref	hyp	score	ed	ref_len
+t5.2019.11.25__050	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-58.2019	0	9
+t5.2019.11.25__051	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-85.1785	0	8
+t5.2019.11.25__052	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU	-56.2701	0	9
+t5.2019.11.25__053	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-84.9121	0	9
+t5.2019.11.25__054	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-76.0521	0	12
+t5.2019.11.25__055	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-76.3464	0	8
+t5.2019.11.25__056	i like when you sit with me and read the paper	LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-66.2302	1	11
+t5.2019.11.25__057	i'm waiting for you to settle down.	I'M WAITING FOR YOU TO SETTLE DOWN	-48.4485	0	7
+t5.2019.11.25__059	we were marked for extermination, like so many rats.	WERE MARKED FOR EXTERMINATION LIKE SO MANY RATS	-77.8306	1	9
+t5.2019.11.25__060	well they've got no choice.	WELL THEY'VE GOT NO CHOICE	-40.3679	0	5
+t5.2019.11.25__061	his pot was in his hand still, it preceded him like the torch of justice.	HIS POT WAS IN HIS HAND STILL IF PRECEDED HIM LIKE THE TORCH OF JUSTICE	-149.2571	1	15
+t5.2019.11.25__062	because he had slowed, the man behind struck him a blow.	BECAUSE HE HAD SLOWED THE MAN BEHIND STRUCK A LOW	-128.3185	2	11
+t5.2019.11.25__063	and recent events hadn't helped much, either.	AND RECENT EVENTS HADN'T HELPED MUCH EITHER	-60.6626	0	7
+t5.2019.11.25__064	had a final draft been posted?	HAD A FINAL DRAFT BEEN POSTED	-70.9925	0	6
+t5.2019.11.25__065	that hurt, especially after all they had been through together.	THAT HURT ESPECIALLY AFTER ALL THEY HAD BEEN THROUGH TOGETHER	-95.8345	0	10
+t5.2019.11.25__066	it's quite a wide brief, actually.	IT'S QUITE A WIDE BRIEF ACTUALLY	-58.5920	0	6
+t5.2019.11.25__067	a vast mirror still covered the whole of one wall.	A VAST MIRROR STILL COVERED THE WHOLE OF ONE WALL	-115.3691	0	10
+t5.2019.11.25__068	otherwise you end up with some very very strange results.	OTHERWISE YOU END UP WITH SOME VERY VERY STRANGE RESULTS	-80.2863	0	10
+t5.2019.11.25__069	philip put his finger to his lips.	PHILIP PUT HIS FINGER TO HIS LIPS	-56.9876	0	7
+t5.2019.11.25__070	the magician woke up with a yell of pain.	THE MAGICIAN WOKE UP WITH A YELL OF PAIN	-68.8143	0	9
+t5.2019.11.25__071	adrian who's responsible for resettlement is here if members have any questions.	ADRIAN WHO'S RESPONSIBLE FOR RESETTLEMENT IS HERE IF MEMBERS HAVE ANY QUESTIONS	-165.6025	0	12
+t5.2019.11.25__073	yes, we've been expecting you.	YES WE'VE BEEN EXPECTING YOU	-45.0201	0	5
+t5.2019.11.25__074	a firm therefore becomes a farm.	A FIRM THEREFORE BECOMES A FARM	-63.6364	0	6
+t5.2019.11.25__075	i got next to nothing from her, sir.	I GOT NEXT TO NOTHING FROM SEN	-56.6401	2	8
+t5.2019.11.25__076	i mean you're lucky to get that one mate, i mean you must have been, caught him on a real good day.	I MEAN YOU'RE LUCKY TO GET THAT ONE MATE MEAN YOU MUST HAVE BEEN CAUGHT HIM ON A REAL GOOD DAY	-170.6048	1	22
+t5.2019.11.25__077	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-43.4076	0	9
+t5.2019.11.25__078	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-64.7994	0	8
+t5.2019.11.25__079	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU	-55.3377	0	9
+t5.2019.11.25__080	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-58.1253	0	9
+t5.2019.11.25__081	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-64.1601	0	12
+t5.2019.11.25__082	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-79.2929	0	8
+t5.2019.11.25__083	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-74.4191	0	11
+t5.2019.12.09__050	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-49.0371	0	9
+t5.2019.12.09__051	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-66.6169	0	8
+t5.2019.12.09__053	i heard my friend is going into town today	I HEARD MY FRIEND S GOING INTO TOWN TODAY	-67.7107	1	9
+t5.2019.12.09__054	you must be the change you wish to see in the world	YOU MOST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-97.6182	1	12
+t5.2019.12.09__055	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-92.8825	0	8
+t5.2019.12.09__056	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-74.2621	0	11
+t5.2019.12.09__057	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-43.0309	0	9
+t5.2019.12.09__058	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-62.1732	0	8
+t5.2019.12.09__059	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU	-74.4163	0	9
+t5.2019.12.09__060	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-63.8403	0	9
+t5.2019.12.09__061	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-63.2470	0	12
+t5.2019.12.09__062	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-84.0305	0	8
+t5.2019.12.09__063	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-60.1882	0	11
+t5.2019.12.09__064	these are like miniature straws which suck water up the stem.	THESE ARE LIKE MINIATURE STRAWS WHICH SUCK WATER UP THE STEM	-113.9632	0	11
+t5.2019.12.09__065	this produces annual rings in the trunk.	THIS PRODUCES ANNUAL RINGS IN THE TRUNK	-67.1481	0	7
+t5.2019.12.09__066	but the objects that physicists study are still basically simple objects.	BUT THE OBJECTS THAT PHYSICISTS STUDY ARE STILL BASICALLY SIMPLE OBJECTS	-118.3852	0	11
+t5.2019.12.09__067	we reach the port twenty minutes before the ferry is set to sail.	WE REACH THE PORT TWENTY MINUTES BEFORE THE FERRY IS SET TO SAIL	-100.9091	0	13
+t5.2019.12.09__068	at that moment she heard rapid footsteps.	AT THAT MOMENT SHE HEARD RAPID FOOTSTEPS	-65.7848	0	7
+t5.2019.12.09__069	if you're so intent on keeping the young alive then why don't you ban rock climbing?	IF YOU'RE SO INTENT ON KEEPING THE YOUNG ALIVE THEN WHY DON'T YOU PA ROCK CLIMBING	-166.7547	1	16
+t5.2019.12.09__070	the meat within was garnished with herbs and cooked in a rich onion sauce.	THE MEAT WITHIN WAS GARNISHED WITH HERBS AND COOKED IN A RICH ON NON SAUCE	-141.8828	2	14
+t5.2019.12.09__071	four of the coach passengers are still critically ill.	FOUR OF THE COACH PASSENGERS ARE STILL CRITICALLY ILL	-90.1952	0	9
+t5.2019.12.09__072	with typical bad grace they did not attend the barbecue.	WITH TYPICAL BAD GRACE THEY DID NOT ATTEND THE BARBECUE	-85.8934	0	10
+t5.2019.12.09__073	he could have bailed out, he was a stranger in a strange land, he owed us nothing.	HE COULD HAVE BAILED OUT HE WAS A STRANGER IN A STRANGE LAND HE OWED US NOTHING	-146.0184	0	17
+t5.2019.12.09__074	there's a pineapple in the refrigerator.	THERE'S A PINEAPPLE IN THE REFRIGERATOR	-58.5717	0	6
+t5.2019.12.09__075	i'll have to pray for guidance.	I'LL HAVE TO PRAY FOR GUIDANCE	-60.3720	0	6
+t5.2019.12.09__076	it would be criminal not to get him proper attention.	IT WOULD BE CRIMINAL NOT TO GET HIM PROPER ATTENTION	-75.3377	0	10
+t5.2019.12.09__077	you know that was a brand new passport?	YOU KNOW THAT WAS A BRAND NEW PASSPORT	-54.9007	0	8
+t5.2019.12.09__078	the scene was all set for a pitched battle.	THE SCENE WAS ALL SET FOR A PITCHED BATTLE	-62.2640	0	9
+t5.2019.12.09__079	he hesitated for a moment before replying.	HE HESITATED FOR A MOMENT BEFORE REPLYING	-67.1704	0	7
+t5.2019.12.09__080	is that standard operating procedure?	IS THAT STANDARD OPERATING PROCEDURE	-37.3483	0	5
+t5.2019.12.09__081	the aim was to build a classic bike.	THE AIM WAS TO BUILD A CLASSIC BIKE	-50.4890	0	8
+t5.2019.12.09__082	if they're playing another slow tune, i'd like to dance.	IF THEY'RE PLAYING ANOTHER SLOW TUNE I'D LIKE TO DANCE	-103.7824	0	10
+t5.2019.12.09__083	he cast a furtive glance to left and to right.	HE CAST A FURTIVE GLANCE TO LEFT AND TO RIGHT	-82.2723	0	10
+t5.2019.12.11__050	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-37.7886	0	9
+t5.2019.12.11__051	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-59.3573	0	8
+t5.2019.12.11__052	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CONAN DO FOR YOU	-86.9212	1	9
+t5.2019.12.11__053	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-57.3175	0	9
+t5.2019.12.11__054	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-70.0655	0	12
+t5.2019.12.11__055	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-75.8176	0	8
+t5.2019.12.11__056	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-66.1193	0	11
+t5.2019.12.11__057	he fumbled in the pocket of his jacket with stiff frozen fingers.	HE FUMBLED IN THE POCKET OF HIS JACKET WITH STIFF FROZEN FINGERS	-111.5247	0	12
+t5.2019.12.11__058	she is proud and wise and speaks with authority of many things.	SHE IS PROUD AND WISE AND SPEAKS WITH AUTHORITY OF MANY THINGS	-110.9437	0	12
+t5.2019.12.11__059	and you must remember that this aunt of mine is a much respected figure in the community.	AND YOU MUST REMEMBER THAT THIS AUNT OF MINE IS A MUCH RESPECTED FIGURE IN THE COMMUNITY	-144.2251	0	17
+t5.2019.12.11__061	thrown in nuts and carrots and blend.	THROWN IN NUTS AND CARROTS AND BLEND	-92.0714	0	7
+t5.2019.12.11__062	rex removed the crocodile clips and disconnected the car battery.	REX REMOVED THE CROCODILE CLIPS AND DISCONNECTED THE CAR BATTERY	-120.5609	0	10
+t5.2019.12.11__063	soon the baskets were unpacked.	SOON THE BASKETS WERE UNPACKED	-65.1925	0	5
+t5.2019.12.11__064	would you like me to make you some eggs and bacon?	WOULD YOU LIKE ME TO MAKE YOU SOME EGGS AND BACON	-69.8942	0	11
+t5.2019.12.11__065	with the pipe drained, you can attempt a repair.	WITH THE PIPE DRAINED YOU CAN ATTEMPT A REPAIR	-85.6486	0	9
+t5.2019.12.11__066	it was almost like turning the clock back a couple of centuries.	IT WAS ALMOST LIKE TURNING THE CLOCK BACK A COUPLE OF CENTURIES	-95.3520	0	12
+t5.2019.12.11__067	her new coat was now firmly wrapped round her as she waited for her meal.	HER NEW COAT WAS NOW FIRMLY WRAPPED AROUND HER AS SHE WAITED FOR HER MEAL	-120.5917	1	15
+t5.2019.12.11__068	the farmer took off his cap and wiped his brow.	THE FARMER TOOK OFF HIS CAP AND WIPED HIS BROW	-81.6938	0	10
+t5.2019.12.11__069	a thicker shell presumably protects the snail better.	A THICKER SHELL PRESUMABLY PROTECTS THE SNAIL BETTER	-112.0205	0	8
+t5.2019.12.11__070	are the miscreants aware that they are guilty of trespass and criminal damage?	ARE THE MISCREANTS AWARE THAT THEY ARE GUILTY OF TRESPASS AND CRIMINAL DAMAGE	-140.8938	0	13
+t5.2019.12.11__071	the nervous system is becoming exhausted.	THE NERVOUS SYSTEM IS BECOMING EXHAUSTED	-52.5859	0	6
+t5.2019.12.11__072	the ruby in her belly button stayed put.	THE RUBY IN HER BELLY BUTTON STAYED PUT	-65.2008	0	8
+t5.2019.12.11__073	there are hazards associated with sharp equipment.	THERE ARE HAZARDS ASSOCIATED WITH SHARP EQUIPMENT	-71.4616	0	7
+t5.2019.12.11__074	he dashed, without a lamp to light his way.	HE DASHED WITHOUT A LAMP TO LIGHT HIS WAY	-76.6009	0	9
+t5.2019.12.11__075	i still recognize that poem as being utterly my own.	I STILL RECOGNIZE THAT POEM AS BEING UTTERLY MY OWN	-108.6734	0	10
+t5.2019.12.11__076	the chief inspector kicked off her shoes and poured a slug of single malt whisky.	THE CHIEF INSPECTOR KICKED OFF HER SHOES AND POURED A SLUG OF SINGLE MALT WHISKY	-129.9478	0	15
+t5.2019.12.11__077	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-65.1385	0	9
+t5.2019.12.11__078	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-79.9577	0	8
+t5.2019.12.11__079	ask not what your country can do for you	ASK NOT WHAT OUR COUNTRY CAN DO FOR YOU	-60.8024	1	9
+t5.2019.12.11__080	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-65.2247	0	9
+t5.2019.12.11__082	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-78.1769	0	8
+t5.2019.12.11__083	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-69.6131	0	11
+t5.2019.12.18__050	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-74.7066	0	9
+t5.2019.12.18__051	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-63.2738	0	8
+t5.2019.12.18__052	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU	-78.3041	0	9
+t5.2019.12.18__053	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-69.6338	0	9
+t5.2019.12.18__054	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-69.4382	0	12
+t5.2019.12.18__055	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-82.9225	0	8
+t5.2019.12.18__056	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-70.6642	0	11
+t5.2019.12.18__057	quiet, secluded places often attract ghost stories.	QUIET SECLUDED PLACES OFTEN ATTRACT GHOST STORIES	-94.0983	0	7
+t5.2019.12.18__058	lean times were getting leaner.	LEAN TIMES WERE GETTING LEANER	-70.9540	0	5
+t5.2019.12.18__059	this sunny yellow room is instantly cheering.	HIS SUNNY YELLOW ROOM IS INSTANTLY CHEERING	-114.3327	1	7
+t5.2019.12.18__060	strawberry plants should be on sale next month.	STRAWBERRY PLANTS SHOULD BE ON SALE NEXT MONTH	-72.4944	0	8
+t5.2019.12.18__061	he reckons his success on the field depends on learning the lingo.	HE RECKONS HIS SUCCESS ON THE FIELD DEPENDS ON LEARNING THE LINGO	-112.8965	0	12
+t5.2019.12.18__062	he required a minimum of fifty yards for safety.	HE REQUIRED A MINIMUM OF FIFTY YARDS FOR SAFETY	-89.3805	0	9
+t5.2019.12.18__063	the blade snapped open with a soft click.	THE BLADE SNAPPED OPEN WITH A SOFT CLICK	-73.3161	0	8
+t5.2019.12.18__064	he promised to forward my mail and wished me luck.	HE PROMISED TO FORWARD MY MAIL AND WISHED ME LUCK	-81.4859	0	10
+t5.2019.12.18__065	there were dozens, but in essence they boiled down to only one.	THERE WERE DOZENS BUT IN ESSENCE THEY BOILED DOWN TO ONLY ONE	-114.4978	0	12
+t5.2019.12.18__066	i tried to reason but succeeded only in further ruffling her feathers.	I TRIED TO REASON BUT SUCCEEDED ONLY IN FURTHER RUFFLING HER FEATHERS	-114.9411	0	12
+t5.2019.12.18__067	each file has a unique name by which it is accessed.	EACH FILE HAS A UNIQUE NAME BY WHICH IT IS ACCESSED	-83.0511	0	11
+t5.2019.12.18__068	if there is any sign of cracking during operation we are ready.	IF THERE IS ANY SIGN OF CRACKING DURING OPERATION WE ARE READY	-143.0626	0	12
+t5.2019.12.18__069	can you make the blind see?	CAN YOU MAKE THE BLIND SEE	-54.7451	0	6
+t5.2019.12.18__070	her whole life had been directed towards this one task.	HER WHOLE LIFE HAD BEEN DIRECTED TOWARDS THIS ONE TASK	-89.8216	0	10
+t5.2019.12.18__071	ace was getting bored with her laser duel.	ACE WAS GETTING BORED WITH HER LASER DUEL	-86.9447	0	8
+t5.2019.12.18__072	seems to me you could grab him and save the dough.	SEEMS TO ME YOU COULD GRAB HIM AND SAVE THE DOUGH	-106.1010	0	11
+t5.2019.12.18__073	although speech is immediate and flexible, it lacks permanence.	ALTHOUGH SPEECH IS IMMEDIATE AND FLEXIBLE IT LACKS PERMANENCE	-115.3678	0	9
+t5.2019.12.18__074	she silenced him before he could speak, shaking her head and putting her finger before her lips.	SHE SILENCED HIM BEFORE HE COULD SPEAK SHAKING HER HEAD AND PUTTING HER FINGER BEFORE HER LIPS	-171.7169	0	17
+t5.2019.12.18__075	when were you pregnant?	WHEN WERE YOU PREGNANT	-57.9710	0	4
+t5.2019.12.18__076	a few minutes after eight, as they watched, a black flag moved slowly up the post.	A FEW MINUTES AFTER EIGHT AS THEY WATCHED A BLACK FLAG MOVED SLOWLY UP THE POST	-139.3792	0	16
+t5.2019.12.18__077	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-48.1988	0	9
+t5.2019.12.18__078	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-84.2734	0	8
+t5.2019.12.18__079	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU	-78.3801	0	9
+t5.2019.12.18__080	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-77.8727	0	9
+t5.2019.12.18__081	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-84.1121	0	12
+t5.2019.12.18__082	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-103.5406	0	8
+t5.2019.12.18__083	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-81.2395	0	11
+t5.2019.12.20__050	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-67.1667	0	9
+t5.2019.12.20__051	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-95.1851	0	8
+t5.2019.12.20__052	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU	-123.2335	0	9
+t5.2019.12.20__053	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-103.0146	0	9
+t5.2019.12.20__054	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-97.3929	0	12
+t5.2019.12.20__055	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-131.1409	0	8
+t5.2019.12.20__056	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND DEEDED THE PAPER	-161.4777	1	11
+t5.2019.12.20__057	infected adults develop a cough and their skin and ears turn blue.	INFECTED ADULTS DEVELOP A COUGH AND THEIR SKIN AND EARS TURN BLUE	-195.6629	0	12
+t5.2019.12.20__058	i interrupted, unable to keep silent.	I INTERRUPTED UNABLE TO KEEP SILENT	-82.7065	0	6
+t5.2019.12.20__059	i dumped the tools in the hut.	I DUMPED THE TOOLS IN THE HUTT	-82.7018	1	7
+t5.2019.12.20__060	within thirty seconds the army had landed.	WITHIN THIRTY SECONDS THE ARMY HAD LANDED	-98.0887	0	7
+t5.2019.12.20__061	that's when i threw up on the carpet.	THAT'S WHEN I THREW UP ON THE CARPET	-102.1598	0	8
+t5.2019.12.20__062	he didn't want to rub salt into her wounds.	HE DIDN'T WANT TO RUB SALT INTO HER WOUNDS	-98.8425	0	9
+t5.2019.12.20__063	shouting and swearing, i yelled for an epidural.	SHOUTING AND SWEARING I YELLED FOR AN EPIDURAL	-152.1824	0	8
+t5.2019.12.20__064	you wish to purchase something?	YOU WISH TO PURCHASE SOMETHING	-75.7063	0	5
+t5.2019.12.20__065	lowell felt like a soldier on a battlefield, stripped of ammunition.	LOWELL FELT LIKE A SOLDIER ON A BATTLEFIELD STRIPPED OFF AMMUNITION	-170.6994	1	11
+t5.2019.12.20__066	there are only one or two minor casualties.	THERE ARE ONLY ONE OR TWO MINOR CASUALTIES	-125.6174	0	8
+t5.2019.12.20__067	he slipped out and went to his tent, got his revolver, and emptied it in the direction of woolley's tent.	HE SLIPPED OUT AND WENT TO HIS TENT GOT HIS REVOLVER AND EMPTIED IT IN THE DIRECTION OFF WOOLEY 'S TENT	-320.5360	3	20
+t5.2019.12.20__068	the people are very frightened, and only the bravest man will cross the moor at night.	THESE PEOPLE ARE VERY FRIGHTENED AND ONLY THE BRAVEST MAN WILL CROSS THE MOON AT NIGHT	-243.1324	2	16
+t5.2019.12.20__069	her words were barely audible, so light that they threatened to float away on the breeze.	HER WORDS WERE BARELY AUDIBLE SO LIGHT THAT THE THREATENED TO FLOAT AWAY ON THE BREEZE	-228.7920	1	16
+t5.2019.12.20__070	his orders were quite specific.	HIS ORDERS WERE QUITE SPECIFIC	-83.6571	0	5
+t5.2019.12.20__071	they feed some material through the printer.	THEY FEED SOME MATERIAL THROUGH THE PRINTER	-123.8914	0	7
+t5.2019.12.20__072	if you concentrate on maintaining the correct heading your feet will look after themselves.	IF YOU CONCENTRATE ON MAINTAINING THE CORRECT HEADING YOUR FEET WILL LOOK AFTER THEMSELVES	-161.8030	0	14
+t5.2019.12.20__073	i'm cooking vegetable curry for them.	I'M COOKING VEGETABLE CURRY FOR THEM	-86.2492	0	6
+t5.2019.12.20__074	the energetic reader is invited to supply the details.	THE ENERGETIC READER IS INVITED TO SUPPLY THE DETAILS	-104.7615	0	9
+t5.2019.12.20__075	but i have never seen such a total lack of staff discipline in my entire career in the hotel business.	BUT I HAVE NEVER SEEN SUCH A TOTAL LACK OF STAFF DISCIPLINE IN MY ENTIRE CAREER IN THE HOTEL BUSINESS	-271.3393	0	20
+t5.2019.12.20__076	a wounded elephant is a dangerous elephant.	WOUNDED ELEPHANT IS A DANGEROUS ELEPHANT	-129.9659	1	7
+t5.2019.12.20__077	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-78.7775	0	9
+t5.2019.12.20__078	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-114.8958	0	8
+t5.2019.12.20__079	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU	-105.9725	0	9
+t5.2019.12.20__080	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-96.5699	0	9
+t5.2019.12.20__081	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-101.1914	0	12
+t5.2019.12.20__082	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-154.6913	0	8
+t5.2019.12.20__083	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-95.8136	0	11
+t5.2020.01.06__051	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-102.9588	0	8
+t5.2020.01.06__052	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU	-100.2837	0	9
+t5.2020.01.06__053	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-109.0036	0	9
+t5.2020.01.06__054	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-102.4749	0	12
+t5.2020.01.06__055	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-120.9758	0	8
+t5.2020.01.06__056	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-129.3806	0	11
+t5.2020.01.06__058	earnings per share for the quarter were negligible.	EARNINGS PER SHARE FOR THE QUARTER WERE USING BEE	-140.0581	2	8
+t5.2020.01.06__059	he was fourteen then, thin and very dark, with the intensity of adolescence.	HE WAS FOURTEEN THE TIN AND VESEY DANNY WITH THE INTENSITY OF ADOLESCENCE	-216.5318	4	13
+t5.2020.01.06__060	he preferred messing around with wires and bolts and things.	HE PROFFERED MESSING AROUND WITH WINES AND BOLTS AND THINGS	-175.1308	2	10
+t5.2020.01.06__061	the other battalions were infected by the panic and also fled.	THE OTHER BATTALIONS WERE INFECTED BY THE PANIC AND ALSO FEED	-154.2744	1	11
+t5.2020.01.06__062	and i'm particularly immune to crocodile tears.	AND PARTICULARLY IMMUNE TO CROCODILE TEARS	-133.5632	1	7
+t5.2020.01.06__063	the access door was somewhere in that square.	THE ACCESS DOOR WAS SOMEWHERE IN THAT SQUARE	-124.0312	0	8
+t5.2020.01.06__064	in the world that he created, there were no wars, no political disputes, no dangers.	IN THE WORLD THAT HE CREATED THERE WERE NO WARS POLITICAL DISPUTES NO DAGGERS	-230.5211	2	15
+t5.2020.01.06__065	who's liable to pay the funeral expenses?	WHO'S LIABLE TO PAY THE FUNERAL EXPENSES	-106.8929	0	7
+t5.2020.01.06__066	this time cheering broke out in the ranks.	THIS TIME CHEERING BROKE OUT IN THE RANKS	-115.2883	0	8
+t5.2020.01.06__068	did you win your hat trick?	DID YOU WIN YOUR HAT TRICK	-72.5143	0	6
+t5.2020.01.06__069	this tale he was telling was surely a lie.	THIS TALE HE WAS TELLING WAS SURELY A LIE	-123.2674	0	9
+t5.2020.01.06__070	and she marched off without looking back.	AND SHE MARCHED OFF WITHOUT LOOKING BACK	-121.4128	0	7
+t5.2020.01.06__071	it was obvious that she was very upset and alarmed.	IT WAS OBVIOUS THAT SHE WAS VERY UPSET AND ALARMED	-131.8652	0	10
+t5.2020.01.06__072	has the furniture been in store for very long?	HAS THE FURNITURE BEEN IN STORE FOR VERY LONG	-135.0924	0	9
+t5.2020.01.06__073	now the colonial era has gone, at least in name, but things haven't changed.	NOW THE COLONIAL AREA HAS GONE AT LEAST IN NAME BUT THINGS HAVEN'T CHANGED	-242.9647	1	14
+t5.2020.01.06__074	the countryside here was so different from her native dales and moors.	THE COUNTRYSIDE THERE WAS SO DIFFERENT FROM HER NATIVE DOES AND MOONS	-206.3902	3	12
+t5.2020.01.06__075	he walked briskly to the door then halted.	HE WALKED BRISKLY TO THE DOOR THEN HALTED	-108.1912	0	8
+t5.2020.01.06__076	for two long years i lived the life of a slave.	FOR TOO LONG YEARS I LIVED THE LIFE OF A SAVE	-141.0386	2	11
+t5.2020.01.06__078	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-126.6578	0	8
+t5.2020.01.06__079	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU	-100.2170	0	9
+t5.2020.01.06__080	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-121.0034	0	9
+t5.2020.01.06__081	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-114.0302	0	12
+t5.2020.01.06__082	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-139.0693	0	8
+t5.2020.01.06__083	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-124.9776	0	11
+t5.2020.01.08__050	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-88.2092	0	9
+t5.2020.01.08__051	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-116.4393	0	8
+t5.2020.01.08__052	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU	-104.3712	0	9
+t5.2020.01.08__054	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-102.0533	0	12
+t5.2020.01.08__055	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE AIR	-123.3183	0	8
+t5.2020.01.08__056	i like when you sit with me and read the paper	I LIKE WHEN YOU SIT WITH ME AND READ THE PAPER	-119.7540	0	11
+t5.2020.01.08__057	the water was ruining his leather jacket.	THE WATER WAS RUINING HIS LEATHER JACKET	-104.6944	0	7
+t5.2020.01.08__058	the victims lay dead in the apartment.	THE VICTIMS LAY DEAD IN THE APARTMENT	-81.1025	0	7
+t5.2020.01.08__059	newman held the automatic in the palm of his hand.	NEWMAN HELD THE AUTOMATIC IN THE PALM OF HIS HAND	-156.9177	0	10
+t5.2020.01.08__060	you could both stay on in your respective jobs.	YOU COULD BOTH STAY ON IN YOUR RESPECTIVE JOBS	-143.9119	0	9
+t5.2020.01.08__061	celia constantly refers to her mother's drowning accident.	CELIA CONSTANTLY REFERS TO HER MOTHERS DROWNING ACCIDENT	-154.4031	1	8
+t5.2020.01.08__062	which market segments in each country will be selected?	WHICH MARKET SEGMENTS IN EACH COUNTRY WILL BE SELECTED	-128.3706	0	9
+t5.2020.01.08__063	there's a veto across the board on any increase.	THERE'S A VETO ACROSS THE BOARD ON ANY INCREASE	-148.6994	0	9
+t5.2020.01.08__064	but as often happened, fate dealt out a different hand.	BUT AS OFTEN HAPPENED FATE DEALT OUT A DIFFERENT HAND	-148.0532	0	10
+t5.2020.01.08__065	suspicion was inherent in the super rich.	SUSPICION WAS INHERENT IN THE SUPER RICH	-84.9472	0	7
+t5.2020.01.08__066	the eye either functions as a whole, or not at all.	THE EYE EITHER FUNCTIONS AS A WHOLE OR ROTATE ALL	-175.6124	2	11
+t5.2020.01.08__067	he'd spent the last few days bouncing from resort to resort.	HE'D SPENT THE LAST FEW DAYS BOUNCING FROM ESCORT TO ESCORT	-203.5131	2	11
+t5.2020.01.08__068	but now i thought, he's a worm, he's squashable.	BUT NOW I THOUGHT HE'S A WORM HE'S SQUASH BEE	-158.7598	2	9
+t5.2020.01.08__069	it was found abandoned a short distance away with the engine still running.	IT WAS FOUND ABANDONED A SHORT DISTANCE AWAY WITH THE ENGINE STILL RUNNING	-159.4349	0	13
+t5.2020.01.08__070	on the lower slopes was a large herd of cows.	ON THE LOWER SLOPES WAS A LARGE END OF COWS	-136.0968	1	10
+t5.2020.01.08__071	the mother snapped back at him and frowned.	THE MOTHER SNAPPED BACK AT HIM AND FROWNED	-118.1191	0	8
+t5.2020.01.08__072	their patient was still alive but his condition was deteriorating visibly.	THEIN PATIENT WAS STILL ALIVE BUT HIS CONDITION WAS DETERIORATING VISIBLY	-185.6642	1	11
+t5.2020.01.08__073	his tone had developed an edge to it.	HIS TONE HAD DEVELOPED AN EDGE TO IT	-88.2940	0	8
+t5.2020.01.08__074	daisy leaned forward, at once horrified and fascinated.	DAISY LEANED FORWARD AT ONCE HORRIFIED AND FASCINATED	-134.9327	0	8
+t5.2020.01.08__075	the tiny cabin offered no opportunity for retreat.	THE TINY CABIN OFFERED NO OPPORTUNITY FOR RETREAT	-124.3280	0	8
+t5.2020.01.08__076	why did i have to fall for a suicidal maniac?	WHY DID I HAVE TO FALL FOR A SUICIDAL MANIAC	-96.0374	0	10
+t5.2020.01.08__077	the quick brown fox jumps over the lazy dog	THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG	-111.1722	0	9
+t5.2020.01.08__078	imagine all the people living life in peace	IMAGINE ALL THE PEOPLE LIVING LIFE IN PEACE	-108.4517	0	8
+t5.2020.01.08__079	ask not what your country can do for you	ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU	-108.3868	0	9
+t5.2020.01.08__080	i heard my friend is going into town today	I HEARD MY FRIEND IS GOING INTO TOWN TODAY	-124.9903	0	9
+t5.2020.01.08__081	you must be the change you wish to see in the world	YOU MUST BE THE CHANGE YOU WISH TO SEE IN THE WORLD	-109.6297	0	12
+t5.2020.01.08__082	when the sunlight strikes raindrops in the air	WHEN THE SUNLIGHT STRIKES RAINDROPS IN THE A	-132.4185	1	8
+t5.2020.01.08__083	i like when you sit with me and read the paper	LIKE WHERE YOU SIT WITH ME AND READ THE PAPER	-123.6023	2	11

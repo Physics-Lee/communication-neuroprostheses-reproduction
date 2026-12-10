@@ -1,0 +1,7 @@
+session,heldout_trial_index,rank,text,acoustic_cost,graph_cost,bigram_selection_cost,gpt2_nll,gpt2_selection_cost,selected_bigram,selected_gpt2
+t5.2022.09.29,34,0,but this year prospects may be better.,1070.400345,125.49878,1321.397905,41.573699951171875,1153.5477449023438,True,True
+t5.2022.09.29,35,0,hub you stick by the stage door.,931.051795,118.766093,1168.583981,61.47753143310547,1054.0068578662108,True,True
+t5.2022.09.29,36,0,"at can though important, was not the only teacher of this age.",1655.622709,212.976381,2081.575471,87.7405776977539,1831.1038643955078,True,True
+t5.2022.09.29,37,0,i see you wednesday.,636.648659,74.389648,785.4279549999999,41.57737731933594,719.8034136386718,True,True
+t5.2022.09.29,38,0,"when suitably lighted, what would it look like?",1241.367716,164.435716,1570.2391480000001,54.95016860961914,1351.2680532192383,True,True
+t5.2022.09.29,39,0,by the time we arrived the party was already going strong.,1533.171664,182.359663,1897.8909899999999,43.125247955322266,1619.4221599106445,True,True

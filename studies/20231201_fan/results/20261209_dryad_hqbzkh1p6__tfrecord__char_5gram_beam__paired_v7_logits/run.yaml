@@ -1,0 +1,8 @@
+id: 20261209_dryad_hqbzkh1p6__tfrecord__char_5gram_beam__paired_v7_logits
+study: 20231201_fan
+dataset_id: dryad_hqbzkh1p6
+release_id: null
+input_format: tfrecord
+decoder: char_5gram
+split: final_six_trials_per_session
+backend: torch-cuda

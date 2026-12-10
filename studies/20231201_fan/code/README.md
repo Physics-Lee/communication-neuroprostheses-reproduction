@@ -60,6 +60,7 @@ see `docs/20261108_cleanup_audit/CLEANUP_AUDIT.md`.
 | `tier3_corp_sim_v8.py` | v8: re-tests the label axis with self-greedy pseudo-labels (robustness worst case). |
 | `diag_train_step.py` | One-step gradient-flow diagnostic on the worst session. |
 | `diag_train_budget.py` | Session-3-only update-budget experiment that motivated v5's 500 steps. |
+| `decode_willett_bigram.py` | Substitution baseline: converts native Fan CTC logits to Willett's Kaldi column order, runs the 50k bigram, and optionally rescores N-best lists with local GPT-2 XL. |
 
 ## Matched-trial WER
 
@@ -72,3 +73,15 @@ Run from the repository root with the original Fan reproduction checkout availab
 ```bash
 python studies/20231201_fan/code/reproduce_paired_wer.py --study /path/to/fan-checkout --output /path/to/new-run --backend torch-cuda
 ```
+
+Add `--save-logits` to export the native `[T, 32]` CTC logits and `logits_manifest.json`. The Willett substitution decoder runs as a separate process, so the acoustic trainer and GPT-2 XL never share GPU memory:
+
+```bash
+python studies/20231201_fan/code/decode_willett_bigram.py \
+  --manifest /path/to/new-run/logits_manifest.json \
+  --bigram-lm /path/to/handwritingBCIData/BigramLM \
+  --gpt2-xl /path/to/gpt2-xl \
+  --output /path/to/new-decode-run --nbest 128
+```
+
+This arm preserves Fan's native blank and frame rate; it does not use Willett's fake blank or five-fold downsampling. Add `--resume` to continue a partial run without repeating completed trials. If the decoder finds no final endpoint, the trial is marked `no_endpoint` and retained in WER with an empty hypothesis; `summary.json` lists these failures explicitly. The current WSL `latgen_nbest` enumerates distinct final endpoints rather than performing full lattice A* enumeration. If it returns one candidate per trial, GPT-2 scoring is only a plumbing check and must not be reported as effective N-best rescoring; `summary.json` records `gpt2_rescoring_effective` for this reason.

@@ -1,0 +1,29 @@
+{
+  "seed": 9,
+  "backend": "torch-cuda",
+  "steps_per_session": 500,
+  "heldout_per_session": 6,
+  "replay_fraction": 0.3,
+  "learning_rate": 5e-05,
+  "gradient_clip": 10.0,
+  "beam": 12,
+  "topk": 9,
+  "alpha": 0.15,
+  "lm_seed_sentences": 629,
+  "adaptation_labels": "authors' online text on the non-holdout pool",
+  "sessions": [
+    {
+      "session": "t5.2022.09.29",
+      "matched_trials": 6,
+      "reference_words": 48,
+      "online_word_errors": 0,
+      "greedy_word_errors": 11,
+      "beam_word_errors": 10
+    }
+  ],
+  "pooled_wer": {
+    "online": 0.0,
+    "greedy": 0.22916666666666666,
+    "beam": 0.20833333333333334
+  }
+}

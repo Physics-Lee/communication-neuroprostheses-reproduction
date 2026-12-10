@@ -1,0 +1,116 @@
+{
+  "n_trials": 60,
+  "n_sessions": 10,
+  "n_empty": 0,
+  "ref_words": 500,
+  "ref_chars": 2516,
+  "greedy_wer": 48.4,
+  "greedy_cer": 12.2019,
+  "pooled_wer": 6.4,
+  "pooled_cer": 2.3052,
+  "equal_day_wer_mean": 6.491,
+  "equal_day_wer_sd": 3.9356,
+  "exact_match_trials": 37,
+  "exact_match_pct": 61.67,
+  "oracle_nbest_wer": 2.8,
+  "mean_nbest_cands": 95.07,
+  "word_errors": 32,
+  "char_errors": 58,
+  "per_group": {
+    "t5": {
+      "n_sessions": 10,
+      "pooled_wer": 6.4,
+      "equal_day_mean": 6.491,
+      "equal_day_sd": 3.9356,
+      "word_errors": 32,
+      "ref_words": 500
+    }
+  },
+  "per_session": {
+    "t5.2022.09.29": {
+      "wer": 0.0,
+      "greedy_wer": 25.0,
+      "cer": 0.0,
+      "we": 0,
+      "nw": 48
+    },
+    "t5.2022.10.06": {
+      "wer": 12.0,
+      "greedy_wer": 56.0,
+      "cer": 3.5433,
+      "we": 6,
+      "nw": 50
+    },
+    "t5.2022.10.18": {
+      "wer": 9.2593,
+      "greedy_wer": 38.8889,
+      "cer": 4.5113,
+      "we": 5,
+      "nw": 54
+    },
+    "t5.2022.10.25": {
+      "wer": 4.0816,
+      "greedy_wer": 53.0612,
+      "cer": 1.5873,
+      "we": 2,
+      "nw": 49
+    },
+    "t5.2022.10.27": {
+      "wer": 9.3023,
+      "greedy_wer": 60.4651,
+      "cer": 3.1818,
+      "we": 4,
+      "nw": 43
+    },
+    "t5.2022.11.01": {
+      "wer": 4.5455,
+      "greedy_wer": 45.4545,
+      "cer": 1.4706,
+      "we": 2,
+      "nw": 44
+    },
+    "t5.2022.11.03": {
+      "wer": 7.2727,
+      "greedy_wer": 40.0,
+      "cer": 2.3904,
+      "we": 4,
+      "nw": 55
+    },
+    "t5.2022.12.08": {
+      "wer": 3.4483,
+      "greedy_wer": 44.8276,
+      "cer": 2.0408,
+      "we": 2,
+      "nw": 58
+    },
+    "t5.2022.12.15": {
+      "wer": 3.6364,
+      "greedy_wer": 50.9091,
+      "cer": 1.0169,
+      "we": 2,
+      "nw": 55
+    },
+    "t5.2023.02.28": {
+      "wer": 11.3636,
+      "greedy_wer": 75.0,
+      "cer": 3.5088,
+      "we": 5,
+      "nw": 44
+    }
+  },
+  "study": "fan23",
+  "lm_path": "/mnt/d/repositories/communication-neuroprostheses-reproduction/studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin",
+  "lm_order": 5,
+  "alpha": 0.8,
+  "beta": 0.0,
+  "beam": 250,
+  "topk": 8,
+  "boundary": "strict",
+  "free_close_penalty": 2.0,
+  "ac_scale": 1.0,
+  "blank_penalty": 0.0,
+  "score_eos": true,
+  "nbest_cap": 100,
+  "runtime_sec": 7.62,
+  "peak_rss_gb": 3.01
+}

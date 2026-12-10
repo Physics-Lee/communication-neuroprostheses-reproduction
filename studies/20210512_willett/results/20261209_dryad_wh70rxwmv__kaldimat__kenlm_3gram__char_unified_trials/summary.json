@@ -1,0 +1,116 @@
+{
+  "n_trials": 63,
+  "n_sessions": 10,
+  "n_empty": 0,
+  "ref_words": 659,
+  "ref_chars": 3405,
+  "greedy_wer": 51.1381,
+  "greedy_cer": 17.0044,
+  "pooled_wer": 3.4901,
+  "pooled_cer": 0.9985,
+  "equal_day_wer_mean": 4.6555,
+  "equal_day_wer_sd": 5.3105,
+  "exact_match_trials": 46,
+  "exact_match_pct": 73.02,
+  "oracle_nbest_wer": 1.8209,
+  "mean_nbest_cands": 94.32,
+  "word_errors": 23,
+  "char_errors": 34,
+  "per_group": {
+    "t5": {
+      "n_sessions": 10,
+      "pooled_wer": 3.4901,
+      "equal_day_mean": 4.6555,
+      "equal_day_sd": 5.3105,
+      "word_errors": 23,
+      "ref_words": 659
+    }
+  },
+  "per_session": {
+    "t5.2019.05.08": {
+      "wer": 2.2059,
+      "greedy_wer": 36.7647,
+      "cer": 1.0279,
+      "we": 3,
+      "nw": 136
+    },
+    "t5.2019.11.25": {
+      "wer": 2.5641,
+      "greedy_wer": 26.9231,
+      "cer": 0.7732,
+      "we": 2,
+      "nw": 78
+    },
+    "t5.2019.12.09": {
+      "wer": 4.3478,
+      "greedy_wer": 23.1884,
+      "cer": 0.8451,
+      "we": 3,
+      "nw": 69
+    },
+    "t5.2019.12.11": {
+      "wer": 5.8824,
+      "greedy_wer": 23.5294,
+      "cer": 1.8797,
+      "we": 3,
+      "nw": 51
+    },
+    "t5.2019.12.18": {
+      "wer": 1.1628,
+      "greedy_wer": 51.1628,
+      "cer": 0.2257,
+      "we": 1,
+      "nw": 86
+    },
+    "t5.2019.12.20": {
+      "wer": 2.7397,
+      "greedy_wer": 80.8219,
+      "cer": 1.3624,
+      "we": 2,
+      "nw": 73
+    },
+    "t5.2020.01.06": {
+      "wer": 8.0,
+      "greedy_wer": 96.0,
+      "cer": 1.1236,
+      "we": 4,
+      "nw": 50
+    },
+    "t5.2020.01.08": {
+      "wer": 1.4706,
+      "greedy_wer": 77.9412,
+      "cer": 0.5277,
+      "we": 1,
+      "nw": 68
+    },
+    "t5.2020.01.13": {
+      "wer": 18.1818,
+      "greedy_wer": 86.3636,
+      "cer": 3.6765,
+      "we": 4,
+      "nw": 22
+    },
+    "t5.2020.01.15": {
+      "wer": 0.0,
+      "greedy_wer": 57.6923,
+      "cer": 0.0,
+      "we": 0,
+      "nw": 26
+    }
+  },
+  "study": "willett21",
+  "lm_path": "/mnt/d/repositories/20261106_communication_neuroprostheses_reproduction/studies/20230831_willett/data/language_models/kenlm_3gram/G3.trie.bin",
+  "lm_order": 3,
+  "alpha": 1.3,
+  "beta": 0.5,
+  "beam": 250,
+  "topk": 8,
+  "boundary": "strict",
+  "free_close_penalty": 2.0,
+  "ac_scale": 1.0,
+  "blank_penalty": 0.0,
+  "score_eos": true,
+  "nbest_cap": 100,
+  "runtime_sec": 3.75,
+  "peak_rss_gb": 0.73
+}

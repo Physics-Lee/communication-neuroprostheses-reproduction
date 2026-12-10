@@ -1,0 +1,95 @@
+{
+  "n_trials": 228,
+  "n_sessions": 7,
+  "n_empty": 0,
+  "ref_words": 2182,
+  "ref_chars": 11115,
+  "greedy_wer": 58.8451,
+  "greedy_cer": 20.4858,
+  "pooled_wer": 2.6123,
+  "pooled_cer": 0.8907,
+  "equal_day_wer_mean": 2.6748,
+  "equal_day_wer_sd": 2.0162,
+  "exact_match_trials": 190,
+  "exact_match_pct": 83.33,
+  "oracle_nbest_wer": 1.1916,
+  "mean_nbest_cands": 88.08,
+  "word_errors": 57,
+  "char_errors": 99,
+  "per_group": {
+    "t5": {
+      "n_sessions": 7,
+      "pooled_wer": 2.6123,
+      "equal_day_mean": 2.6748,
+      "equal_day_sd": 2.0162,
+      "word_errors": 57,
+      "ref_words": 2182
+    }
+  },
+  "per_session": {
+    "t5.2019.11.25": {
+      "wer": 2.6936,
+      "greedy_wer": 34.0067,
+      "cer": 1.2943,
+      "we": 8,
+      "nw": 297
+    },
+    "t5.2019.12.09": {
+      "wer": 1.5773,
+      "greedy_wer": 32.4921,
+      "cer": 0.3722,
+      "we": 5,
+      "nw": 317
+    },
+    "t5.2019.12.11": {
+      "wer": 0.9494,
+      "greedy_wer": 37.3418,
+      "cer": 0.2469,
+      "we": 3,
+      "nw": 316
+    },
+    "t5.2019.12.18": {
+      "wer": 0.3067,
+      "greedy_wer": 53.0675,
+      "cer": 0.0602,
+      "we": 1,
+      "nw": 326
+    },
+    "t5.2019.12.20": {
+      "wer": 3.003,
+      "greedy_wer": 82.2823,
+      "cer": 0.8711,
+      "we": 10,
+      "nw": 333
+    },
+    "t5.2020.01.06": {
+      "wer": 6.2718,
+      "greedy_wer": 87.108,
+      "cer": 2.3956,
+      "we": 18,
+      "nw": 287
+    },
+    "t5.2020.01.08": {
+      "wer": 3.9216,
+      "greedy_wer": 86.6013,
+      "cer": 1.2094,
+      "we": 12,
+      "nw": 306
+    }
+  },
+  "study": "willett21",
+  "lm_path": "/mnt/d/repositories/20261106_communication_neuroprostheses_reproduction/studies/20230831_willett/data/language_models/kenlm_3gram/G3.trie.bin",
+  "lm_order": 3,
+  "alpha": 1.3,
+  "beta": 0.5,
+  "beam": 250,
+  "topk": 8,
+  "boundary": "strict",
+  "free_close_penalty": 2.0,
+  "ac_scale": 1.0,
+  "blank_penalty": 0.0,
+  "score_eos": true,
+  "nbest_cap": 100,
+  "runtime_sec": 12.32,
+  "peak_rss_gb": 0.74
+}

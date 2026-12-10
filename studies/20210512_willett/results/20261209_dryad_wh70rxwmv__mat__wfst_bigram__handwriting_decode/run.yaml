@@ -1,0 +1,7 @@
+id: 20261209_dryad_wh70rxwmv__mat__wfst_bigram__handwriting_decode
+study: 20210512_willett
+dataset_id: dryad_wh70rxwmv
+release_id: null
+input_format: mat
+decoder: wfst_bigram
+experiment: handwriting_decode

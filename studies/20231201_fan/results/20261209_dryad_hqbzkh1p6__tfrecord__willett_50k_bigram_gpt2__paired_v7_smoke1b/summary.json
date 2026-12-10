@@ -1,0 +1,18 @@
+{
+  "reference_words": 7,
+  "matched_trials": 1,
+  "pooled_wer": {
+    "online": 0.0,
+    "greedy": 0.14285714285714285,
+    "beam": 0.14285714285714285,
+    "bigram": 0.0,
+    "gpt2": 0.0
+  },
+  "configuration": "Willett-50k-bigram substitution; native Fan CTC blank; no downsampling",
+  "source_manifest": "D:\\repositories\\communication-neuroprostheses-reproduction\\studies\\20231201_fan\\results\\20261209_dryad_hqbzkh1p6__tfrecord__char_5gram_beam__paired_v7_logits_smoke\\logits_manifest.json",
+  "bigram_lm": "D:\\repositories\\20261106_communication_neuroprostheses_reproduction\\studies\\20210512_willett\\data\\extracted\\dryad_wh70rxwmv\\handwritingBCIData\\BigramLM",
+  "gpt2_xl": "D:\\repositories\\20261106_communication_neuroprostheses_reproduction\\studies\\20210512_willett\\data\\checkpoints\\dryad_wh70rxwmv\\gpt2-xl",
+  "nbest": 10,
+  "acoustic_scale": 1.79,
+  "graph_weight": 2.0
+}

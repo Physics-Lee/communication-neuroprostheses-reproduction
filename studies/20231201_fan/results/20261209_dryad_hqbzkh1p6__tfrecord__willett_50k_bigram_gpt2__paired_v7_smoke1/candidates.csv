@@ -1,0 +1,1 @@
+session,heldout_trial_index,rank,text,acoustic_cost,graph_cost,bigram_selection_cost,gpt2_nll,gpt2_selection_cost,selected_bigram,selected_gpt2

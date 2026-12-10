@@ -1,0 +1,166 @@
+{
+  "n_trials": 275,
+  "n_sessions": 16,
+  "n_empty": 0,
+  "ref_words": 1588,
+  "ref_chars": 7566,
+  "greedy_wer": 44.1436,
+  "greedy_cer": 14.8031,
+  "pooled_wer": 7.6826,
+  "pooled_cer": 4.4938,
+  "equal_day_wer_mean": 7.4765,
+  "equal_day_wer_sd": 6.8065,
+  "exact_match_trials": 203,
+  "exact_match_pct": 73.82,
+  "oracle_nbest_wer": 5.1637,
+  "mean_nbest_cands": 98.44,
+  "word_errors": 122,
+  "char_errors": 340,
+  "per_group": {
+    "t17": {
+      "n_sessions": 8,
+      "pooled_wer": 13.0868,
+      "equal_day_mean": 11.9458,
+      "equal_day_sd": 6.9049,
+      "word_errors": 92,
+      "ref_words": 703
+    },
+    "t18": {
+      "n_sessions": 8,
+      "pooled_wer": 3.3898,
+      "equal_day_mean": 3.0072,
+      "equal_day_sd": 2.4373,
+      "word_errors": 30,
+      "ref_words": 885
+    }
+  },
+  "per_session": {
+    "t17.2024.04.25": {
+      "wer": 10.2273,
+      "greedy_wer": 51.1364,
+      "cer": 8.1744,
+      "we": 9,
+      "nw": 88
+    },
+    "t17.2024.06.03": {
+      "wer": 4.5977,
+      "greedy_wer": 55.1724,
+      "cer": 4.0761,
+      "we": 4,
+      "nw": 87
+    },
+    "t17.2024.06.04": {
+      "wer": 3.5714,
+      "greedy_wer": 59.5238,
+      "cer": 2.439,
+      "we": 3,
+      "nw": 84
+    },
+    "t17.2024.06.05": {
+      "wer": 14.8515,
+      "greedy_wer": 66.3366,
+      "cer": 7.234,
+      "we": 15,
+      "nw": 101
+    },
+    "t17.2024.06.13": {
+      "wer": 17.4603,
+      "greedy_wer": 57.1429,
+      "cer": 11.0738,
+      "we": 11,
+      "nw": 63
+    },
+    "t17.2024.07.09": {
+      "wer": 14.7541,
+      "greedy_wer": 57.377,
+      "cer": 8.277,
+      "we": 18,
+      "nw": 122
+    },
+    "t17.2024.07.10": {
+      "wer": 6.6667,
+      "greedy_wer": 36.6667,
+      "cer": 2.5641,
+      "we": 2,
+      "nw": 30
+    },
+    "t17.2024.07.22": {
+      "wer": 23.4375,
+      "greedy_wer": 71.0938,
+      "cer": 12.4629,
+      "we": 30,
+      "nw": 128
+    },
+    "t18.2024.12.04": {
+      "wer": 0.0,
+      "greedy_wer": 14.2857,
+      "cer": 0.0,
+      "we": 0,
+      "nw": 7
+    },
+    "t18.2024.12.05": {
+      "wer": 6.0345,
+      "greedy_wer": 33.6207,
+      "cer": 3.5948,
+      "we": 7,
+      "nw": 116
+    },
+    "t18.2025.01.14": {
+      "wer": 6.4,
+      "greedy_wer": 40.0,
+      "cer": 4.8309,
+      "we": 8,
+      "nw": 125
+    },
+    "t18.2025.01.15": {
+      "wer": 3.0075,
+      "greedy_wer": 31.5789,
+      "cer": 0.817,
+      "we": 4,
+      "nw": 133
+    },
+    "t18.2025.01.21": {
+      "wer": 1.6529,
+      "greedy_wer": 28.0992,
+      "cer": 0.6689,
+      "we": 2,
+      "nw": 121
+    },
+    "t18.2025.01.22": {
+      "wer": 0.0,
+      "greedy_wer": 26.8293,
+      "cer": 0.0,
+      "we": 0,
+      "nw": 123
+    },
+    "t18.2025.02.04": {
+      "wer": 2.963,
+      "greedy_wer": 28.8889,
+      "cer": 1.1945,
+      "we": 4,
+      "nw": 135
+    },
+    "t18.2025.02.05": {
+      "wer": 4.0,
+      "greedy_wer": 36.0,
+      "cer": 2.3932,
+      "we": 5,
+      "nw": 125
+    }
+  },
+  "study": "jude26a",
+  "lm_path": "/mnt/d/repositories/communication-neuroprostheses-reproduction/studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin",
+  "lm_order": 5,
+  "alpha": 1.0,
+  "beta": 0.5,
+  "beam": 250,
+  "topk": 8,
+  "boundary": "blank",
+  "free_close_penalty": 2.5,
+  "ac_scale": 1.0,
+  "blank_penalty": 0.0,
+  "score_eos": true,
+  "nbest_cap": 100,
+  "runtime_sec": 36.24,
+  "peak_rss_gb": 3.02
+}
