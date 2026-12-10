@@ -536,49 +536,49 @@ panel_f_repro_full_wer:
 panel_g_host_ram_walls:
 - category: Willett et al., 2021 (T5)
   official_gb: 56.0
-  ours_gb: 26.9
-  note: mmap + lazy FST
+  ours_gb: 3.02
+  note: unified 3GB KenLM5
 - category: Willett et al., 2023 (T12)
   official_gb: 300.0
-  ours_gb: 19.6
-  note: mmap + .idx
+  ours_gb: 3.02
+  note: unified 3GB KenLM5
 - category: Fan et al., 2023 (T5)
   official_gb: 40.0
-  ours_gb: 18.4
-  note: TF GC fix
+  ours_gb: 3.01
+  note: unified 3GB KenLM5
 - category: Card et al., 2024 (T15)
   official_gb: 300.0
-  ours_gb: 19.6
-  note: mmap + .idx
+  ours_gb: 3.06
+  note: unified 3GB KenLM5
 - category: Wairagkar et al., 2025 (T15)
   official_gb: 24.0
   ours_gb: 1.8
   note: stream win.
 - category: Kunz et al., 2025 (T12/15/16)
   official_gb: 300.0
-  ours_gb: 19.6
-  note: mmap + .idx
+  ours_gb: 2.97
+  note: unified 3GB KenLM5
 - category: Jude et al., 2026a (T17/T18)
   official_gb: 64.0
-  ours_gb: 22.5
-  note: drop unpruned FST
+  ours_gb: 3.02
+  note: unified 3GB KenLM5
 - category: Jude et al., 2026b (T17)
   official_gb: 300.0
-  ours_gb: 19.6
-  note: mmap + .idx
+  ours_gb: 3.0
+  note: unified 3GB KenLM5
 panel_h_gpu_vram_walls:
 - category: Willett et al., 2021 (T5)
   official_gb: 44.0
-  ours_gb: 4.0
-  note: RNN + GPT-2
+  ours_gb: 13.1
+  note: RNN + OPT-6.7B
 - category: Willett et al., 2023 (T12)
   official_gb: 80.0
   ours_gb: 13.0
   note: FP16 + OPT
 - category: Fan et al., 2023 (T5)
   official_gb: 40.0
-  ours_gb: 4.0
-  note: seed + CORP
+  ours_gb: 13.0
+  note: CORP + OPT-6.7B
 - category: Card et al., 2024 (T15)
   official_gb: 48.0
   ours_gb: 13.0
@@ -593,8 +593,8 @@ panel_h_gpu_vram_walls:
   note: FP16 + OPT
 - category: Jude et al., 2026a (T17/T18)
   official_gb: 24.0
-  ours_gb: 11.5
-  note: BF16 port
+  ours_gb: 12.9
+  note: BF16 + OPT-6.7B
 - category: Jude et al., 2026b (T17)
   official_gb: 48.0
   ours_gb: 13.0
