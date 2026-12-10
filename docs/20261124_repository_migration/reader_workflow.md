@@ -12,7 +12,7 @@ conda activate bci-repro
 python -m ipykernel install --user --name bci-repro --display-name bci-repro
 ```
 
-Open the study's Notebook with that kernel in VS Code or JupyterLab. Start with **Prepare the data** to get the publisher archives, extract them, and validate the first session HDF5. The terminal commands in **Reproduce and score** train or load the model and calculate the study's metrics. The Notebook code cells also recompute the archived metrics from the files shipped with the repository.
+The study's `README.md` is the step-by-step guide from download to metric (written for Card 2024 and Jude 2026a; the remaining studies' READMEs are in progress — until then use their Notebook). Open the study's Notebook with that kernel in VS Code or JupyterLab as the interactive companion: its code cells recompute the archived metrics from the files shipped with the repository, and its **Prepare the data** / **Reproduce and score** command blocks mirror the README steps.
 
 For the Willett 2023, Kunz 2025, and Jude 2026b conversions, install the English pronunciation resources once in `bci-repro`.
 

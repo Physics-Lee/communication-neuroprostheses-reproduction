@@ -32,6 +32,19 @@ import torch  # noqa: E402
 
 torch.compile = lambda m, **k: m  # skip torch.compile on native Windows
 
+try:  # torchaudio maintenance ended before torch 2.14; the official trainer
+    import torchaudio.functional  # noqa: F401, E402  # only needs its Levenshtein
+except ImportError:
+    import types
+
+    from rapidfuzz.distance import Levenshtein
+
+    audio = types.ModuleType("torchaudio")
+    audio.functional = types.ModuleType("torchaudio.functional")
+    audio.functional.edit_distance = Levenshtein.distance
+    sys.modules["torchaudio"] = audio
+    sys.modules["torchaudio.functional"] = audio.functional
+
 from omegaconf import OmegaConf  # noqa: E402
 from rnn_trainer import BrainToTextDecoder_Trainer  # noqa: E402
 

@@ -6,10 +6,25 @@ Computes, for the 1,718 online evaluation trials:
 - final PER / WER (AFTER n-gram LM + rescoring; 'decoded_sentence*')
 Usage: python pkl_online_metrics.py
 """
-import pickle, re
-import editdistance
+import pickle
+import re
+import sys
+from pathlib import Path
 
-PKL = r".\20260713_Eddie_and_BrainGate_23_24_3_papers\datasets\BtoT25\t15_copyTask.pkl"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from study_paths import study_path  # noqa: E402
+
+try:
+    import editdistance
+except ImportError:  # no buildable wheel on some Pythons; rapidfuzz is identical
+    from rapidfuzz.distance import Levenshtein
+
+    class editdistance:  # shim with the same eval() signature
+        @staticmethod
+        def eval(a, b):
+            return Levenshtein.distance(a, b)
+
+PKL = study_path("20240815_card", "data/raw/dryad_dncjsxm85/t15_copyTask.pkl")
 
 def remove_punctuation(s):
     """Normalize a sentence for WER scoring, paper-style.

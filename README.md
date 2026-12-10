@@ -15,6 +15,18 @@ Reproducing **8 open-data speech, typing, and handwriting neuroprosthesis studie
 
 ---
 
+## Start here — three entry points
+
+| You are… | Go to |
+|---|---|
+| **New to the repository** | [`fresh_machine_setup.md`](fresh_machine_setup.md) — the six questions a fresh machine asks, answered in order (environment, downloads, extraction, conversion, training, metrics, WSL), with measured run times and a disk budget |
+| **Reproducing one study** | That study's `README.md` — a step-by-step guide from download to metric, re-verified on a 16 GB laptop. Ready: [Card 2024](studies/20240815_card/README.md) ([中文](studies/20240815_card/README_cn.md)) · [Jude 2026a](studies/20260316_jude/README.md) ([中文](studies/20260316_jude/README_cn.md)). The remaining six studies follow the same layout (their READMEs are in progress); meanwhile each study's `tutorial.ipynb` is the interactive companion — zero-download archive-scoring cells plus the same command blocks. |
+| **Browsing without downloading anything** | [`tutorials/`](tutorials) — three zero-download interactive notebooks (archived results playground, 16 GB memory-wall autopsy, end-to-end synthetic demo), English and Chinese |
+
+Shared command reference for all eight studies: [reader guide](docs/20261124_repository_migration/reader_workflow.md) · [naming map](docs/20261124_repository_migration/naming_map.md) (every command, path, and archived result per study).
+
+---
+
 ## Overview & Directory Naming Convention (`yyyymmdd_author`)
 
 Each study directory is named by its **official journal issue publication date (`yyyymmdd`) + first author surname**, providing a strict chronological ordering without arbitrary numbering or suffix collisions:
@@ -62,13 +74,9 @@ pip install -r requirements.txt --extra-index-url https://download.pytorch.org/w
 
 ## Repository Structure
 
-**First time on a new machine?** Start with [`fresh_machine_setup.md`](fresh_machine_setup.md): it answers a new reader's six questions in order — the unified file tree, where to download/extract/convert each of the eight datasets, which code runs the converted data, which code computes the metrics, how the papers' test splits carry over for WER comparison, and why and how to use WSL — with measured run times and a disk budget.
+**For a first full run, start from the [entry points above](#start-here--three-entry-points), then come back here for the layout.** Study READMEs (Card 2024 and Jude 2026a are ready) walk download → extract → convert → train → metric; the eight-study [naming map](docs/20261124_repository_migration/naming_map.md) lists the public commands, current input paths, and archived result filenames, and the [common file tree](docs/20261124_repository_migration/README.md#repository-layout) documents the release, format, and decoder naming rules.
 
-Then use the [reader guide](docs/20261124_repository_migration/reader_workflow.md). It links the eight study Notebooks and covers downloading the releases, generating the first session HDF5, running the models, setting up WSL where needed, and calculating the metrics.
-
-See the [common file tree](docs/20261124_repository_migration/README.md#repository-layout) for the release, format, and decoder naming rules. The [eight-study naming map](docs/20261124_repository_migration/naming_map.md) lists the public commands, current input paths, and archived result filenames.
-
-For a full run, follow the download and extraction instructions in the study's `tutorial.ipynb`. Set up the pinned upstream code with `python shared/tools/setup_upstream.py`. By default, scripts read inputs from the study directory under `studies/`. To use a separate disk, set `BCI_DATA_ROOT` to a directory containing the same study IDs and input layout. `BCI_ARCHIVE_ROOT` explicitly selects historical checkout names. Set `BCI_RUN_ID` for a new dated results directory when running the study stages that use default output paths.
+For a full run, follow the study's `README.md` step-by-step guide (Card 2024 and Jude 2026a; the other six studies: their `tutorial.ipynb`). Set up the pinned upstream code with `python shared/tools/setup_upstream.py`. By default, scripts read inputs from the study directory under `studies/`. To use a separate disk, set `BCI_DATA_ROOT` to a directory containing the same study IDs and input layout. `BCI_ARCHIVE_ROOT` explicitly selects historical checkout names. Set `BCI_RUN_ID` for a new dated results directory when running the study stages that use default output paths.
 
 ```text
 communication-neuroprostheses-reproduction/
