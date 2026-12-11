@@ -2,8 +2,10 @@
 
 Shared infrastructure used across the speech and handwriting reproduction pipelines:
 
-- **`tools/tlg_viterbi.cc` & `tools/wenet_lattice.cc`**: Memory-mapped (`mmap` + `.idx`) C++ Kaldi OpenFST 5-gram WFST beam-search decoders that reduce host RAM peak from **300 GB** to **19.6 GB**.
-- **`tools/opt_rescore.py` & `tools/qwen_rank_probe.py`**: Second-pass N-best lattice rescorers supporting Facebook OPT-6.7B (FP16, 13.0 GB VRAM) and 4-bit Qwen2.5-7B / Qwen3-8B on a single 16 GB GPU.
+- **`tools/ctc_phoneme_kenlm.cc` & `tools/decode_phonemes_kenlm.py`**: Native C++17 OpenMP phoneme-level CTC beam searcher (linked directly against `libkenlm.a`) with bottom-up `MAX` unigram trie smearing, CTC blank penalty, and full-word-sequence n-best deduplication. Decodes all 4 speech studies with the single **3.10 GB `G5.trie.bin`** at **2.97–3.06 GB** peak RSS and **27.7 ms/trial** single-thread latency.
+- **`tools/decode_chars_kenlm.py`**: Unified character-level CTC prefix-trie KenLM decoder sharing the exact same **3.10 GB `G5.trie.bin`** (or 0.61 GB `G3.trie.bin`) across all 3 typing/handwriting studies (`jude26a`, `fan23`, `willett21`) at **3.01–3.02 GB** peak RSS.
+- **`tools/tlg_viterbi.cc` & `tools/wenet_lattice.cc`**: Memory-mapped (`mmap` + `.idx`) C++ Kaldi OpenFST 5-gram WFST beam-search decoders (19.6 GB host RAM anchor runs, kept read-only for comparability).
+- **`tools/opt_rescore.py` & `tools/qwen_rank_probe.py`**: Second-pass N-best lattice rescorers supporting Facebook OPT-6.7B (FP16, 12.9–13.1 GB VRAM) and bfloat16 Qwen3.5-4B / Qwen3-4B / Qwen3-1.7B on a single 16 GB GPU.
 - **`tools/wer_from_tsv.py` & `tools/compare_rescorers.py`**: Case-insensitive, punctuation-normalized word error rate (WER) evaluators matching the official Brain-to-Text sidecar convention.
 - **`finetune_chain/` & `vacation_tlg/`**: Cross-day adaptation and hyperparameter sweep scripts for acoustic scale, word insertion penalty (WIP), and LLM interpolation weights ($\alpha$, $\beta$).
 
@@ -13,7 +15,10 @@ Shared infrastructure used across the speech and handwriting reproduction pipeli
 
 | File | Role |
 |---|---|
-| `tlg_viterbi.cc` | Frame-synced CTC Viterbi over the composed `TLG.fst` (mmap + `.idx` state offsets): the 19.6 GB 5-gram WFST decode path. |
+| `ctc_phoneme_kenlm.cc` | Native C++17 OpenMP phoneme CTC beam search linked to `libkenlm.a` (`MAX` unigram trie smearing, blank penalty, full-word-sequence n-best; 3.0 GB RSS, 27.7 ms/trial single-thread). Compile in WSL: `g++ -O3 -std=c++17 -fopenmp -DKENLM_MAX_ORDER=6 -I$HOME/kenlm ctc_phoneme_kenlm.cc $HOME/kenlm/build/lib/libkenlm.a $HOME/kenlm/build/lib/libkenlm_util.a -lz -lbz2 -llzma -lpthread -o ~/bin/ctc_phoneme_kenlm`. |
+| `decode_phonemes_kenlm.py` | Python wrapper around `ctc_phoneme_kenlm` that packs speech HDF5 logits, measures peak RSS via `/usr/bin/time -v`, scores 1-best/oracle WER, and emits `opt_rescore.py`-compatible `nbest.tsv`. |
+| `decode_chars_kenlm.py` | Unified character-level lexicon-trie KenLM decoder for typing and handwriting (`--study jude26a|fan23|willett21`), sharing `G5.trie.bin` / `G3.trie.bin` and emitting `opt_rescore.py`-compatible `nbest.tsv`. |
+| `tlg_viterbi.cc` | Frame-synced CTC Viterbi over the composed `TLG.fst` (mmap + `.idx` state offsets): the 19.6 GB 5-gram WFST anchor path. |
 | `wenet_lattice.cc` | N-best lattice version of the same mmap decoder (feeds LLM rescoring). |
 | `glog_shim.h` | Minimal glog header shim so the two `.cc` files build without a full glog install. |
 | `opt_rescore.py` | Second-pass rescoring of decoder n-best TSVs with OPT-6.7B / Qwen (FP16/4-bit, single 16 GB GPU); interpolation weights $\alpha$, $\beta$. |

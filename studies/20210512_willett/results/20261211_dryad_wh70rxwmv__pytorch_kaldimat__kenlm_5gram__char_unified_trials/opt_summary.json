@@ -1,0 +1,165 @@
+{
+  "arm": "willett21_self_rnn_5g",
+  "elapsed_sec": 125.0,
+  "peak_vram_gb": 13.13,
+  "fixed_a05": {
+    "acs": 0.7692,
+    "alpha": 0.5,
+    "word_bonus": 0.0,
+    "pooled_wer": 3.0349,
+    "equal_day_wer_mean": 3.4768,
+    "equal_day_wer_sd": 2.6721,
+    "exact_match_pct": 76.19,
+    "word_errors": 20,
+    "ref_words": 659,
+    "per_day": {
+      "2019.05.08": {
+        "edits": 6,
+        "words": 136,
+        "n_trials": 10,
+        "wer": 4.4118
+      },
+      "2019.11.25": {
+        "edits": 4,
+        "words": 78,
+        "n_trials": 7,
+        "wer": 5.1282
+      },
+      "2019.12.09": {
+        "edits": 2,
+        "words": 69,
+        "n_trials": 7,
+        "wer": 2.8986
+      },
+      "2019.12.11": {
+        "edits": 2,
+        "words": 51,
+        "n_trials": 7,
+        "wer": 3.9216
+      },
+      "2019.12.18": {
+        "edits": 0,
+        "words": 86,
+        "n_trials": 7,
+        "wer": 0.0
+      },
+      "2019.12.20": {
+        "edits": 0,
+        "words": 73,
+        "n_trials": 7,
+        "wer": 0.0
+      },
+      "2020.01.06": {
+        "edits": 2,
+        "words": 50,
+        "n_trials": 5,
+        "wer": 4.0
+      },
+      "2020.01.08": {
+        "edits": 1,
+        "words": 68,
+        "n_trials": 7,
+        "wer": 1.4706
+      },
+      "2020.01.13": {
+        "edits": 2,
+        "words": 22,
+        "n_trials": 3,
+        "wer": 9.0909
+      },
+      "2020.01.15": {
+        "edits": 1,
+        "words": 26,
+        "n_trials": 3,
+        "wer": 3.8462
+      }
+    }
+  },
+  "swept_best": {
+    "acs": 0.5385,
+    "alpha": 0.4,
+    "word_bonus": -0.5,
+    "pooled_wer": 2.8832,
+    "equal_day_wer_mean": 3.2807,
+    "equal_day_wer_sd": 2.7076,
+    "exact_match_pct": 77.78,
+    "word_errors": 19,
+    "ref_words": 659,
+    "per_day": {
+      "2019.05.08": {
+        "edits": 6,
+        "words": 136,
+        "n_trials": 10,
+        "wer": 4.4118
+      },
+      "2019.11.25": {
+        "edits": 4,
+        "words": 78,
+        "n_trials": 7,
+        "wer": 5.1282
+      },
+      "2019.12.09": {
+        "edits": 2,
+        "words": 69,
+        "n_trials": 7,
+        "wer": 2.8986
+      },
+      "2019.12.11": {
+        "edits": 1,
+        "words": 51,
+        "n_trials": 7,
+        "wer": 1.9608
+      },
+      "2019.12.18": {
+        "edits": 0,
+        "words": 86,
+        "n_trials": 7,
+        "wer": 0.0
+      },
+      "2019.12.20": {
+        "edits": 0,
+        "words": 73,
+        "n_trials": 7,
+        "wer": 0.0
+      },
+      "2020.01.06": {
+        "edits": 2,
+        "words": 50,
+        "n_trials": 5,
+        "wer": 4.0
+      },
+      "2020.01.08": {
+        "edits": 1,
+        "words": 68,
+        "n_trials": 7,
+        "wer": 1.4706
+      },
+      "2020.01.13": {
+        "edits": 2,
+        "words": 22,
+        "n_trials": 3,
+        "wer": 9.0909
+      },
+      "2020.01.15": {
+        "edits": 1,
+        "words": 26,
+        "n_trials": 3,
+        "wer": 3.8462
+      }
+    }
+  },
+  "tab2_5d_fixed": {
+    "n_days": 5,
+    "n_trials": 33,
+    "pooled_wer": 1.52,
+    "day_mean": 1.88,
+    "day_sd": 1.99
+  },
+  "tab2_5d_swept": {
+    "n_days": 5,
+    "n_trials": 33,
+    "pooled_wer": 1.22,
+    "day_mean": 1.49,
+    "day_sd": 1.66
+  }
+}

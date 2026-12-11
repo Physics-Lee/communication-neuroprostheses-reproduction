@@ -8,8 +8,8 @@ Start with the [study notebook](tutorial.ipynb) and the [evaluation and input gu
 
 ## Consumer-PC Reproduction Pipeline
 - **`code/convert_jude.py` & `code/train_jude.py`**: Extracts the 12 conversational 125,000-word vocabulary sessions of participant T17 and trains the 5-layer GRU phoneme decoder in 16 GB VRAM.
-- **`code/eval_jude.py` & `results/20261124_import_lis_decode/`**: Evaluates greedy PER, 3-gram KenLM decoding, and 125k 5-gram WFST + OPT-6.7B / Qwen3-8B rescoring.
+- **`code/eval_jude.py` & `results/20261124_import_lis_decode/` / `results/20261210_*`**: Evaluates greedy PER, unified 3.10 GB 5-gram KenLM (`../shared/tools/ctc_phoneme_kenlm.cc`), and 125k 5-gram WFST anchor + OPT-6.7B / Qwen3-4B / Qwen3.5-4B / Qwen3-1.7B rescoring.
 
-## Reproduction Summary (`results/20261124_import_lis_decode/`)
+## Reproduction Summary (`results/20261124_import_lis_decode/` & `results/20261210_*`)
 - **Acoustic Stage (No LM)**: Pooled greedy PER **39.97%** across 12 conversational sessions vs. paper **34.0%**.
-- **Full Pipeline (125k 5-gram WFST + OPT-6.7B)**: Pooled WER **46.47%** (with Qwen3-8B rescoring: **45.2%**) vs. paper conversational benchmark **~50%**.
+- **Full Pipeline (125k 5-gram KenLM/WFST + OPT-6.7B)**: Pooled WER **46.57%** fixed (**45.84%** swept) unified 3.1 GB KenLM vs. **46.47%** WFST anchor (Qwen3-4B / Qwen3.5-4B comparison arms: **45.2%**) vs. paper conversational benchmark **~50%**.
