@@ -425,24 +425,24 @@ panel_e_repro_acoustic:
 - label: "Kunz et al., 2025 (T12)"
   metric: per
   ours: 61.4
-  ours_sd: 0.0
-  paper: 24.0
-  paper_sd: 0.0
-  note: 50-w sess.
+  ours_sd: null
+  paper: null
+  paper_sd: null
+  note: '50-w sess. (single day); paper reports WER only (PER n/r)'
 - label: "Kunz et al., 2025 (T15)"
   metric: per
   ours: 59.7
   ours_sd: 8.38
-  paper: 54.0
-  paper_sd: 33.15
-  note: 3-sess. subset
+  paper: null
+  paper_sd: null
+  note: '3-sess. subset (50w 51.5%, 125k 54.4%/67.2%); paper reports WER only (PER n/r)'
 - label: "Kunz et al., 2025 (T16)"
   metric: per
   ours: 61.5
   ours_sd: 12.13
-  paper: 52.0
-  paper_sd: 0.0
-  note: 2-sess. subset
+  paper: null
+  paper_sd: null
+  note: '2-sess. subset (50w 52.2%, 125k 69.4%); paper reports WER only (PER n/r)'
 - label: "Jude et al., 2026a (T17)"
   metric: cer
   ours: 19.42
