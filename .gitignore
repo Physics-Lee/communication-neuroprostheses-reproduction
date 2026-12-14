@@ -30,3 +30,6 @@ Thumbs.db
 
 # npm dependencies (never track)
 node_modules/
+
+# Blind logits dumps (on-disk only)
+blind_logits.hdf5
