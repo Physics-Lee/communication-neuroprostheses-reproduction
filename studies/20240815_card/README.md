@@ -1,4 +1,4 @@
-# `studies/20240815_card` — Card et al., *NEJM* 2024 (Speech, T15): zero → PER
+# `studies/20240815_card` — Card et al., *NEJM* 2024 (Speech, T15): zero → PER → WER
 
 All commands run from the repository root. Verified 2026-12-07 on a 16 GB laptop GPU (RTX 4090 Laptop, Python 3.14 + torch 2.14). [中文版](README_cn.md) · Interactive companion: [tutorial.ipynb](tutorial.ipynb) · Background and comparison rules: [evaluation protocol](docs/20261124_evaluation_protocol/README.md).
 
@@ -7,6 +7,7 @@ All commands run from the repository root. Verified 2026-12-07 on a 16 GB laptop
 | Steps 0–3 (score the released RNN, no training) | ≈ 5 min |
 | Steps 0–5 (train 1,000 batches yourself) | ≈ 20 min |
 | Full official training (120,000 batches) | ≈ 17–21 h (21 h measured on the archived RTX 5060 Ti desktop run; ≈17 h extrapolated for a 16 GB laptop from today's measured batch rate — the laptop's own Nov full run summed higher under disk contention) |
+| Step 6 (Phoneme → Word: unified 3.10 GB 5-gram KenLM + OPT-6.7B) | ≈ 25 s CPU (16T, 3.06 GB RAM; 27.7 ms/trial 1T) + ≈ 13 min GPU (FP16 OPT-6.7B, 13.0 GB VRAM) |
 
 ## Step 0 — Environment (once)
 
@@ -80,7 +81,72 @@ python studies/20240815_card/code/score_logits_per.py $run
 
 Expected: pooled greedy PER within ~0.5% relative of the trainer's printed val PER (single-trial vs batched bf16 rounding).
 
-## Step 6 — (Optional) Unified session format (HDF5) + validation
+## Step 6 — Phoneme → Word (unified 3.10 GB 5-gram KenLM + OPT-6.7B)
+
+Our unified word-decoding stack replaces the legacy 19.6–44 GB Kaldi/OpenFST `TLG.fst` graph with a zero-dependency native C++17 OpenMP CTC beam searcher ([`shared/tools/ctc_phoneme_kenlm.cc`](../../shared/tools/ctc_phoneme_kenlm.cc)) linked directly to `libkenlm.a` and sharing one **3.10 GB 125k-word 5-gram KenLM (`G5.trie.bin`)** across all seven brain-to-text studies.
+
+**Prerequisites (once in WSL2 / Linux):**
+- Build KenLM (`$HOME/kenlm/build/lib/libkenlm.a`, `libkenlm_util.a`), then compile the native phoneme decoder once:
+
+```bash
+mkdir -p ~/bin
+g++ -O3 -std=c++17 -fopenmp -DKENLM_MAX_ORDER=6 -I$HOME/kenlm \
+  shared/tools/ctc_phoneme_kenlm.cc \
+  $HOME/kenlm/build/lib/libkenlm.a $HOME/kenlm/build/lib/libkenlm_util.a \
+  -lz -lbz2 -llzma -lpthread -o ~/bin/ctc_phoneme_kenlm
+```
+
+- Download the shared 3.10 GB `G5.trie.bin` + 125k `lexicon_numbers.txt` + `words.txt` from Hugging Face ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm), CC0 derivative of Willett et al., 2023 Dryad) in one command:
+
+```powershell
+# Optional mirror for fast download in mainland China:
+# $env:HF_ENDPOINT = "https://hf-mirror.com"
+python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Physics-Lee/bci-125k-5gram-kenlm', repo_type='dataset', local_dir='studies/20240815_card/data/language_models/kenlm_5gram')"
+```
+
+*(Alternative: build `G5.trie.bin` yourself from the official Willett 2023 Dryad `speech_5gram/lang_test/G.fst` using `studies/20240815_card/code/tools/fst_dump_arcs.cc.txt`, `fst_to_arpa_20261129.py`, and KenLM `build_binary trie`.)*
+
+**Step 6a — First-pass 5-gram KenLM beam search (WSL, 3.06 GB RAM):**
+
+Use `t15_logits_fixed.hdf5` produced in Step 3 (released RNN) or Step 5 (your own run):
+
+```bash
+python3 shared/tools/decode_phonemes_kenlm.py \
+  --binary ~/bin/ctc_phoneme_kenlm \
+  --lm studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin \
+  --lexicon studies/20240815_card/data/language_models/kenlm_5gram/lexicon_numbers.txt \
+  --logits <run>/t15_logits_fixed.hdf5 \
+  --out-dir studies/20240815_card/results/reader_kenlm5 \
+  --ac-scale 0.36 --blank-penalty 90.0 --word-bonus 0.5 \
+  --beam 800 --beam-margin 22.0 --max-per-ctx 12 --nbest 100 --threads 16
+```
+
+Expected (41 validation sessions, 1,426 trials; ≈ 25 s wall on 16 threads, or **27.7 ms/trial** single-thread; peak host RSS **3.06 GB**):
+
+```text
+1-best pooled WER: 8.76% (P4 GRU) / 7.72% (BiGRU-48k)
+n-best Oracle WER: 4.30% (P4 GRU) / 3.79% (BiGRU-48k)
+outputs: final.tsv, nbest.tsv, trials.csv, summary.json
+```
+
+**Step 6b — Second-pass OPT-6.7B rescoring (Windows GPU, FP16, 13.0 GB VRAM):**
+
+Pass either a Hugging Face model ID (`facebook/opt-6.7b`) or a local OPT-6.7B checkpoint directory via `--model`. Fixed default weights (`--acs 0.30 --alpha 0.55`) require zero tuning on the evaluation set:
+
+```powershell
+python shared/tools/opt_rescore.py `
+  studies/20240815_card/results/reader_kenlm5/nbest.tsv `
+  studies/20240815_card/results/reader_kenlm5/opt_fixed_a055.tsv `
+  --ref-tsv studies/20240815_card/results/reader_kenlm5/final.tsv `
+  --model facebook/opt-6.7b --dtype float16 `
+  --acs 0.30 --alpha 0.55 --length-penalty 0.0 --augment 20 --batch 48
+```
+
+Expected (≈ 13 min on RTX 5060 Ti 16 GB, peak VRAM **12.98 GB**):
+- **P4 GRU (41 days, 1,426 trials)**: pooled WER **7.60%** fixed (`7.40%` swept); 14 online dates equal-day mean **7.24 ± 6.45%**.
+- **BiGRU-48k (41 days, 1,426 trials)**: pooled WER **6.70%** fixed (`6.52%` swept, matching the Brain-to-Text '25 6.70% baseline); 14 online dates equal-day mean **7.42 ± 7.12%**.
+
+## Step 7 — (Optional) Unified session format (HDF5) + validation
 
 The repository's cross-study contribution: one HDF5 schema ([`shared/session_format.py`](../../shared/session_format.py)) shared by all eight studies, written under `data/processed/<participant>/<release>_<date>.h5`. Trainers deliberately read their native inputs instead — this layer is the audit and cross-study tooling interface. Export one session and verify it re-reads identically from the publisher archive:
 
@@ -101,4 +167,4 @@ written   t15.2023.08.13: 383 trials, 381.1 MiB -> ...dryad_dncjsxm85_2023-08-13
 
 - PER is computed on the released **validation split** (41 sessions, 1,426 trials) — the only scoreable held-out data; the released `data_test.hdf5` carries no labels.
 - Authors' online records, one command: `python shared/tools/pkl_online_metrics.py` → greedy-PER **9.82%** / WER **4.50%** on the 1,628 online trials (different trial cohort — see the protocol page before comparing).
-- Word-level WER needs the WSL 5-gram decoder: [reader guide](../../docs/20261124_repository_migration/reader_workflow.md).
+- Word-level WER defaults to the unified 3.10 GB 5-gram KenLM + OPT-6.7B stack in Step 6 (`3.06 GB` RAM, no Kaldi/OpenFST/Flashlight-Text required). For the legacy 19.6 GB mmap WFST anchor, see the [reader guide](../../docs/20261124_repository_migration/reader_workflow.md).
