@@ -104,7 +104,7 @@ g++ -O3 -std=c++17 -fopenmp -DKENLM_MAX_ORDER=6 -I$HOME/kenlm \
 python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Physics-Lee/bci-125k-5gram-kenlm', repo_type='dataset', local_dir='studies/20240815_card/data/language_models/kenlm_5gram')"
 ```
 
-*（备选：也可从 Willett 2023 Dryad 官方 `speech_5gram/lang_test/G.fst` 出发，用仓内 `studies/20240815_card/code/tools/fst_dump_arcs.cc.txt`、`fst_to_arpa_20261129.py` 和 KenLM `build_binary trie` 自行构建。）*
+*（不想直接下预编译文件？见文末 **可选附录**，可直接复制命令从 Willett 2023 Dryad 官方 `G.fst` 自行构建 `G5.trie.bin`。）*
 
 **第 6a 步 —— 一遍五元 KenLM 束搜索（WSL，峰值内存 3.06 GB）：**
 
@@ -168,3 +168,38 @@ written   t15.2023.08.13: 383 trials, 381.1 MiB -> ...dryad_dncjsxm85_2023-08-13
 - PER 算在**发布验证 split**（41 sessions、1,426 trials）上——唯一可打分的留出数据；发布的 `data_test.hdf5` 不带标签。
 - 作者在线记录一条命令：`python shared/tools/pkl_online_metrics.py` → 贪心 PER **9.82%** / WER **4.50%**（1,628 个在线 trial；trial 队列不同——比较前先看协议页）。
 - 词级 WER 默认采用第 6 步的统一 3.10 GB 五元 KenLM + OPT-6.7B 流程（主机内存仅 `3.06 GB`，无需 Kaldi / OpenFST / Flashlight-Text）。如需复核传统的 19.6 GB `mmap` WFST 锚点，见[读者指南](../../docs/20261124_repository_migration/reader_workflow.md)。
+
+## 可选附录 —— 从官方 `G.fst` 自行构建 `G5.trie.bin`
+
+如需完全从头复现或自行校验 `G5.trie.bin`（不走 Hugging Face 预编译下载），先从 [Willett 2023 Dryad 发布页](https://doi.org/10.5061/dryad.x69p8czpq) 下载 `languageModel_5gram.tar.gz` 并保存至 `studies/20230831_willett/data/raw/dryad_x69p8czpq/dryad_x69p8czpq__languageModel_5gram.tar.gz`，然后在 WSL 仓库根目录逐行执行以下命令（需安装 OpenFST 开发库，如 `sudo apt install -y libfst-dev`，并已编译 `$HOME/kenlm/build/bin/build_binary`）：
+
+```bash
+# 1. 从官方 5-gram 压缩包解压 G.fst 和 words.txt
+mkdir -p studies/20230831_willett/data/language_models/wfst_5gram
+tar -xzf studies/20230831_willett/data/raw/dryad_x69p8czpq/dryad_x69p8czpq__languageModel_5gram.tar.gz \
+  -C studies/20230831_willett/data/language_models/wfst_5gram \
+  ./speech_5gram/lang_test/G.fst ./speech_5gram/lang_test/words.txt
+
+# 2. 一次性编译 OpenFST 边表导出工具
+mkdir -p ~/bin
+cp studies/20240815_card/code/tools/fst_dump_arcs.cc.txt /tmp/fst_dump_arcs.cc
+g++ -O2 -std=c++17 -I/usr/local/include /tmp/fst_dump_arcs.cc \
+  -o ~/bin/fst_dump_arcs -L/usr/local/lib -lfst
+
+# 3. 导出 G.fst 边表 -> 无损还原 5-gram ARPA -> 编译 3.10 GB G5.trie.bin
+~/bin/fst_dump_arcs \
+  studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_test/G.fst \
+  /tmp/g5.dump
+python3 studies/20240815_card/code/tools/fst_to_arpa_20261129.py \
+  /tmp/g5.dump \
+  studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_test/words.txt \
+  /tmp/G5.arpa
+mkdir -p studies/20240815_card/data/language_models/kenlm_5gram
+$HOME/kenlm/build/bin/build_binary -s trie \
+  /tmp/G5.arpa \
+  studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin
+cp studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_test/words.txt \
+  studies/20240815_card/data/language_models/kenlm_5gram/words.txt
+```
+
+预期：`G5.arpa` 共 **131,643,163** 条 n-gram → 编译产出 `G5.trie.bin`（**3.10 GB**，`3,101,629,328` 字节）。完成后可删去 `/tmp/g5.dump` 与 `/tmp/G5.arpa` 释放临时磁盘空间。

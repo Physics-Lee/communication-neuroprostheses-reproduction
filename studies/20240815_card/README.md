@@ -104,7 +104,7 @@ g++ -O3 -std=c++17 -fopenmp -DKENLM_MAX_ORDER=6 -I$HOME/kenlm \
 python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Physics-Lee/bci-125k-5gram-kenlm', repo_type='dataset', local_dir='studies/20240815_card/data/language_models/kenlm_5gram')"
 ```
 
-*(Alternative: build `G5.trie.bin` yourself from the official Willett 2023 Dryad `speech_5gram/lang_test/G.fst` using `studies/20240815_card/code/tools/fst_dump_arcs.cc.txt`, `fst_to_arpa_20261129.py`, and KenLM `build_binary trie`.)*
+*(Prefer not to download the prebuilt binary? See the **Optional Appendix** at the end of this document to rebuild `G5.trie.bin` from the official Willett 2023 Dryad `G.fst` yourself.)*
 
 **Step 6a — First-pass 5-gram KenLM beam search (WSL, 3.06 GB RAM):**
 
@@ -168,3 +168,38 @@ written   t15.2023.08.13: 383 trials, 381.1 MiB -> ...dryad_dncjsxm85_2023-08-13
 - PER is computed on the released **validation split** (41 sessions, 1,426 trials) — the only scoreable held-out data; the released `data_test.hdf5` carries no labels.
 - Authors' online records, one command: `python shared/tools/pkl_online_metrics.py` → greedy-PER **9.82%** / WER **4.50%** on the 1,628 online trials (different trial cohort — see the protocol page before comparing).
 - Word-level WER defaults to the unified 3.10 GB 5-gram KenLM + OPT-6.7B stack in Step 6 (`3.06 GB` RAM, no Kaldi/OpenFST/Flashlight-Text required). For the legacy 19.6 GB mmap WFST anchor, see the [reader guide](../../docs/20261124_repository_migration/reader_workflow.md).
+
+## Optional Appendix — Build `G5.trie.bin` yourself from the official `G.fst`
+
+If you want to verify or rebuild `G5.trie.bin` from scratch instead of downloading it from Hugging Face, download `languageModel_5gram.tar.gz` from the [Willett 2023 Dryad release](https://doi.org/10.5061/dryad.x69p8czpq) into `studies/20230831_willett/data/raw/dryad_x69p8czpq/dryad_x69p8czpq__languageModel_5gram.tar.gz`, then run these commands in WSL from the repository root (requires OpenFST headers, e.g. `sudo apt install -y libfst-dev`, and a compiled `$HOME/kenlm/build/bin/build_binary`):
+
+```bash
+# 1. Extract official G.fst and words.txt
+mkdir -p studies/20230831_willett/data/language_models/wfst_5gram
+tar -xzf studies/20230831_willett/data/raw/dryad_x69p8czpq/dryad_x69p8czpq__languageModel_5gram.tar.gz \
+  -C studies/20230831_willett/data/language_models/wfst_5gram \
+  ./speech_5gram/lang_test/G.fst ./speech_5gram/lang_test/words.txt
+
+# 2. Compile the OpenFST arc dumper once
+mkdir -p ~/bin
+cp studies/20240815_card/code/tools/fst_dump_arcs.cc.txt /tmp/fst_dump_arcs.cc
+g++ -O2 -std=c++17 -I/usr/local/include /tmp/fst_dump_arcs.cc \
+  -o ~/bin/fst_dump_arcs -L/usr/local/lib -lfst
+
+# 3. Dump arcs -> reconstruct 5-gram ARPA -> compile 3.10 GB G5.trie.bin
+~/bin/fst_dump_arcs \
+  studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_test/G.fst \
+  /tmp/g5.dump
+python3 studies/20240815_card/code/tools/fst_to_arpa_20261129.py \
+  /tmp/g5.dump \
+  studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_test/words.txt \
+  /tmp/G5.arpa
+mkdir -p studies/20240815_card/data/language_models/kenlm_5gram
+$HOME/kenlm/build/bin/build_binary -s trie \
+  /tmp/G5.arpa \
+  studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin
+cp studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_test/words.txt \
+  studies/20240815_card/data/language_models/kenlm_5gram/words.txt
+```
+
+Expected: `G5.arpa` with **131,643,163** n-gram entries → `G5.trie.bin` (**3.10 GB**, `3,101,629,328` bytes). Clean up `/tmp/g5.dump` and `/tmp/G5.arpa` afterwards to reclaim scratch disk space.
