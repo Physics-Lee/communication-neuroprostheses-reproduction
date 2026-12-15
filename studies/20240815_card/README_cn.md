@@ -86,7 +86,16 @@ python studies/20240815_card/code/score_logits_per.py $run
 我们用零外部依赖的原生 C++17 OpenMP CTC 束搜索解码器（[`shared/tools/ctc_phoneme_kenlm.cc`](../../shared/tools/ctc_phoneme_kenlm.cc)，直接静态链接 `libkenlm.a`）取代了传统的 19.6–44 GB Kaldi/OpenFST `TLG.fst` 大图，全部七项脑转文字研究共用同一份 **3.10 GB 12.5 万词五元 KenLM（`G5.trie.bin`）**。
 
 **一次性前置准备（在 WSL2 / Linux 中）：**
-- 编译好 KenLM（`$HOME/kenlm/build/lib/libkenlm.a` 与 `libkenlm_util.a`）后，一次性编译原生音素解码器：
+- 首次在 WSL 中编译 KenLM（若 `$HOME/kenlm/build/lib/libkenlm.a` 已存在可跳过）：
+
+```bash
+sudo apt update && sudo apt install -y build-essential cmake libboost-all-dev libeigen3-dev zlib1g-dev libbz2-dev liblzma-dev
+git clone https://github.com/kpu/kenlm.git $HOME/kenlm
+mkdir -p $HOME/kenlm/build && cd $HOME/kenlm/build && cmake .. && make -j$(nproc)
+cd -
+```
+
+- 一次性编译原生音素解码器（全部四篇语音研究共用这一个可执行文件）：
 
 ```bash
 mkdir -p ~/bin

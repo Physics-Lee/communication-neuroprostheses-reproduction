@@ -86,7 +86,16 @@ Expected: pooled greedy PER within ~0.5% relative of the trainer's printed val P
 Our unified word-decoding stack replaces the legacy 19.6–44 GB Kaldi/OpenFST `TLG.fst` graph with a zero-dependency native C++17 OpenMP CTC beam searcher ([`shared/tools/ctc_phoneme_kenlm.cc`](../../shared/tools/ctc_phoneme_kenlm.cc)) linked directly to `libkenlm.a` and sharing one **3.10 GB 125k-word 5-gram KenLM (`G5.trie.bin`)** across all seven brain-to-text studies.
 
 **Prerequisites (once in WSL2 / Linux):**
-- Build KenLM (`$HOME/kenlm/build/lib/libkenlm.a`, `libkenlm_util.a`), then compile the native phoneme decoder once:
+- Build KenLM once (skip if `$HOME/kenlm/build/lib/libkenlm.a` already exists):
+
+```bash
+sudo apt update && sudo apt install -y build-essential cmake libboost-all-dev libeigen3-dev zlib1g-dev libbz2-dev liblzma-dev
+git clone https://github.com/kpu/kenlm.git $HOME/kenlm
+mkdir -p $HOME/kenlm/build && cd $HOME/kenlm/build && cmake .. && make -j$(nproc)
+cd -
+```
+
+- Compile the native phoneme decoder once (reused across all four speech studies):
 
 ```bash
 mkdir -p ~/bin
