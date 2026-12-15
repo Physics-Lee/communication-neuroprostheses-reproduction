@@ -1,0 +1,26 @@
+{
+  "n_trials": 1200,
+  "n_aug_cands": 176366,
+  "elapsed_sec": 627.63,
+  "peak_vram_gb": 12.98,
+  "files": {
+    "fixed_a055": {
+      "path": "D:\\repositories\\20261106_communication_neuroprostheses_reproduction\\studies\\20230831_willett\\results\\20261214_btot24_blind_kenlm5_run60k\\submission_btot24_run60k_kenlm5_opt.txt",
+      "acs": 0.3,
+      "alpha": 0.55,
+      "n_rows": 1200,
+      "n_empty": 0,
+      "sample_0": "i went from god",
+      "sample_1": "if i had money i'd be happy to buy no"
+    },
+    "valbest_acs0325": {
+      "path": "D:\\repositories\\20261106_communication_neuroprostheses_reproduction\\studies\\20230831_willett\\results\\20261214_btot24_blind_kenlm5_run60k\\submission_btot24_run60k_kenlm5_opt_valbest.txt",
+      "acs": 0.325,
+      "alpha": 0.55,
+      "n_rows": 1200,
+      "n_empty": 0,
+      "sample_0": "i'm originally from card",
+      "sample_1": "if i had money i'd be happy to buy a no"
+    }
+  }
+}

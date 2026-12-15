@@ -1,0 +1,17 @@
+{
+  "n_trials": 1450,
+  "n_aug_cands": 207218,
+  "elapsed_sec": 811.65,
+  "peak_vram_gb": 12.98,
+  "files": {
+    "fixed_a055": {
+      "path": "D:\\repositories\\20261106_communication_neuroprostheses_reproduction\\studies\\20240815_card\\results\\20261214_btot25_blind_kenlm5_pretrained\\submission_btot25_pretrained_kenlm5_opt.csv",
+      "acs": 0.3,
+      "alpha": 0.55,
+      "n_rows": 1450,
+      "n_empty": 0,
+      "sample_0": "i get tired with the song and dance routine",
+      "sample_1": "emergency care"
+    }
+  }
+}
