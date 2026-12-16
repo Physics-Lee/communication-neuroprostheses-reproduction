@@ -1,0 +1,418 @@
+session,vocab,loop,sentence_label,pred_phonemes,edit_distance,true_len
+t17.2024.03.26,50w,CL,They hope I have my nurse.,DH EY  |  HH OW P  |  Y UW  |  F AE M  |  N ER S D  | ,7,20
+t17.2024.03.26,50w,CL,"No, my nurse is not going outside.",D UW  |  M AE  |  N ER S  |  N AA  |  G OW T,15,28
+t17.2024.03.26,50w,CL,My hope is my faith.,M AY  |  HH OW P  |  IH Z  |  N ER M  |  F EY TH  | ,3,17
+t17.2024.03.26,50w,CL,How do you do that right?,AY  |  D UW  |  Y UW  |  D EH  |  HH IY R IY  | ,9,20
+t17.2024.03.26,50w,CL,I clean my glasses.,AY  |  G L AE N  |  M G L AE S AH Z  | ,4,17
+t17.2024.03.26,50w,CL,How is it good?,DH EY  |  D UW  |  IH Z  |  T  |  G UH D  | ,6,13
+t17.2024.03.26,50w,CL,You hope my family is good.,Y UW  |  HH OW L P  |  M AY  |  F AE M AH L IY  |  IH Z  |  G UH D  | ,1,24
+t17.2024.03.26,50w,CL,I have no need.,AY  |  HH AE V  |  N OW  |  N IY D  | ,0,13
+t17.2024.03.26,50w,CL,Feel it here.,F IY AH L IY  |  N AA T  |  HH IY R  | ,4,11
+t17.2024.03.26,50w,CL,I hope I need my faith.,AY  |  HH OW P  |  AY  |  N AE  |  M AY  |  F EY TH  | ,2,19
+t17.2024.03.26,50w,CL,I hope I have my computer.,AY  |  OW P  |  Y UW  |  HH AE  |  F AE M  |  N AY  |  K AH M IH NG  |  IH T  | ,13,24
+t17.2024.03.26,50w,CL,They are not going up.,DH EY  |  AA R  |  N OW  |  G AH IH NG  | ,6,18
+t17.2024.03.26,50w,CL,What is my need?,W AH T  |  IH Z  |  M IY  |  N IY D  | ,1,14
+t17.2024.03.26,50w,CL,You hope they are here.,Y UW  |  HH OW P  |  DH EY  |  AA R AA R  |  HH AY R  | ,3,17
+t17.2024.03.26,50w,CL,You feel very good.,Y UW  |  HH F IY L  |  V EH R IY  |  G UH D  | ,1,16
+t17.2024.03.26,50w,CL,Help do it.,AY  |  HH OW P  |  DH EY  |  IH T  | ,6,11
+t17.2024.03.26,50w,CL,It is that bad.,AY  |  IH Z  |  DH IH T  |  P L IY D  | ,6,14
+t17.2024.03.26,50w,CL,Is my music bad?,IH Z  |  M AY  |  M Y UW T  |  K M AE D  | ,4,17
+t17.2024.03.26,50w,CL,Very right.,V EH R  |  HH AY R T  | ,3,9
+t17.2024.03.26,50w,CL,"Yes, they do it.",Y EH  |  DH UW  |  D UW  |  IH Z  | ,3,13
+t17.2024.03.26,50w,CL,I like how comfortable my nurse is.,HH AY  |  L AY K  |  Y UW  |  K AH M F ER T AH B AH L  |  M AY  |  N Y ER,9,30
+t17.2024.03.26,50w,CL,I bring it closer.,AY  |  OW M P R IH NG  |  Y UW  |  G L AE S  | ,8,16
+t17.2024.03.26,50w,CL,Hope you are hungry.,HH OW  |  HH AY  |  Y UW  |  AA R  |  HH IY R IY  | ,6,17
+t17.2024.03.26,50w,CL,Do not clean it up.,D UW  |  N AA T  |  K L IY N  |  IH T  |  AH P  | ,0,18
+t17.2024.03.26,50w,CL,Are you it?,AA R  |  Y UW  |  IH T  | ,0,9
+t17.2024.03.26,50w,CL,How very right.,AY  |  HH AE EH V EH R IY  |  TH ER T IY  | ,7,12
+t17.2024.03.26,50w,CL,Family is okay.,F IY L  |  T EH L  |  IH Z  |  OW K  | ,7,14
+t17.2024.03.26,50w,CL,I have glasses.,AY  |  HH AE V  |  G L UH S AH Z  | ,1,13
+t17.2024.03.26,50w,CL,My nurse is not very hungry.,M AY  |  N ER S  |  IH Z  |  N AA T  |  F IY R IY  |  HH AH NG G R IY  | ,2,26
+t17.2024.03.26,50w,CL,I am not going outside.,AY  |  AE M  |  N AA T  |  K AH M IH NG  |  AW T S AY  | ,4,20
+t17.2024.03.26,50w,CL,Do it like that.,DH EY  |  IH T  |  L AY K  |  DH AE T  | ,2,14
+t17.2024.03.26,50w,CL,You bring it.,Y UW  |  V EH R IY  |  D IH T  | ,5,11
+t17.2024.03.26,50w,CL,They have no music.,DH EY  |  HH AE V  |  DH OW  |  M Y AY G R Y UW Z  | ,7,17
+t17.2024.03.26,50w,CL,What do I tell you?,W AH T  |  D IH Z  |  IH T  |  HH EH L  |  Y UW  | ,5,16
+t17.2024.03.26,50w,CL,My nurse is very good.,M AY  |  N ER S  |  AY  |  F IY L  |  G UH D  | ,6,19
+t17.2024.03.26,50w,CL,I tell you my family is not thirsty.,AY  |  N OW T  |  Y UW  |  M AY F AE AH L IY  |  IH Z  |  N AA T  | ,11,32
+t17.2024.03.26,50w,CL,It is that.,IH T  |  Y UW  |  DH AE T  | ,2,10
+t17.2024.03.26,50w,CL,Please do not do that.,P L IY L  |  D UW  |  N AA T  |  N IY D  |  DH AE T  | ,4,19
+t17.2024.03.26,50w,CL,Is my nurse coming?,IH Z  |  M AY  |  N ER S  |  K AH M IH NG  | ,0,16
+t17.2024.03.26,50w,CL,I tell you my family is not hungry.,D UW  |  D UW  |  Y UW  |  M AY  |  F AE M  |  F AE AH L IY  |  IH Z  |  Z  |  N AA T  |  HH AH NG G R IY  | ,10,33
+t17.2024.04.02,125k,CL,Forms for things.,F R EH IY  |  ER  |  TH IH NG Z  | ,6,15
+t17.2024.04.02,125k,CL,Putting things on the back burner.,P AO TH IH NG  |  W IY K  |   |  AA N  |  AH  |  B IH  |  M AO R  | ,13,26
+t17.2024.04.02,125k,CL,I think it's caused a lot.,AY  |  TH IH NG K  |  EH T S  |  G EH T AH  |  AO L W AH N  | ,10,22
+t17.2024.04.02,125k,CL,Measurements of about half a million distant galaxies.,SH OW AH Z  |  AH V  |  F AH M  |  AE T  |  EH V M AH M M AH N T L  |  L AE S  |  AE K D  | ,33,48
+t17.2024.04.02,125k,CL,It already costs society much more because of it.,IY V R L AO S  |  K AA S T  |  M AY D  |  AY M SH AH N  |  AH  |  AH V  |  IH T  | ,27,44
+t17.2024.04.02,125k,CL,That's what we had.,DH AE T S  |  N AA T  |  HH IY  |  HH AE D  | ,3,16
+t17.2024.04.02,125k,CL,Measuring it is not an exact science.,EH ZH ER IH NG  |  IH T S  |  IH Z  |  N AA T  |  AH  |  K S K  |  N AY UW Z  | ,13,33
+t17.2024.04.02,125k,CL,I hope your baby likes his toy.,AY  |  HH OW P  |  Y UW R  |  R B D  |  HH  |  L IH K Z  |  HH IH Z  |  D AY  | ,9,27
+t17.2024.04.02,125k,CL,Civil things that clog the courts.,S AH  |  F ER IH NG Z  |  DH AE Z  |  AY K  |  DH AH  |  K AA D S S  | ,13,29
+t17.2024.04.02,125k,CL,I live near a Walmart.,AY  |  UW V  |  N IH R  |  AH  |  L OW L  |  M AA R T  | ,5,20
+t17.2024.04.02,125k,CL,My brother lives.,W AH  |  F R AA TH ER L  |  L IH V Z  | ,6,14
+t17.2024.04.15,125k,OL,I'm a real movie buff.,AY V  |  AH  |  R IY L  |  N UW V IY  |  AH F  | ,3,18
+t17.2024.04.15,125k,OL,An informal kind of situation.,AE Z  |  AH V ER R AH L  |  L EY T  |  AH V  |  S IH S UW ZH AH N  | ,13,29
+t17.2024.04.15,125k,OL,I mainly leave that up to them.,AY W EH N L T  |  L AY V  |  DH IH T  |  AH V AH T  |  T UW  |  DH OW  | ,11,26
+t17.2024.04.15,125k,OL,For a rifle there's no waiting.,AO R  |  AH  |  R AY L T  |  DH EH R Z  |  IH Z  |  N OW  |  W EY T IY  | ,9,26
+t17.2024.04.15,125k,OL,Do you watch cartoons a lot?,T UW  |  Y UW  |  W AA CH  |  G R OY AH Z  |  AH  |  L AA T  | ,6,24
+t17.2024.04.15,125k,OL,It seems like he would develop pride.,HH IH S IY M  |  L AO K  |  HH IY  |  D UW  |  D IH V UW L S IH AH V  |  P R AY T  | ,13,32
+t17.2024.04.15,125k,OL,Both the good and the bad.,B AH L T  |  DH AH  |  G JH UH D T  |  AH N D  |  DH AH  |  B IH D  | ,6,22
+t17.2024.04.15,125k,OL,We've got two living areas.,IY V  |  G AA T  |  T UW  |  G OW V  |  CH IY N Z  | ,8,23
+t17.2024.04.15,125k,OL,This guy's fixing to do something.,DH AE T  |  K AY D Z  |  AE K IH NG  |  T UW  |  N UW  |  AH  |  TH DH AH  |  S IY  | ,15,28
+t17.2024.04.15,125k,OL,I thought about that.,DH AY  |  TH OW  |  AH V  |  T  |  DH AE T  | ,5,15
+t17.2024.04.15,125k,OL,It was very nice talking to you.,IH S  |  R IY  |  T AY Z  |  K AY K IH NG  |  T UW  |  S UW P  | ,13,28
+t17.2024.04.15,125k,OL,I think nursing homes can be good.,AY  |  TH NG K  |  JH ER S T  |  HH AH M  |  G OW N V  |  G UH D Z  | ,12,29
+t17.2024.04.15,125k,OL,An economic incentive for people to vote.,AH N  |  K S AH S P AE K  |  IH N S IH S T IH V  |  F R AO  |  P IY P AH L  |  T UW  |  UW V  | ,14,38
+t17.2024.04.15,125k,OL,Something looks a little nicer.,S AH TH IH NG  |  L AO K S  |  AH  |  L IH T AH L  |  N IH S ZH ER  | ,4,25
+t17.2024.04.15,125k,OL,My parents used to have dogs.,B IY IH R AH N T S  |  Y UW Z AH D T  |  T UW  |  HH AE V N  |  T UH K AH S  | ,13,28
+t17.2024.04.15,125k,OL,Camping for you in a motor home.,K AH B IH N  |  F AO R  |  Y UW  |  IH N  |  AH  |  B IH D T ER  |  W UH  | ,10,28
+t17.2024.04.15,125k,OL,He would get the glory.,HH IY  |  W AA N T  |  EY K D  |  DH AH  |  K L OW B ER  | ,10,20
+t17.2024.04.15,125k,OL,In the field that I was in.,IH N  |  AH  |  V AY L  |  DH AE T  |  AY  |  AE  |  S IY N T  | ,10,24
+t17.2024.04.15,125k,OL,Which I thought was interesting.,CH CH  |  IH  |  TH AW T UW  |  W AA Z  |  IH N T ER AH T IH NG  | ,7,24
+t17.2024.04.15,125k,OL,Can you imagine?,K AE N T  |  Y UW  |  EH N V JH AH N  | ,4,14
+t17.2024.04.15,125k,OL,In our little local paper.,IH N  |  AW ER  |  W AH D T  |  L UH K  |   |  V EH V R ER  | ,12,23
+t17.2024.04.15,125k,OL,Carlos has big decisions to make.,R IY L AH D  |  IH Z  |  B AE K  |  IH S IH T R AH N T  |  T UW  |  B AO K  | ,15,31
+t17.2024.04.15,125k,OL,I don't know if I'd want one of those now.,AY  |  D OW N T  |  N OW  |  AY  |  AY  |  S AH  |  AH V  |  DH AE  |  N AW  | ,12,35
+t17.2024.04.15,125k,OL,Meet my pleasure.,B IY T  |  B IH  |  L AY JH ER  | ,6,13
+t17.2024.04.15,125k,OL,I mean the Saturday night special stuff.,OW  |  W IY IH N  |  DH AO R  |  S T EY N  |  S P AO K L AH T  | ,19,32
+t17.2024.04.15,125k,OL,I think they're getting ready to.,AY  |  TH IH NG K  |  DH EH R  |  K UH D  |  R EH IH  |  T AW  | ,8,25
+t17.2024.04.15,125k,OL,Unless you're playing it.,AH L IY  |  IY Z  |  Y R  |  F UH L  |  AH EH T  | ,13,19
+t17.2024.04.15,125k,OL,Just a natural fact of life.,JH AH S T  |  AH  |  L UW L T R AH L  |  F IH K T  |  T AH V  |  L AY F  | ,7,26
+t17.2024.04.15,125k,OL,The payroll is lower that way.,DH AH  |  P EH R AH L  |  L IH  |  L UW V ER  |  D UW  |  W EY  | ,9,23
+t17.2024.04.15,125k,OL,It's aking profits.,IH T  |  AH K N  |  F R UW F AH S  | ,8,17
+t17.2024.04.15,125k,OL,No you don't have to put it down.,AY  |  Y UW  |  D OW  |  HH AE V  |  T UW  |  D UH  |  IH T  |  N AW  | ,8,29
+t17.2024.04.15,125k,OL,I do not like to do that.,AY  |  D OW N T  |  L EY K  |  T AH  | ,12,23
+t17.2024.04.15,125k,OL,Image copyright.,D IH P CH  |  AH V OY R IY  | ,10,13
+t17.2024.04.15,125k,OL,My mother was real heavy into crafts.,AY P EH T D  |  DH ER  |  AE Z  |  R IH L  |  HH AY V  |  IH Z  |  K AH V Z  | ,19,33
+t17.2024.04.15,125k,OL,And you really begin to develop an interest in it.,AY  |  D UW  |  R IH L IY  |  B IH NG  |  T UW  |  D N OW  |  B AH P  |  IH N  |  EH N JH ER R IY EY  |  IH T  | ,21,46
+t17.2024.04.15,125k,OL,More or less alike.,M AO R  |  AO K OW S Z  |  K  | ,8,16
+t17.2024.04.15,125k,OL,Are you recycling?,R AY  |  T UW  |  R IH L OW K IY  | ,10,16
+t17.2024.04.15,125k,OL,You can do it as long as you want.,Y UW  |  K AE N  |  D UW  |  S IH T  |  AE  |  L AY NG K  |  IH Z UW  |  W AH T  | ,9,31
+t17.2024.04.15,125k,OL,I like ice skating.,AY  |  L AY K  |  IH S S IH K AH IH NG  | ,5,16
+t17.2024.04.15,125k,OL,I was surprised at the ending.,DH AH  |  W AA Z  |  S IH  |  P R AA Z  |  AE N T  |  DH AH  |  IH T IH NG  | ,10,26
+t17.2024.04.16,125k,OL,He came to school up here.,AY  |  K AE M  |  DH UW  |  K UW L  |  B IY  |  Y IH R  | ,9,22
+t17.2024.04.16,125k,OL,So do you go to college right now?,DH OW  |  D UW  |  Y UW  |  G EH T  |  AA L AH JH R IY  |  T AY M  | ,12,28
+t17.2024.04.16,125k,OL,If they're above the knee they turn into shorts.,F IH  |  IH T  |  DH EH R  |  P L OW B  |  DH IH  |  IH  |  IH D  |  DH EY  |  D R ER L  |  AH Z  |  JH AH T Z  | ,24,36
+t17.2024.04.16,125k,OL,It helped him to have a close relationship.,AY  |  HH AE V N  |  HH AE M  |  T UW  |  HH AE V  |  AH K L AH AH T  |  R IH L EY AH N SH AA P  | ,14,38
+t17.2024.04.16,125k,OL,That gives us special time together too.,TH IH V Z  |  AE T  |  EH W AH L S IH  |  T EH G EH DH ER  |  T UW  | ,15,33
+t17.2024.04.16,125k,OL,And remember how they used poison gas?,R EH M ER HH AW  |  DH EY  |  D UW EH D  |  P AY Z K AH Z  | ,18,33
+t17.2024.04.16,125k,OL,Before they draft you.,B IH F AO R  |  DH EY  |  HH R AE V Z S Y UW  | ,4,18
+t17.2024.04.16,125k,OL,It think it's Jamaica.,S IH T D  |  TH IH NG K  |  IH T S  |  R AH M EH OW  | ,6,19
+t17.2024.04.16,125k,OL,But I've been at companies where people barely work two or three hours a day.,B AY  |  HH AE V  |  S UW  |  K AH M N  |  IH Z  |  EH R  |  L  |  HH AA R  |   |  W AY K  |  DH EH R Z TH  |  AH AW ER Z  |  AH  |  T OW  | ,33,62
+t17.2024.04.16,125k,OL,It's kinds of neat.,IH T S  |  AE Z  |  AH V  |  N EH T  | ,5,17
+t17.2024.04.16,125k,OL,Some of them are formal two year programs.,S UW M  |  DH ER M  |  AA R  |  F AO R M AH L  |  UW  |  IH R  |  F AO R AW M Z  | ,12,37
+t17.2024.04.16,125k,OL,I don't know her politics.,AY  |  D OW N T  |  N UW  |  HH R ER  |  P AA L AH T IH K S  | ,2,22
+t17.2024.04.16,125k,OL,I absorbed all of that movie in one sitting.,AY  |  B OW S T IH R D  |  AO L  |  AH V  |  DH AE T  |  S M AH M V IY  |  Y IH N  |  W OW N T  |  S EY T IH NG  | ,13,38
+t17.2024.04.16,125k,OL,It's a casual working space.,IH T S  |  AH  |  UW ZH AH W AH L  |  W ER R K IH NG  |  S P EH N T S  | ,6,25
+t17.2024.04.16,125k,OL,It's got a rounded front on it.,IH T S  |  AH  |  R IH T AH L  |  R OW S T  |  AA N  |  IH T  | ,11,29
+t17.2024.04.16,125k,OL,I think that would be a wonderful way to do it.,DH AH  |  TH IH NG K  |  DH AE T  |  W AH  |  AH B IY  |  AH  |  W ER L IY V F AH L  |  T W EY  |  T UW  |  D UW  |  IH T  | ,10,41
+t17.2024.04.16,125k,OL,Your tuition reimbursement.,Y AO R  |  D OW OW IH N CH T  |  R IH L AH  |  F OW T M AH N T  | ,13,24
+t17.2024.04.16,125k,OL,I can't even remember.,AY  |  K AE N T  |  IY V  |  R IH B F ER  | ,6,20
+t17.2024.04.16,125k,OL,Interstate driving.,IH N S  |  JH R OY S L IY  |  T R AY V IH NG  | ,9,16
+t17.2024.04.16,125k,OL,Humans living on the edge are even more unstable than usual.,IY  |  M AA N  |  L AA F V  |  AH N DH AH  |  CH JH  |  AH  |  F UW  |  M AO R  |  AH N  |  S EY P B AH L  |  DH AH  |  Y UW ZH AH W AH L  | ,23,56
+t17.2024.04.16,125k,OL,My husband didn't like that.,M AY  |  T EH P M AH N  |  DH EH T  |  L AY K  |  DH AE T  | ,10,26
+t17.2024.04.16,125k,OL,It was fun though.,IH T  |  W AA Z  |  F OW N  |  DH AE  | ,2,14
+t17.2024.04.16,125k,OL,The public puts up with it.,DH EY  |  B UH L IH K  |  P EH S T S  |  AH P  |  IH DH ER  |  IH T  | ,8,25
+t17.2024.04.16,125k,OL,Which I never knew existed.,AA  |  AY  |  L EH V ER IH NG  |  T AA K IH K S EH S T  |  D EH N D  | ,16,23
+t17.2024.04.16,125k,OL,This could be the tipping point for Bolt.,DH IH T S  |  K AA T  |  B IY  |  DH AH  |  D EY B IY  |  P EY  |  F AO R  |  B UH L T  | ,12,34
+t17.2024.04.16,125k,OL,"With everybody in the group so quiet, you could hear a pin drop.",W IH DH  |  V ER IY  |  P AA D IY  |  IH N  |  R AO  |  T UW  |  K R AY AH T  |  HH UW  |  JH AO N  |  EH R D Z  |  AH  |  B IH N R UW P  | ,25,55
+t17.2024.04.16,125k,OL,Austin is so pretty.,W AH N T  |  DH UW  |  D UW  |  P R IH T IY  | ,8,18
+t17.2024.04.16,125k,OL,Prince of Persia.,P R IH T  |  AH V  |  T R EH ER AH  | ,6,14
+t17.2024.04.16,125k,OL,Survey system.,DH EH R V  |  T IH T T AH M  | ,6,12
+t17.2024.04.16,125k,OL,I don't know what advice I'd give them.,AY  |  D OW N T  |  B AE T  |  AE N  |  B AY D  |  DH AE  |  G IH F  |  DH EH M  | ,12,31
+t17.2024.04.16,125k,OL,He doesn't really enjoy doing it.,HH IH  |  D OW N T  |  JH AH N S  |  R OY N L IY  |  IH N JH OY  |  D UW IH NG  |  IH T  | ,10,28
+t17.2024.04.16,125k,OL,Now we start in May.,DH EH  |  W IY  |  W IY  |  S T AA R D  |  AA N  |  B EY  | ,8,18
+t17.2024.04.16,125k,OL,Probably millions of dollars.,P R IH B L IY  |  M IH N L T  |  AH V  |  DH EH R Z  | ,12,26
+t17.2024.04.16,125k,OL,Security measures.,DH AH K ER D  |  M IH JH AH Z  | ,11,16
+t17.2024.04.16,125k,OL,Because the criminals know that.,B IH K AW T  |  DH AH  |  R IH B L EH L T  |  IH NG  |  DH AE T  | ,10,26
+t17.2024.04.16,125k,OL,"Drawing, painting and the visual arts.",JH R IY IH NG  |  P EY T IH NG  |  AE N  |  DH AH  |  B IH R AH W AH L  |  K AA Z  | ,11,33
+t17.2024.04.16,125k,OL,"Again, our choices are not made in a vacuum.",G OW  |  AW ER  |  CH AY N D  |   |  AA R  |  N UW  |  B OY N T  |  IH N  |  AH  |  F IH K T AE M  | ,17,37
+t17.2024.04.16,125k,OL,We're not quite up to that sort of thing.,W IY R  |  T AA  |  W EY T  |  B UH T  |  DH AE T  |  S T AA R T D  |  AH P V  |  TH IH NG  | ,12,35
+t17.2024.04.16,125k,OL,This guy's beating you up.,DH AH  |  G AA Z  |  B EH T IH NG  |  Y UW  |  AH P  | ,4,20
+t17.2024.04.16,125k,OL,His daddy owned a boat shop.,IH Z  |  DH AE T  |  W UH N  |  AH  |  B OW T SH OW  | ,10,23
+t17.2024.04.17,125k,CL,Somebody was telling me.,D AH B AA T AH T IH NG  |  M IY  | ,11,21
+t17.2024.04.17,125k,CL,If someone is ill.,IH F  |  S AH  |  W AA N  |  IY Z  |  IH L  | ,3,16
+t17.2024.04.17,125k,CL,Also swims in college.,IH T  |  S EH M Z  |  DH IH  |  K AH L EY  | ,11,20
+t17.2024.04.17,125k,CL,It's still pretty rural.,IH T S  |  AH  |  B R IH T IY  |  R UH AH L  | ,6,21
+t17.2024.04.17,125k,CL,We're a long way away.,W IY R  |  AH  |  L AO NG K  |  W EY N  |  AH W EY T  | ,3,17
+t17.2024.04.17,125k,CL,Some of them are formal two year programs.,IH P AH V  |  DH OW T  |  AH  |  DH EH M  |  M EH R  |  ER OW L  |  T UW  |  Y IH R  |  P R M T  | ,20,37
+t17.2024.05.06,125k,OL,It's like shrimp on the Gulf.,IH N S  |  L AE K SH IH P  |  AH  |  K AH P  | ,12,25
+t17.2024.05.06,125k,OL,The test is a booger.,DH AH  |  N AH S  |  IH N Z  |  AH  |  B IH G  | ,6,18
+t17.2024.05.06,125k,OL,Just way in the back.,JH AH S T  |  W AY  |  T UW  |  B AE K  | ,6,18
+t17.2024.05.06,125k,OL,Particularly commercial productivity.,M AO R K L ER L IY  |  K AH ZH AH L  |  B R IH IH S EH V AH S  | ,18,34
+t17.2024.05.06,125k,OL,The parents are saying to skip it.,DH AH  |  P ER R N T  |  AA R  |  S TH IH NG  |  T UW  |  K AH AH T  | ,9,30
+t17.2024.05.06,125k,OL,That's why I don't do as much as I'd like.,DH AE T S  |  W AH  |  AY  |  D UW  |  D OW  |  AE Z  |  M AH CH  |  AH Z  |  AY D AH D  |  L AY K  | ,8,35
+t17.2024.05.06,125k,OL,Exercise is not supposed to do that to you.,IH K R IH N Z  |  Z IH Z  |  AA N T  |  S OW M F D  |  DH IH T  |  DH AE T  |  T UW  |  Y UW  | ,17,38
+t17.2024.05.06,125k,OL,It depends on whether one is physical or mental.,IH T  |  P IH P N T  |  UW N  |  AH N  |  TH ER  |  W AH N  |  IH F IH L  |  G OW  |  AO R  |  M AE T AH L  | ,18,44
+t17.2024.05.06,125k,OL,You know what I would love.,Y UW  |  N OW  |  W EY  |  L IH V  | ,9,20
+t17.2024.05.06,125k,OL,My husband went over and painted it.,M AY  |  HH AE Z P D  |  W EH T  |  AH V  |  AH  |  OY D  |  IH T  | ,14,34
+t17.2024.05.06,125k,OL,Regime Change.,R IY SH IH M  |  S T CH EH N JH  | ,6,11
+t17.2024.05.06,125k,OL,It was paid for.,IH T  |  W AA Z  |  F AY N D  |  F AO R  | ,3,15
+t17.2024.05.06,125k,OL,It's over on the other end.,IH T S  |  EH V ER  |  IH N  |  DH AH  |  AH DH ER  |  AH D  | ,4,22
+t17.2024.05.06,125k,OL,They keep calling back.,DH AE  |  K IY P  |  G OW IH NG  |  B AE K  | ,4,17
+t17.2024.05.06,125k,OL,I've seen all of this.,IH V  |  N EY D  |  IH L  |  AH V  |  DH Z  | ,7,17
+t17.2024.05.06,125k,OL,They hold it up to the sun God.,DH EY  |  HH OW L D  |  IH T  |  AH V  |  T UW  |  DH AH  |  S AW N  |  G R AA D  | ,3,28
+t17.2024.05.06,125k,OL,"After that season, Alex had a decision to make.",AH V  |  DH AE T  |  S IY  |  AE K S  |  AE Z  |  AH  |  D AH CH SH AH N  |  N UW K  | ,19,42
+t17.2024.05.06,125k,OL,I can remember when our children were small.,AY  |  K JH AH S T  |  P R IH M EH M B ER  |  AH N  |  EH IY EY  |  R ER AH N T  |  R IH S P AO L  | ,20,37
+t17.2024.05.06,125k,OL,I think it's probably more true.,AY  |  TH IH NG K  |  IH T S  |  F R AA B AH B L IY  |  M AO R  |  T R IY  | ,2,28
+t17.2024.05.06,125k,OL,There is no real counter measurement.,DH EH R  |  IH Z  |  N UW  |  R IH L K ER T AH D  |  M AH CH M AH N  | ,11,29
+t17.2024.05.06,125k,OL,Pets can be a lot of trouble.,B AE T  |  G EH N  |  B IY  |  AH  |  L AA T  |  AH V  |  T R UW P AH L  | ,7,28
+t17.2024.05.06,125k,OL,Then his voice started to get raspy.,DH IH T  |  IH S  |  B R AY N T  |  T EH R AH D  |  T UW  |  G EH T  |  T R AE S M IY  | ,14,33
+t17.2024.05.06,125k,OL,I'll do something with the piano.,AY L  |  D UW  |  M AH M TH IH NG  |  AA DH  |  DH AH  |  M IY AH N  | ,6,26
+t17.2024.05.06,125k,OL,I took a leave.,AY  |  T UH K  |  AH  |  L AY V  | ,1,12
+t17.2024.05.06,125k,OL,The other thing to do.,DH AH  |  AH DH ER  |  DH AH  |  T UW  |  D UW  | ,3,17
+t17.2024.05.06,125k,OL,He kind of has free run of the place.,HH IY  |  K AE N  |  AH V  |  B IH T  |  HH IH Z UW T  |   |  AO AH  |  AH  |  AH V  |  DH AH  |  L EY S  | ,15,34
+t17.2024.05.06,125k,OL,We didn't really have one.,W IY  |  D OW D T  |  R IH L IY  |  HH AE V  |  AH N  | ,4,23
+t17.2024.05.06,125k,OL,You learn more about the characters and stuff.,Y UW  |  L ER  |  AH N M  |  M AO R  |  AW T  |  DH AH  |  G AA ER N Z  |  T AH F  | ,16,37
+t17.2024.05.06,125k,OL,They're affectionate.,DH EH R  |  AH F EY K CH AH N AH T Z  | ,3,14
+t17.2024.05.06,125k,OL,It's the reason I get annoyed.,IH T S  |  DH AH  |  R IY AH N  |  AH G EH S  |  IH N OY  | ,6,24
+t17.2024.05.06,125k,OL,You know meatless meals.,Y UW  |  N OW  |  M EY N AH L AH L T ER  |  M AY L  | ,8,18
+t17.2024.05.06,125k,OL,It seems like we pay the state.,IH T  |  S IH M Z  |  L AY K  |  W AA  |  P AY  |  DH AH  |  S IH T  | ,5,26
+t17.2024.05.06,125k,OL,We've enjoyed it.,W IY V  |  EH N JH OY D IH  |  IH T  | ,1,13
+t17.2024.05.06,125k,OL,Why they don't go with fourteen one.,W AH N  |  DH EY  |  D AO S  |  G AA N  |  W IH DH  |  F AO R T N IY  |  W AH N  | ,9,29
+t17.2024.05.06,125k,OL,Studying electronic technology.,T AH N T IH NG  |  L IH K CH AH S  |  T EH K S AH L ZH IY  | ,15,29
+t17.2024.05.06,125k,OL,I don't know if it's that serious.,AY  |  D OW N T  |  N OW  |  AH  |  IH T S  |  N AA N  |  EH R IY AH L  | ,8,28
+t17.2024.05.06,125k,OL,As much as I enjoy them.,IH T  |  M AH SH  |  AE Z  |  AY  |  EH N JH OY  |  DH EH M  | ,3,21
+t17.2024.05.06,125k,OL,Do you go by the ads when you look at them?,T UW  |  UW  |  K OW  |  B IY  |  DH AH  |  W AO Z  |  W EH N  |  L AY K IH N  |  DH EH M  | ,13,37
+t17.2024.05.06,125k,OL,Now it doesn't bother me at all.,DH EY  |  IH T  |  D UW  |  W AA DH ER  |  M IY  |  AH N D EH L  | ,12,27
+t17.2024.05.06,125k,OL,She's the little girl.,CH IY N  |  DH AH  |  L IH T AH K ER L  | ,5,17
+t17.2024.05.07,125k,CL,It's been a few years.,IH T S  |  B AY N  |  AH  |  B AY  |  Y IH R Z  | ,4,19
+t17.2024.05.07,125k,CL,He said he's been saying one more.,HH IY  |  S D EH D  |  HH IY Z  |  B IH N  |  S IH NG  |  W AA N  |  B M AO R  | ,4,28
+t17.2024.05.07,125k,CL,In legislation or in work.,IH N  |  L IH JH TH L IY SH AH N  |  AO R  |  N IH N  |  W ER R K  | ,6,24
+t17.2024.05.07,125k,CL,What have you done.,W AH T  |  HH AE V  |  Y UW  |  D OW N T  | ,2,15
+t17.2024.05.07,125k,CL,You would like it.,Y UW  |  W AA D T  |  L AY K  |  IH T  | ,2,14
+t17.2024.05.07,125k,CL,I don't know why it's so hard to find.,AY  |  D OW N T  |  N OW  |  W EY  |  IH T  |  S AH  |  AA R D  |  DH UW  |  P OY N T  | ,8,33
+t17.2024.05.07,125k,CL,All of us could use one electric car right now.,AO L  |  AH V  |  S AE Z  |  G UH N D  |  Y UW  |  W AA N  |  IH S K IH K JH AH ER R  |  R IH T  |  N UW  | ,16,41
+t17.2024.05.07,125k,CL,They have been touring.,DH EY  |  HH AE V  |  T AO R IH NG  | ,5,17
+t17.2024.05.07,125k,CL,Take a seat and enjoy the ride!,T EY K  |  AH  |  S IY N  |  AH V  |  R AH N T V OY IH NG  |  DH AH  |  R AY D  | ,9,26
+t17.2024.05.07,125k,CL,Garlic is the only thing you're supposed to put in there.,R AA L IH K  |  AE Z  |  DH AH  |  AO L  |  TH IH NG  |  AO R  |  S AH B EH S D T  |  T UW  |  B AH T  |  IH N  |  DH EH R  | ,14,47
+t17.2024.05.07,125k,CL,I haven't really priced it out.,AY  |  HH AE V  |  R IH L IY  |  P R IH S T  |  IH  | ,8,26
+t17.2024.05.07,125k,CL,It was not Puerto Rican.,IH T  |  W AA Z  |  AH N T  |  AO R IY  |  P R ER K AH N  | ,9,24
+t17.2024.05.07,125k,CL,What would you buy?,W AH T  |  W UH D  |  Y UW  |  F AY  | ,1,14
+t17.2024.05.07,125k,CL,I was reading something in the paper.,AY  |  W AA Z  |  T R EH D IH NG  |  S AH M TH IH NG  |  IH N  |  DH AH  |  P EY P ER  | ,1,30
+t17.2024.05.07,125k,CL,They're so young.,DH EH R  |  S OW  |  Y AH NG  | ,0,11
+t17.2024.05.07,125k,CL,I'll probably have to sell the prize I get.,AY L  |  P AH B AH B L IY  |  HH AE V  |  T UW  |  S EY  |  DH AH  |  P R AY N T IH Z  |  AY  |  G EH T  | ,7,37
+t17.2024.05.07,125k,CL,Outside or inside?,OW T S  |  AH N D  |  AO R  |  AE S IY T  | ,8,15
+t17.2024.05.07,125k,CL,And I guess maybe that's the way it is.,IH T  |  AY  |  G ER D Z  |  M EY B AH  |  DH AE T  |  DH AH  |  W EY  |  IH T  |  IH S  | ,9,32
+t17.2024.05.07,125k,CL,It's nice to have another person there.,IH T S  |  AO L IY  |  T UW  |  HH AE V  |  AE N DH ER  |  M ER S AH N  |  DH EH R  | ,6,31
+t17.2024.05.07,125k,CL,She acts like she wants to chew their leg off.,SH IY  |  IH K S  |  L AY K  |  SH IY  |  W AA N T  |  T UW  |  SH UW  |  DH EH R  |  L AY K  |  AH V  | ,8,38
+t17.2024.05.07,125k,CL,It was really enjoyable.,IH IH T S  |  W AA Z  |  R IH L IY  |  EH JH IY S AH B AH L  | ,5,21
+t17.2024.05.07,125k,CL,The term was going around.,DH AH  |  S T ER M  |  AE Z  |  G OW IH NG  |  R AH N T  | ,6,21
+t17.2024.05.07,125k,CL,Vision is one of the foundational blocks for any entrepreneur.,V IH ZH AH N  |  AH Z  |  W AH N  |  AH V  |  DH AH  |  M AH D EY SH AH N AH L  |  B L AA K S  |  AO R  |  AH N IY  |  EH N JH P R IY N Y UW R  | ,14,55
+t17.2024.05.07,125k,CL,Fortunately I never have had to go in.,W ER SH N AH N L IY  |  AY  |  HH AE V  |  HH AE V  |  AH  |  T UW  |  K OW  |  IH N  | ,13,35
+t17.2024.05.07,125k,CL,Do you have any others?,DH UW  |  Y UW  |  HH AE V  |  EH N IY  |  AH DH ER Z  | ,1,19
+t17.2024.05.07,125k,CL,Don't let them see violence at home.,T UW T  |  L AE S T  |  DH AH M  |  S IY D  |  F IH L AH T  |  AE T  |  HH OW M  | ,12,31
+t17.2024.05.07,125k,CL,I've never actually seen her in concert.,AY V  |  N EH V  |  IH K CH AH W AH L IY  |  S IY  |  AA R  |  IH N  |  K AA N S ER T  | ,5,34
+t17.2024.05.07,125k,CL,Raise my children.,R IY Z  |  M AY  |  T CH R IH L D R AH N  | ,3,15
+t17.2024.05.07,125k,CL,She stilled at the sound of her partner's voice.,SH IY  |  T EH L D  |  AE T  |  DH AH  |  TH AW N T  |  AH V  |  HH ER  |  P AA R N ER Z  |  B V OY S  | ,6,38
+t17.2024.05.07,125k,CL,I don't really care what it takes to qualify.,AA N  |  D OW N T  |  R IH L IY  |  HH IY R  |  W AA N T  |  IH T  |  T EY K S  |  T UW  |  IH L AH F AH  | ,10,39
+t17.2024.05.07,125k,CL,The boy's name has not been released.,DH EY T  |  DH AH  |  EY Z  |  T AY M  |  AE Z  |  N UW  |  B IY  |  R IY L EY D  | ,16,30
+t17.2024.05.07,125k,CL,To ask automakers for more jobs won't work.,T UW  |  OW S K  |  OW N S M EY K G ER Z  |  F AO R  |  M AH  |  SH AA M  |  AH AW T  |  W ER K  | ,13,38
+t17.2024.05.07,125k,CL,Oil prices appear to be spiking on the news.,AY L  |  P R IH S AH S  |  AH P IH R  |  T UW  |  B IY  |  S T P K IH NG  |  AA N  |  DH AH  |  T UW Z  | ,6,38
+t17.2024.05.07,125k,CL,It's easy to say.,IH T S  |  AY IY S AY  |  T UW  |  S EY  | ,3,14
+t17.2024.05.07,125k,CL,I had heard a couple of people., |  AH D  |  T AA R D Z  |  AH  |  G AH M AH L  |  AH V  |  P Y UW P AH L  | ,11,27
+t17.2024.05.07,125k,CL,Look like jungles.,T AO UH K  |  T EY K  |  JH AH N AH S  | ,8,16
+t17.2024.05.07,125k,CL,It's not anything elaborate.,IH T  |  AO  |  AW IY  |  TH IH NG  |  L EH V ER AH N T  | ,12,23
+t17.2024.05.07,125k,CL,Give people insight and help them make better decisions.,M IH  |  CH EH F  |  M IY P AH L  |  L EH S T AH D  |  DH AE T  |  HH AE V  |  DH EH M  |  M EY K  |  M EH DH ER  |  D IH S IH AH N Z  | ,20,47
+t17.2024.05.07,125k,CL,I just got the new issue.,AY  |  JH AH S T  |  G AA T  |  DH AH  |  Y UW Z  |  EH JH UW  | ,4,21
+t17.2024.05.07,125k,CL,Gathered for the occasion.,K EH L S ER  |  F AO R  |  DH AH  |  K AH EY ZH AH N  | ,7,20
+t17.2024.05.13,125k,OL,It's amazing that people actually believe him.,AY D  |  AH M B EY  |  DH IH  |  M IY P L  |  IH CH AH M P L AH L IY V  |  HH EH M  | ,20,40
+t17.2024.05.13,125k,OL,I'm sort of glad Strawberry went away.,K AH P  |  D DH ER R  |  P L EY D  |  D R UW M  |  W EY N  |  W IY  | ,23,34
+t17.2024.05.13,125k,OL,It's just me in the house.,IH Z  |  JH AH  |  AH  |  IH N  |  DH AH  |  HH AW S  | ,6,22
+t17.2024.05.13,125k,OL,Any latest version of Linux.,AY  |  OW L S  |  M ER JH SH AH N L  |  L EY N G IH T  | ,18,27
+t17.2024.05.13,125k,OL,The measures already passed a Senate committee.,DH AH  |  P R IH N JH AH  |  AO L M  |  P UH  |  W EY  |  Y UW AH L ER  |  K AA M P T  | ,23,36
+t17.2024.05.13,125k,OL,We had another cat about two years ago.,W IY  |  HH AA D  |  AH N OW TH ER  |  K IY N  |  AH P OY T  |  AH  |  Y IH R N  |  AH G OW  | ,10,34
+t17.2024.05.13,125k,OL,Well I'm definitely for it.,W IY L  |  AH M P  |  T IY V AH L IY  |  F AO R  |  IH T  | ,9,24
+t17.2024.05.13,125k,OL,If you ever go in a restaurant.,IH F  |  Y UW  |  HH AE V F  |  G OW N  |  IH  |  K R EH D ER AH N T  | ,10,27
+t17.2024.05.13,125k,OL,I see her only once or twice a year.,AY T  |  S EY  |  AA ER R  |  AA L  |  AE N T  |  K AO R  |  T UW N Z  |  AH  |  Y IH R N  | ,15,32
+t17.2024.05.13,125k,OL,"Stay safe, and enjoy your time out there.",S AH  |  HH EH V  |  IH N JH EH N S JH OY  |  AO R  |  N OW  |  P AH N  |  DH AH R  | ,17,32
+t17.2024.05.13,125k,OL,I just thought of something we have to return.,AY N  |  JH AH S T  |  T AE N  |  AH V  |  S AH M TH IH NG  |  AY  |  HH AE V  |  T UW  |  R IH CH ER N  | ,7,37
+t17.2024.05.13,125k,OL,For the relatives.,W IY R  |  DH AH  |  R AA L AH V IH V  | ,5,16
+t17.2024.05.13,125k,OL,Because you're not.,B EY K  |  AH N D  |  AH R  |  N EY S  | ,9,14
+t17.2024.05.13,125k,OL,Do you know if Virginia has it?,T UW  |  Y UW  |  G S IY S  |  AH  |  AH V  |  F AO R SH IH N  |  HH IH S T  |  IH T  | ,18,27
+t17.2024.05.13,125k,OL,With the car pollution.,W IH DH  |  DH AH  |  K IY R  |  P M AH L T SH AH N  | ,3,19
+t17.2024.05.13,125k,OL,I just see him as trying to squish as much space.,AY  |  JH AH S T  |  IH Z IY  |  HH OW M  |  R AY AH IH NG  |  T UW  |  K UW EY Z  |  AE T  |  M UH R CH  |  CH IH  |  M AH N Z  | ,22,44
+t17.2024.05.13,125k,OL,I'll agree with that.,AY L  |  OW K EY  |  M DH AH DH  |  DH OW T  | ,8,16
+t17.2024.05.13,125k,OL,Everything else.,EH V R AH D  |  TH IH NG  |  L AA L S  | ,5,12
+t17.2024.05.13,125k,OL,I think not normal setting.,AY  |  TH IH NG K  |  N OW T  |  AH G M AH L  |  IH T IH NG  | ,6,24
+t17.2024.05.13,125k,OL,It's kind of a depressing topic.,AY T S  |  G IH N T  |  AH V  |  AH  |  D ER P R EH S IH NG  |  K IY  |  P IH P IH K  | ,10,29
+t17.2024.05.13,125k,OL,It's good preparation.,DH EH T S  |  G UH D  |  R EH M EH AE T  |  CH EY SH AH N  | ,9,18
+t17.2024.05.13,125k,OL,Especially in the theater it was contagious.,DH AH P IH G SH AH L IY  |  EH N  |  DH AH  |  S T EH R ER  |  IH T  |  IH  |  W AA Z  |  K AH N T ER JH AH  | ,14,36
+t17.2024.05.13,125k,OL,The door bell rang.,DH AH  |  D AO R IH M  |  AH L  |  R ER AE NG  | ,5,15
+t17.2024.05.13,125k,OL,In the rice steamer.,IH N  |  DH AH  |  R IH D Z  |  K AH N D M AH M  | ,9,16
+t17.2024.05.13,125k,OL,Ten gallon buckets of water.,EH S AH N  |  K L OW N  |  P EY P ER K T AH D  |  AH V  |  T AY D ER  | ,16,25
+t17.2024.05.13,125k,OL,It's had that orientation for quite some time.,AY D  |  HH AE D  |  DH AE  |  W EH R IY AH N  |  R EY S  |  F AO R  |  K Y IY T AH M  |  T AY M  | ,16,40
+t17.2024.05.13,125k,OL,It would depend upon which one you want.,AY T  |  W AH N  |  S T AH M AY  |  AH V OY N  |  R AH S T  |  K W AH N  |  Y UW  |  HH EH T  | ,19,35
+t17.2024.05.13,125k,OL,Some old church magazines on the table.,T EH M  |  OW L D  |  K AA R JH  |  AH K AH P EY T  |  AH T  |  DH AH  |  D IH B AH L  | ,17,33
+t17.2024.05.13,125k,OL,Putting things on the back burner.,P AH T IH NG T S IH IH NG Z  |  AA N  |  Y AH  |  B AA K  |  P AA R T  | ,9,26
+t17.2024.05.13,125k,OL,We find something we like.,W IY  |  F OY N D  |  M EH M TH IH NG  |  OW IY  |  L AY IH  | ,5,22
+t17.2024.05.13,125k,OL,What are you going to do?,W EH N  |  AH  |  Y UW  |  G EY IH NG  |  T EH,10,21
+t17.2024.05.13,125k,OL,Realistically it is.,K R IY  |  IH S IH K L IY  |  N AA T  |  IH T  |  IH Z  | ,8,18
+t17.2024.05.13,125k,OL,I really didn't have to.,AY  |  W IH L IY  |  IH D  |  HH IH Z  |  HH AE V  |  T UW  | ,6,21
+t17.2024.05.13,125k,OL,Proponent of liberal arts education.,B R AH F ER AH N T  |  AH V  |  L IH S P ER AH L IH NG  |  HH AA R D  |  T IH  |  IH K S OW  |  K EY T R AH N  | ,19,34
+t17.2024.05.13,125k,OL,I haven't been to a baseball game in years.,AY  |  HH AE V AH N T  |  B AY  |  Y UW  |  AH  |  M OY N T  |  W AH L  |  K IY N  |  IH N  |  HH IY R  | ,16,37
+t17.2024.05.13,125k,OL,Did you actually use drugs at all?,DH AE T  |  Y UW  |  AE K CH AH W AH L IY  |  Y UW  |  JH EH S NG K S T  |  AH N  |  AO L  | ,13,32
+t17.2024.05.13,125k,OL,Then you remove it.,DH AH  |  Y UW  |  AH N D AH M V  |  IH T  | ,7,16
+t17.2024.05.13,125k,OL,"An invoice, email, or quotation.",AH  |  IY  |  S AY  |  AH EH AY Z  |  AH D  |  K IY T AH T  |  IH SH AH N  | ,18,26
+t17.2024.05.13,125k,OL,We went through it.,W IY  |  W IH T  |  DH EH R S  |  IH T  | ,5,15
+t17.2024.05.13,125k,OL,I don't buy the newspaper.,AY  |  D UW AH N S T  |  P IY  |  DH AE T  |  S HH AY N Z P IY P P ER  | ,13,21
+t17.2024.05.14,125k,CL,It seems quite important to you.,IH T  |  S EY M Z  |  G OW T  |  IH M P R ER T AH D  |  T UW  |  Y UW  | ,8,29
+t17.2024.05.14,125k,CL,I have changed my mind.,HH AE V  |  CH EY CH T  |  M EY  |  M AE N D  | ,7,20
+t17.2024.05.14,125k,CL,He's turning away from us.,HH IY Z  |  D ER TH IH NG  |  W IY  |  T R AH M  |  IH T S  | ,7,22
+t17.2024.05.14,125k,CL,I hope this will look good.,AY  |  P OW P  |  DH AH  |  W IH L  |  T UH K  |  G EH D  | ,5,22
+t17.2024.05.14,125k,CL,I cannot deal with it right now.,AY  |  K AH N S AH S T  |  S IH NG L  |  W IH DH  |  IH T  |  R AY T  |  N AW  | ,7,26
+t17.2024.05.14,125k,CL,It is never too late for education.,IH T  |  IY Z  |  AH V ER  |  D OW L AH T  |  F AO R  |  IH OW EY AH N  | ,12,31
+t17.2024.05.14,125k,CL,This movie was made on a small budget.,DH AH  |  M UW B IY  |  W EH Z  |  M AE D  |  IH N AH  |  S M AO L  |  M IH ZH ER T  | ,11,33
+t17.2024.05.14,125k,CL,This is really a lot for me.,DH IH T  |  AY  |  K R IH L  |  AH  |  L AY T  |  F AO R  |  M IY  | ,6,25
+t17.2024.05.14,125k,CL,The story of my life.,DH AH  |  S T AO R IY  |  AH V  |  B L IY N  |  N IH V  | ,7,19
+t17.2024.05.14,125k,CL,She sold me this book and I paid for it.,IY  |  T UW L D  |  M IY  |  D EH T S  |  B UH K  |  AH N D  |  AY  |  P UH D  |  F AO R  |  HH IH T  | ,8,36
+t17.2024.05.14,125k,CL,This can be a fun place for kids.,DH IH T  |  K AE N  |  B IY  |  AH V  |  F R EH N  |  L EY S  |  F AO R D  |  K AH S T,10,31
+t17.2024.05.14,125k,CL,I'll be right back.,AO L  |  B IY  |  T R AY T  |  B AE K  | ,2,14
+t17.2024.05.14,125k,CL,The joy of the weekend with family is something else.,DH AH  |  T R EH S Z  |  AH V  |  DH AH  |  W IH K AH N  |  IH Z  |  F AW L  |  IH Z  |  S OW N T TH IH NG  |  L AO T  | ,20,44
+t17.2024.05.14,125k,CL,People will be here on time.,P IY P AH L  |  T EH L  |  B IY  |  HH IY R  |  AA N  |  T AY M  | ,2,24
+t17.2024.05.14,125k,CL,Call me after a couple of days.,AA L  |  M IY  |  AH V ER D  |  AH  |  AH P OW L AH V  |  T EY Z  | ,10,27
+t17.2024.05.14,125k,CL,PLEASE SAY ANYTHING YOU WANT,HH AA R  |  OW Z IY  |  W AA  |  F R AH L AH T  | ,18,23
+t17.2024.05.14,125k,CL,At the end everything was nice.,AY  |  DH AH  |  AH N T  |  V EH R IY TH IH NG  |  W AA Z  |  D AY D  | ,8,26
+t17.2024.05.14,125k,CL,It might take a long time.,IH T  |  M AY T  |  TH IH NG K  |  AH  |  L AO NG  |  T AY M  | ,3,21
+t17.2024.05.14,125k,CL,I don't have time to finish all the work.,AY  |  D OW N T  |  HH AE V  |  HH IH M  |  T UW  |  F AH D JH ER  |  AO L  |  DH AH  |  W AA K  | ,7,34
+t17.2024.05.14,125k,CL,She calls him to tell him she can't come.,SH IY  |  K OW S  |  AH M  |  T UW  |  D EH L  |  DH EH M  |  SH IY  |  K AE N T  |  OW M  | ,10,35
+t17.2024.05.14,125k,CL,I really enjoy my work here.,AY  |  R IH L IY  |  EH N T JH OY IY  |  M AY  |  W ER K IH NG  |  IH  | ,6,23
+t17.2024.05.14,125k,CL,It's quite hard work to get this done.,IH  |   |  K R AY T  |  HH AA N D  |  EY K  |  T UW  |  G EH D  |  DH AE S  |  AO D  | ,11,33
+t17.2024.05.14,125k,CL,QUESTION: Have you read anything interesting lately?,IH  |  DH AH TH IH  |  K IH L IY  | ,34,42
+t17.2024.05.14,125k,CL,Listen to this music.,F IH T UW  |  K AH M IH D ER K  | ,13,20
+t17.2024.05.14,125k,CL,This company went through some changes.,DH AE T S  |  K AH M P AH N D IY ER  |  W AA T  |  T UW  |  S AH  |  CH IY Z  | ,13,32
+t17.2024.05.14,125k,CL,I will code it up soon.,AY  |  W IH L  |  G IH T  |  IH T  |  AH P  |  S T EY N T  | ,6,20
+t17.2024.05.14,125k,CL,I want to get some early morning sun.,AY  |  W UH N D T  |  T UW  |  K AE N  |  S AH M  |  R IH L IY  |  M AO R D IH NG  |  T DH AE N  | ,11,33
+t17.2024.05.14,125k,CL,This is my first day at my new job.,DH IH S  |  IH Z  |  M EY  |  F R ER T  |  T EY  |  AE N D  |  M AY  |  N IY  |  T R P  | ,10,31
+t17.2024.05.14,125k,CL,Nothing goes past my mother.,DH AH TH IH NG  |  G EH S  |  P AE N T  |  M UW  |  M AH DH ER  | ,5,23
+t17.2024.05.14,125k,CL,What brings you to our company?,HH AH N T  |  B IY IH NG  |  Y UW  |  T UW  |  AW ER  |  N AH N M P AH N T IY  | ,7,27
+t17.2024.05.14,125k,CL,Will you use any of this stuff?,W IH L  |  Y UW  |  OW N D  |  AH  |  AH V  |  DH IH T  |  AH V  | ,10,27
+t17.2024.05.14,125k,CL,I cannot go without reading every day.,AY  |  K AA N AH N T  |  K UH  |  AH AH M  |  P R IH T IH NG  |  IH V ER IY AH  |  D AE N  | ,17,31
+t17.2024.05.14,125k,CL,"Basically, what will you do for the employees?",B AH IH K L IY  |  W EH N  |  W IY L  |  D UW  |  D UW  |  F AO R T IY  |  P L IY N S  | ,14,37
+t17.2024.05.14,125k,CL,Would you like to come to see our new house?,W AH T  |  Y IY UW  |  L AY K  |  T UW  |  K R AH M  |  D UW  |  S IY  |  EH AW R ER  |  L EY  |  HH IH T  | ,11,34
+t17.2024.05.14,125k,CL,How often do you see your friends?,HH AW  |  EH V DH OW N  |  T UW  |  HH UW  |  IY  |  HH AW  |  R AH N T  | ,14,28
+t17.2024.05.14,125k,CL,I plan to visit my parents soon.,AY  |  P L EH N  |  T UW  |  V IH S IY  |  M IY  |  P ER AH N S  |  S EH N  | ,9,31
+t17.2024.05.14,125k,CL,This is our work.,DH IH  |  S  |  AH N  |  AW ER W EH R  | ,6,14
+t17.2024.05.14,125k,CL,This is far from it.,DH IH S  |  DH AH  |  F AO R  |  R IH M  |  IH T  | ,5,19
+t17.2024.05.14,125k,CL,I paid with my usual credit card.,AY  |  P OY N D  |  W OW DH  |  M AH  |  CH EH ZH AH L  |  K IH D T,17,33
+t17.2024.05.14,125k,CL,Catch it in your visual field.,G AH CH  |  IH T  |  IH N  |  W AO R  |  F AO R OW L  |  W EH L D  | ,11,27
+t17.2024.05.28,125k,CL,Factors that affect earnings of an employee.,B ER K CH ER Z  |  IH Z  |  IH F EH K T  |  AH  |  IH K N T  |  AH V  |  IH N  |  AH M P L AY IY  | ,15,36
+t17.2024.05.28,125k,CL,The same patterns of behavior.,DH AE T  |  S AH M  |  F AY R S AH N S  |  AO V  |  Y AY L  |  HH EH V ER  | ,16,25
+t17.2024.05.28,125k,CL,I think it's gotten just care.,AY  |  TH IH NG K  |  IH T  |  IH S  |  SH AH D  |   |  G OW N  |  K EH R  | ,10,26
+t17.2024.05.28,125k,CL,We are seasoned minds.,W IY  |  AA ER  |  D AH S N T S  |  S M AH N IH  | ,11,19
+t17.2024.05.28,125k,CL,They're being somewhat protectionist.,DH EH T  |  AA R  |  B IH IH NG  |  HH AH M AH N  |  P ER AA IH K SH ER  |  IH N  | ,15,29
+t17.2024.05.28,125k,CL,It's just so versatile.,AH T  |  JH AH S T  |  T UW  |  F EH R T  |  AH L  | ,9,20
+t17.2024.05.28,125k,CL,A Mexican dinner.,AE  |  P W EH K S ER N  |  DH AH R  | ,10,16
+t17.2024.05.28,125k,CL,I always get those.,AY  |  AO L W EY  |  G EH T  |  DH AE T S  | ,4,16
+t17.2024.05.28,125k,CL,I can hardly wait.,AY  |  HH AA N Z  |  IH K R ER L IY  |  IH N V  | ,9,17
+t17.2024.05.28,125k,CL,They would let you use it maybe once a year.,DH AE  |  W AA Z  |  L IY D  |  Y UW  |  Y UW  |  IH T  |  M IY  |  AH N  |  AH  |  Y IY R  | ,11,37
+t17.2024.05.28,125k,CL,I love this country too much.,AE T  |  L EH V  |  DH AH  |  K AH N CH R AH  |  AH  |  M AH CH  | ,9,24
+t17.2024.05.28,125k,CL,Our sleeping bags I guess.,AY  |  ER  |  T AH P IH NG  |  F AH K T  |  AH  |  G EY D S  | ,12,21
+t17.2024.05.28,125k,CL,The trial is expected to reach a conclusion soon.,DH AH  |  T R IY AH L  |  IH Z  |  IH K S P AE K T  |  T UW  |  K AH T  |  AH  |  L UW AH UW L UW ZH AH N  |  T OW N  | ,13,45
+t17.2024.05.28,125k,CL,One is thirteen and one is eleven.,W AH N  |  AH  |  DH ER T  |  IH N  |  M IY N  |  AE N  |  AH V IH N T  | ,16,31
+t17.2024.05.28,125k,CL,Twelve different major ski resorts.,DH UW V  |  S AO F ER AH N  |  B IH G SH ZH AH S IH K  |  IH S T AO R T S  | ,18,31
+t17.2024.05.28,125k,CL,The lenses for cameras.,DH AH  |  L IH S T  |  F AO R  |  K ER B M AH N T  | ,10,21
+t17.2024.05.28,125k,CL,I'd be real concerned.,AY  |  B IY  |  R ER EH L AH N D T T ER N  | ,9,18
+t17.2024.05.28,125k,CL,The most obvious occasion is the celebration of a new home.,DH AE  |  M AH S T  |  IH V N AH  |  AH K EY  |  IH N  |  IH N  |  DH AH  |  D T EH L F ER AH N  |  AH V  |  AY  |  T UW  |  HH AE M  | ,19,51
+t17.2024.05.28,125k,CL,The other place is called the Vienna Inn.,S IY  |  AH DH ER  |  B AH N  |  IH AH  |  K AE D  |  T UW  |  F R IY N  |   |  IH T  | ,16,32
+t17.2024.05.28,125k,CL,Stay there till eight o'clock.,S SH EY T  |  IH T  |  DH AE R ER  |  AA  |  OW  |  L OW  |  IH T  |   |  IH K  | ,17,21
+t17.2024.05.28,125k,CL,So he's a fan of history.,T OW  |  IY  |  F IY N T  |  AH V  |  S IY S R N  | ,12,23
+t17.2024.05.28,125k,CL,At the higher echelons.,IH T  |  DH EY  |  AW AH AH N JH AH L IH K Z S  | ,11,18
+t17.2024.05.28,125k,CL,The beep in the background.,DH AE T  |  B IY  |  IH N  |  DH AH  |  P IH K AH D  | ,9,22
+t17.2024.05.28,125k,CL,A wide variety.,EY W AH N D  |  F R L AH N T UW  | ,9,13
+t17.2024.05.28,125k,CL,Now it doesn't bother me at all.,N AE  |  IH T  |  T UW  |  IH N T  |  M AY TH DH ER  |  M IY  | ,14,27
+t17.2024.05.28,125k,CL,The way the law reads.,DH AE T  |  P L IY  |  T AH  |  L IH AH L  |  R AH N T  | ,12,17
+t17.2024.05.28,125k,CL,Had this dog appear on its front doorstep.,T OW  |  T EH  |   |  IH Z  |  T IH K  |  P AO R  |  AA N  |  EH  |  F R AH N T  |  S T AO R TH  |  AH M  | ,21,38
+t17.2024.05.28,125k,CL,In those situations I don't know how to behave.,IH  |  TH AW T  |  S T IH T R M AH JH T  |  AY  |  N OW  |  L AY  |  B IY  |  T UW  |  B Y IY F  | ,22,39
+t17.2024.05.28,125k,CL,That's a lot of people.,AY  |  D OW N Z S  |  AO L  |  L OW  |  AO F  |  IY P AH L  | ,13,20
+t17.2024.05.28,125k,CL,It is not something that needs to be avoided.,DH AE T S  |  IH T  |  N AY T  |  S AH M TH IH NG  |  DH EY  |  N EH D N OW D  |  T UW  |  B IY  |  OW V F AO R D AH D  | ,15,39
+t17.2024.05.28,125k,CL,It can swim away fast enough and go hide.,AY  |  G EH N  |  S T AH M  |  IH T L IY EY  |  IH F AE T  |  IH N  |  AY  |  G OW EY  |  HH AW D  | ,19,37
+t17.2024.05.28,125k,CL,He's an indoor cat.,IY N  |  EH N  |  IH N T AH W ER  |  G OW T  | ,9,17
+t17.2024.05.28,125k,CL,I guess I'll get over it.,AY  |  K AA N D Z  |  AH L  |  K AY T  |  EH V ER AH  |  T  | ,11,20
+t17.2024.05.28,125k,CL,To know what to expect really.,T OW  |  N OW  |  W EY Z  |  T UW  |  S IH K S P EY K AH T  |  AA R  |  AW N D  | ,11,26
+t17.2024.05.28,125k,CL,The best teachers and the best students.,DH AH  |  B AE N D  |  T EY SH ER Z  |  AH N  |  DH AH  |  B EY S  |  HH AE AH N  | ,14,35
+t17.2024.05.28,125k,CL,She enjoys her thought.,R IY  |  D IH N OY N T  |  HH AA R N  |  DH AH L T  | ,12,16
+t17.2024.05.28,125k,CL,They watch a couple of shows like that.,DH EY  |  W AA T ER  |  AH  |  K AH P AH L  |  AH  |  SH AO TH Z  |  T AO K  |  DH AE T  | ,7,30
+t17.2024.05.28,125k,CL,My husband also likes golf.,B AY  |  HH AE M AH N D  |  AE S  |  L AY NG  |  G EY P  | ,12,26
+t17.2024.05.28,125k,CL,It's an older home.,IH T S  |  AH N  |  S L AO ER  |  HH AH M  | ,4,16
+t17.2024.05.28,125k,CL,My family is in Kentucky.,M AY  |  F IH B L IY  |  IH N  |  IH N AE K T R AH T  |  T EY K  | ,11,24
+t17.2024.08.12,50w,CL,"Not you, please.",N AA T  |  Y UW  |  P OW P D  | ,3,12
+t17.2024.08.12,50w,CL,I hope you have it.,AY  |  HH OW P  |  Y Y UW  |  AE V  |  IH T  | ,2,16
+t17.2024.08.12,50w,CL,My family is coming here.,M AY  |  AY  |  F AE M AH L IY  |  IH Z  |  G OW EY  |  HH IY R  | ,7,23
+t17.2024.08.12,50w,CL,Is that clean?,D UW  |  AY  |  D AA T  |  OW  | ,10,12
+t17.2024.08.12,50w,CL,Tell my family I am not comfortable.,AY  |  AY M AY  |  F AE M IY L IY  |  AY  |  AE Z AE M  |  N AA T  |  F AE M AH B AH L  | ,12,34
+t17.2024.08.12,50w,CL,Do you feel that?,D UW  |  Y UW  |  F IY L  |  AW T  | ,2,14
+t17.2024.08.12,50w,CL,What is not?,HH OW P T  |  IH Z  |   |  N AA T  | ,4,11
+t17.2024.08.12,50w,CL,I do not hope it is goodbye.,AY  |  D UW  |  N AA T  |  HH OW P  |  IH T  |  IH M  |  G UH  |  B  | ,3,25
+t17.2024.08.12,50w,CL,What is it you need?,HH OW P  |  M IH Z  |  IH Z  |  N AY T  |  Y UW  |  IH  |  N IY D  | ,10,17
+t17.2024.08.12,50w,CL,"Yes, okay.",AY  |  D UW  |  OW K EY  | ,4,8
+t17.2024.08.12,50w,CL,I have no nurse.,AY  |  HH AE V  |  AE T  |  N IY S  | ,3,13
+t17.2024.08.12,50w,CL,I am going.,AY  |  HH AE M  |  G OW IH NG  | ,1,10
+t17.2024.08.12,50w,CL,"Yes, they do that.",OW  |  N S EH S  |  AY  |  D UW  |  DH AE T  | ,6,14
+t17.2024.08.12,50w,CL,They are not outside.,DH EY  |  AA R  |  IH T  |  IH Z  |  AW T AY D  | ,6,16
+t17.2024.08.12,50w,CL,"Yes, do it.",DH EY  |  D D  | ,7,10
+t17.2024.08.12,50w,CL,You do it like that.,Y UW  |  D UW  |  IH T  |  K L AY K  |  DH AE T  | ,1,17
+t17.2024.08.12,50w,CL,I have it coming.,AY  |   |  HH AE  |  M AY  |  T  |  G K L AH M IH NG  | ,7,15
+t17.2024.08.12,50w,CL,Please do it.,P L IY  |  IH T  |  AW T  | ,4,11
+t17.2024.08.12,50w,CL,They are outside.,DH EY  |  AA R  |  AA R  |  AW T D  | ,5,12
+t17.2024.08.12,50w,CL,You need it.,HH UW  |  N AA T  | ,5,10
+t17.2024.08.12,50w,CL,Are you closer?,AA R  |  Y UW  |  L OW S ER  | ,1,12
+t17.2024.08.12,50w,CL,Are you my family?,HH IY R  |  Y UW  |  AE  |  F AE M L IY  | ,5,16
+t17.2024.08.12,50w,CL,You do not like my computer.,Y UW  |  N AA  |  N AA T  |  L AY K  |  M AY  |  K AH M P UW T ER  | ,3,26
+t17.2024.08.12,50w,CL,That is here.,IH T  |  N IH T  |  AH  |  HH IY R  | ,6,11
+t17.2024.08.12,50w,CL,How is that right?,HH AW  |  IH Z  |  DH AE T  |  V R EH R T  | ,3,14
+t17.2024.08.12,50w,CL,Clean up it.,K L AH M  |  T  |  HH OW P  |  AW T  | ,7,11
+t17.2024.08.12,50w,CL,It is going outside.,IH T  |  IH Z  |  HH G OW IH NG  |  AW T S AY D  | ,1,17
+t17.2024.08.12,50w,CL,What do they tell you?,HH AW  |  UW  |  DH AE  |  AY  |  M  | ,10,17
+t17.2024.08.12,50w,CL,I need my nurse right here.,AY  |  N IY D  |  M AY  |  M N ER S  |  HH AH M IH  |  HH IY R  | ,5,21
+t17.2024.08.12,50w,CL,They are thirsty.,DH EY  |  AA R  |  TH ER S T IY  | ,0,12
+t17.2024.08.12,50w,CL,Like what?,L AY K  |  G IY R M AY  | ,5,8
+t17.2024.08.12,50w,CL,I do it like that.,AY  |  D UW  |  AA T  |  L AY K  |  DH AE T  | ,1,16
+t17.2024.08.12,50w,CL,Do they have my computer?,D UW  |  IH  |  HH AE V  |  M AY  |  K AH M P Y UW T ER  | ,2,22
+t17.2024.08.12,50w,CL,I hope I do not need my faith.,AY  |  HH OW P  |  AY  |  D UW  |  N AA T  |  DH AE T  |  M AY  |  F IY TH  | ,4,26
+t17.2024.08.12,50w,CL,They have it right.,DH EY  |  M AY  |  IH T  |  R AY S  | ,4,14
+t17.2024.08.12,50w,CL,I hope I do not need my family.,AY  |  HH OW P  |  IH T  |  D UW  |  N AA T  |  AY D  |  M AY  |  F AE M G R L IY  | ,6,29
+t17.2024.08.12,50w,CL,They are not good.,DH EY  |  AA  |  AA R  |  R  |  N AA T  |  UH D  | ,5,14
+t17.2024.08.12,50w,CL,My nurse is outside.,M AY  |  N ER S  |  IH Z  |  G AW T S AY D  | ,1,16
+t17.2024.08.12,50w,CL,My family is not right.,M AY  |  F AE M AH L IY  |  IH Z  |  N AA T  |  F R EH T  |  T  | ,4,21
+t17.2024.08.12,50w,CL,You need glasses.,Y UW  |  N AA T  |  G L OW K  |  DH AE T  | ,8,14
+t17.2024.08.13,50w,CL,Coming up is very good.,K AH  |  Y UW  |  IH Z  |  G UH D  | ,10,21
+t17.2024.08.13,50w,CL,I like going outside.,AY  |  HH OW P  |  AE  |  AW AW T S AY D  | ,8,17
+t17.2024.08.13,50w,CL,"What, where?",T AA  |  D  |  L IY R  | ,6,8
+t17.2024.08.13,50w,CL,Need help where?,L AY K  |  IH T  |  AY  |  Y UW S  | ,10,13
+t17.2024.08.13,50w,CL,No help please.,Y UW  |  AY  |   |   | ,10,13
+t17.2024.08.13,50w,CL,They hope my nurse is going.,DH EY  |  HH OW P  |  Y UW  |  N AY ER T  |  IH Z  |  OW  | ,7,22
+t17.2024.08.13,50w,CL,Have faith.,HH OW  |  V AE  |  F EY TH D  | ,4,8
+t17.2024.08.13,50w,CL,"Yes, I have.",N OW  |  F IY  |  HH AE P  | ,6,10
+t17.2024.08.13,50w,CL,Computer is good.,L AY  |  D UW  |  IH Z  |  G L AE D  | ,9,16
+t17.2024.08.13,50w,CL,You do it right here.,AY  |  Y UW  |  L AY  |  K L AH P IH NG  | ,12,17
+t17.2024.08.13,50w,CL,You do you.,Y UW  |  D UW  |  Y AE  | ,1,9
+t17.2024.08.13,50w,CL,"Yes, it is that.",Y EH  |  IH Z  |  IH T  | ,6,14
+t17.2024.08.13,50w,CL,"No, I do not feel hungry.",AY  |  HH OW P  |  AY  |  N EH D  |  AA T  |  F IY L  |  HH AH NG G EY  | ,10,23
+t17.2024.08.13,50w,CL,You hope they are coming.,HH OW P  |  Y UW  |  DH EY Z  |  AA K  |  AE IH NG  | ,11,19
+t17.2024.08.13,50w,CL,Please do not feel bad.,T AY  |  AY  |  N IY D  |  AE D  | ,12,20
+t17.2024.08.13,50w,CL,They hope my family is here.,Y EH  |  OW P  |  M AY  |  M  |  Z  |  HH IY  | ,10,24
+t17.2024.08.13,50w,CL,They are right outside.,Y UW  |  AA  |  AE T  |  IH Z  | ,10,16
+t17.2024.08.13,50w,CL,Do you like that?,DH OW  |  UW  |  L AY K  |  DH AE S T  | ,4,14
+t17.2024.08.13,50w,CL,What is what?,AW T  |  IH Z  |  B AE T  | ,4,11
+t17.2024.08.13,50w,CL,Am I coming up?,AY  |  AE Z  |  K AH M IH NG  | ,7,14
+t17.2024.08.13,50w,CL,Do it here.,Y UW  |  Y UW  |   |  HH IY  | ,5,10
+t17.2024.08.13,50w,CL,Do you feel?,D UW  |  Y UW  |  W IY L  | ,1,10
+t17.2024.08.13,50w,CL,Here it is.,AY  |  AE M  |  IH T  |  AE  |  S,7,10
+t17.2024.08.13,50w,CL,I bring it right up.,AY  |  HH L UH P IH  |  IH Z  |  R T  |  AE  | ,9,17
+t17.2024.08.13,50w,CL,I have no glasses.,AY  |  HH AE V  |  N OW  |  L AH K IH IY  | ,5,16
+t17.2024.08.13,50w,CL,They need it right here.,UW  |  N IY D  |  DH AE T  |  AH NG  | ,10,18
+t17.2024.08.13,50w,CL,"No, I am not very good.",DH AE  |  AY  |  AE M  |  N AA T  |  V IY L  |  G UH D  | ,5,21
+t17.2024.08.13,50w,CL,I have my music.,AY  |  HH AE V  |  AY  |  M Y UW Z ER  | ,3,16
+t17.2024.08.13,50w,CL,You need hope.,AY  |  L N IY K D  |  AE P  | ,6,11
+t17.2024.08.13,50w,CL,What do you like here?,AY  |  IH  |  Y UW  |  OW K  |  HH IY R  | ,7,18
+t17.2024.08.13,50w,CL,Not like you.,D UW  |  UW  | ,8,11
+t17.2024.08.13,50w,CL,Do not do it.,UW T  |  IH Z  |  AY  | ,8,13
+t17.2024.08.13,50w,CL,I need faith.,AY  |  AE T  |  Y AW T  |  D  |  Y UW  | ,10,10
+t17.2024.08.13,50w,CL,I help you.,HH OW P  |  Y UW  | ,4,10
+t17.2024.08.13,50w,CL,I hope you do.,AY  |  HH OW P  |  D UW  |   | ,3,12
+t17.2024.08.13,50w,CL,That you like.,DH EY  |  M OW  |  OW K  | ,6,11
+t17.2024.08.13,50w,CL,"Yes, it is right.",D UW  |  D IH T  |  IH Z  |  L EH K T  |  S AY D  | ,11,14
+t17.2024.08.13,50w,CL,They clean my glasses.,DH EY  |  K D  |  M AY  |  TH L ER S  | ,7,18
+t17.2024.08.13,50w,CL,Outside help.,IH  |  N IY D  |  N AY  |  HH EH  | ,9,11
+t17.2024.08.13,50w,CL,Have not.,M EH R  |  N EY D  | ,5,8
