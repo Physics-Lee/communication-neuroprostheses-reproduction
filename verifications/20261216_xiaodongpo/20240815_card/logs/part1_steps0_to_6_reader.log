@@ -1,0 +1,380 @@
+##### 00_prep_csv.log #####
+=== [2026-12-08 19:38:06] Pre-step: Copy t15_copyTaskData_description.csv ===
+'studies/20240815_card/open_source_code_for_reference/nejm-brain-to-text/data/t15_copyTaskData_description.csv' -> 'studies/20240815_card/data/extracted/dryad_dncjsxm85/t15_copyTaskData_description.csv'
+-rw-r--r-- 1 root root 11K Dec  8 19:38 studies/20240815_card/data/extracted/dryad_dncjsxm85/t15_copyTaskData_description.csv
+
+##### 03_step3_pretrained_rnn.log #####
+=== [2026-12-08 19:38:06] Step 3.1: infer.py on released t15_pretrained_rnn_baseline ===
+checkpoint loaded | val_PER in ckpt: 0.10100985318422318
+[19:38:13] t15.2023.08.13 (day 1) done (35 trials, 2s)
+[19:38:15] t15.2023.08.18 (day 2) done (84 trials, 5s)
+[19:38:18] t15.2023.08.20 (day 3) done (132 trials, 7s)
+[19:38:19] t15.2023.08.25 (day 4) done (157 trials, 8s)
+[19:38:20] t15.2023.08.27 (day 5) done (182 trials, 9s)
+[19:38:23] t15.2023.09.01 (day 6) done (231 trials, 12s)
+[19:38:24] t15.2023.09.03 (day 7) done (265 trials, 13s)
+[19:38:26] t15.2023.09.24 (day 8) done (300 trials, 15s)
+[19:38:28] t15.2023.09.29 (day 9) done (348 trials, 18s)
+[19:38:31] t15.2023.10.01 (day 10) done (392 trials, 20s)
+[19:38:32] t15.2023.10.06 (day 11) done (428 trials, 22s)
+[19:38:33] t15.2023.10.08 (day 12) done (445 trials, 22s)
+[19:38:35] t15.2023.10.13 (day 13) done (489 trials, 25s)
+[19:38:38] t15.2023.10.15 (day 14) done (533 trials, 27s)
+[19:38:38] t15.2023.10.20 (day 15) done (542 trials, 27s)
+[19:38:40] t15.2023.10.22 (day 16) done (575 trials, 29s)
+[19:38:42] t15.2023.11.03 (day 17) done (625 trials, 31s)
+[19:38:43] t15.2023.11.04 (day 18) done (640 trials, 32s)
+[19:38:44] t15.2023.11.17 (day 19) done (665 trials, 33s)
+[19:38:45] t15.2023.11.19 (day 20) done (685 trials, 34s)
+[19:38:47] t15.2023.11.26 (day 21) done (729 trials, 37s)
+[19:38:49] t15.2023.12.03 (day 22) done (763 trials, 38s)
+[19:38:52] t15.2023.12.08 (day 23) done (813 trials, 41s)
+[19:38:53] t15.2023.12.10 (day 24) done (838 trials, 43s)
+[19:38:55] t15.2023.12.17 (day 25) done (868 trials, 44s)
+[19:38:57] t15.2023.12.29 (day 26) done (918 trials, 47s)
+[19:38:59] t15.2024.02.25 (day 27) done (941 trials, 48s)
+[19:39:00] t15.2024.03.08 (day 29) done (965 trials, 49s)
+[19:39:02] t15.2024.03.15 (day 30) done (1013 trials, 52s)
+[19:39:05] t15.2024.03.17 (day 31) done (1061 trials, 54s)
+[19:39:07] t15.2024.05.10 (day 34) done (1086 trials, 56s)
+[19:39:08] t15.2024.06.14 (day 35) done (1111 trials, 57s)
+[19:39:10] t15.2024.07.19 (day 36) done (1159 trials, 59s)
+[19:39:13] t15.2024.07.21 (day 37) done (1205 trials, 62s)
+[19:39:15] t15.2024.07.28 (day 38) done (1253 trials, 65s)
+[19:39:17] t15.2025.01.10 (day 39) done (1276 trials, 66s)
+[19:39:19] t15.2025.01.12 (day 40) done (1323 trials, 68s)
+[19:39:20] t15.2025.03.14 (day 41) done (1347 trials, 69s)
+[19:39:22] t15.2025.03.16 (day 42) done (1371 trials, 71s)
+[19:39:23] t15.2025.03.30 (day 43) done (1401 trials, 73s)
+[19:39:25] t15.2025.04.13 (day 44) done (1426 trials, 74s)
+saved studies/20240815_card/data/checkpoints/dryad_dncjsxm85/t15_pretrained_rnn_baseline/t15_logits_fixed.hdf5 (1426 trials)
+=== [2026-12-08 19:39:25] Step 3.2: score_logits_per.py on released t15_pretrained_rnn_baseline ===
+greedy PER (no language model): 0.10176
+  pooled over 41 sessions, 4212 edits / 41392 reference tokens
+  t15.2023.08.13   n= 35  PER  0.0780
+  t15.2023.08.18   n= 49  PER  0.0620
+  t15.2023.08.20   n= 48  PER  0.0477
+  t15.2023.08.25   n= 25  PER  0.0828
+  t15.2023.08.27   n= 25  PER  0.1592
+  t15.2023.09.01   n= 49  PER  0.0365
+  t15.2023.09.03   n= 34  PER  0.1176
+  t15.2023.09.24   n= 35  PER  0.0740
+  t15.2023.09.29   n= 48  PER  0.0983
+  t15.2023.10.01   n= 44  PER  0.1275
+  t15.2023.10.06   n= 36  PER  0.0710
+  t15.2023.10.08   n= 17  PER  0.1691
+  t15.2023.10.13   n= 44  PER  0.1443
+  t15.2023.10.15   n= 44  PER  0.1127
+  t15.2023.10.20   n=  9  PER  0.1611
+  t15.2023.10.22   n= 33  PER  0.0947
+  t15.2023.11.03   n= 50  PER  0.1438
+  t15.2023.11.04   n= 15  PER  0.0205
+  t15.2023.11.17   n= 25  PER  0.0140
+  t15.2023.11.19   n= 20  PER  0.0140
+  t15.2023.11.26   n= 44  PER  0.0486
+  t15.2023.12.03   n= 34  PER  0.0483
+  t15.2023.12.08   n= 50  PER  0.0346
+  t15.2023.12.10   n= 25  PER  0.0289
+  t15.2023.12.17   n= 30  PER  0.0863
+  t15.2023.12.29   n= 50  PER  0.0618
+  t15.2024.02.25   n= 23  PER  0.0660
+  t15.2024.03.08   n= 24  PER  0.1821
+  t15.2024.03.15   n= 48  PER  0.1526
+  t15.2024.03.17   n= 48  PER  0.0725
+  t15.2024.05.10   n= 25  PER  0.1025
+  t15.2024.06.14   n= 25  PER  0.1120
+  t15.2024.07.19   n= 48  PER  0.1457
+  t15.2024.07.21   n= 46  PER  0.0469
+  t15.2024.07.28   n= 48  PER  0.0904
+  t15.2025.01.10   n= 23  PER  0.2410
+  t15.2025.01.12   n= 47  PER  0.0916
+  t15.2025.03.14   n= 24  PER  0.3092
+  t15.2025.03.16   n= 24  PER  0.1414
+  t15.2025.03.30   n= 30  PER  0.2161
+  t15.2025.04.13   n= 25  PER  0.2111
+=== [2026-12-08 19:39:27] Step 3 DONE ===
+
+##### 04_step4_train_1000.log #####
+=== [2026-12-08 19:39:47] Step 4: train.py 1000 studies/20240815_card/results/20261208_reader_train/runtime 1000 ===
+sessions: 45 (val days: 41) | optimizer batches: 1000 | micro-batch 32 x accum 2 | val every 1000 opt-steps
+2026-12-08 19:39:54,226: Using device: cuda:0
+2026-12-08 19:39:55,668: Using torch.compile
+2026-12-08 19:39:55,668: Initialized RNN decoding model
+2026-12-08 19:39:55,668: GRUDecoder(
+  (day_layer_activation): Softsign()
+  (day_weights): ParameterList(
+      (0): Parameter containing: [torch.float32 of size 512x512]
+      (1): Parameter containing: [torch.float32 of size 512x512]
+      (2): Parameter containing: [torch.float32 of size 512x512]
+      (3): Parameter containing: [torch.float32 of size 512x512]
+      (4): Parameter containing: [torch.float32 of size 512x512]
+      (5): Parameter containing: [torch.float32 of size 512x512]
+      (6): Parameter containing: [torch.float32 of size 512x512]
+      (7): Parameter containing: [torch.float32 of size 512x512]
+      (8): Parameter containing: [torch.float32 of size 512x512]
+      (9): Parameter containing: [torch.float32 of size 512x512]
+      (10): Parameter containing: [torch.float32 of size 512x512]
+      (11): Parameter containing: [torch.float32 of size 512x512]
+      (12): Parameter containing: [torch.float32 of size 512x512]
+      (13): Parameter containing: [torch.float32 of size 512x512]
+      (14): Parameter containing: [torch.float32 of size 512x512]
+      (15): Parameter containing: [torch.float32 of size 512x512]
+      (16): Parameter containing: [torch.float32 of size 512x512]
+      (17): Parameter containing: [torch.float32 of size 512x512]
+      (18): Parameter containing: [torch.float32 of size 512x512]
+      (19): Parameter containing: [torch.float32 of size 512x512]
+      (20): Parameter containing: [torch.float32 of size 512x512]
+      (21): Parameter containing: [torch.float32 of size 512x512]
+      (22): Parameter containing: [torch.float32 of size 512x512]
+      (23): Parameter containing: [torch.float32 of size 512x512]
+      (24): Parameter containing: [torch.float32 of size 512x512]
+      (25): Parameter containing: [torch.float32 of size 512x512]
+      (26): Parameter containing: [torch.float32 of size 512x512]
+      (27): Parameter containing: [torch.float32 of size 512x512]
+      (28): Parameter containing: [torch.float32 of size 512x512]
+      (29): Parameter containing: [torch.float32 of size 512x512]
+      (30): Parameter containing: [torch.float32 of size 512x512]
+      (31): Parameter containing: [torch.float32 of size 512x512]
+      (32): Parameter containing: [torch.float32 of size 512x512]
+      (33): Parameter containing: [torch.float32 of size 512x512]
+      (34): Parameter containing: [torch.float32 of size 512x512]
+      (35): Parameter containing: [torch.float32 of size 512x512]
+      (36): Parameter containing: [torch.float32 of size 512x512]
+      (37): Parameter containing: [torch.float32 of size 512x512]
+      (38): Parameter containing: [torch.float32 of size 512x512]
+      (39): Parameter containing: [torch.float32 of size 512x512]
+      (40): Parameter containing: [torch.float32 of size 512x512]
+      (41): Parameter containing: [torch.float32 of size 512x512]
+      (42): Parameter containing: [torch.float32 of size 512x512]
+      (43): Parameter containing: [torch.float32 of size 512x512]
+      (44): Parameter containing: [torch.float32 of size 512x512]
+  )
+  (day_biases): ParameterList(
+      (0): Parameter containing: [torch.float32 of size 1x512]
+      (1): Parameter containing: [torch.float32 of size 1x512]
+      (2): Parameter containing: [torch.float32 of size 1x512]
+      (3): Parameter containing: [torch.float32 of size 1x512]
+      (4): Parameter containing: [torch.float32 of size 1x512]
+      (5): Parameter containing: [torch.float32 of size 1x512]
+      (6): Parameter containing: [torch.float32 of size 1x512]
+      (7): Parameter containing: [torch.float32 of size 1x512]
+      (8): Parameter containing: [torch.float32 of size 1x512]
+      (9): Parameter containing: [torch.float32 of size 1x512]
+      (10): Parameter containing: [torch.float32 of size 1x512]
+      (11): Parameter containing: [torch.float32 of size 1x512]
+      (12): Parameter containing: [torch.float32 of size 1x512]
+      (13): Parameter containing: [torch.float32 of size 1x512]
+      (14): Parameter containing: [torch.float32 of size 1x512]
+      (15): Parameter containing: [torch.float32 of size 1x512]
+      (16): Parameter containing: [torch.float32 of size 1x512]
+      (17): Parameter containing: [torch.float32 of size 1x512]
+      (18): Parameter containing: [torch.float32 of size 1x512]
+      (19): Parameter containing: [torch.float32 of size 1x512]
+      (20): Parameter containing: [torch.float32 of size 1x512]
+      (21): Parameter containing: [torch.float32 of size 1x512]
+      (22): Parameter containing: [torch.float32 of size 1x512]
+      (23): Parameter containing: [torch.float32 of size 1x512]
+      (24): Parameter containing: [torch.float32 of size 1x512]
+      (25): Parameter containing: [torch.float32 of size 1x512]
+      (26): Parameter containing: [torch.float32 of size 1x512]
+      (27): Parameter containing: [torch.float32 of size 1x512]
+      (28): Parameter containing: [torch.float32 of size 1x512]
+      (29): Parameter containing: [torch.float32 of size 1x512]
+      (30): Parameter containing: [torch.float32 of size 1x512]
+      (31): Parameter containing: [torch.float32 of size 1x512]
+      (32): Parameter containing: [torch.float32 of size 1x512]
+      (33): Parameter containing: [torch.float32 of size 1x512]
+      (34): Parameter containing: [torch.float32 of size 1x512]
+      (35): Parameter containing: [torch.float32 of size 1x512]
+      (36): Parameter containing: [torch.float32 of size 1x512]
+      (37): Parameter containing: [torch.float32 of size 1x512]
+      (38): Parameter containing: [torch.float32 of size 1x512]
+      (39): Parameter containing: [torch.float32 of size 1x512]
+      (40): Parameter containing: [torch.float32 of size 1x512]
+      (41): Parameter containing: [torch.float32 of size 1x512]
+      (42): Parameter containing: [torch.float32 of size 1x512]
+      (43): Parameter containing: [torch.float32 of size 1x512]
+      (44): Parameter containing: [torch.float32 of size 1x512]
+  )
+  (day_layer_dropout): Dropout(p=0.2, inplace=False)
+  (gru): GRU(7168, 768, num_layers=5, batch_first=True, dropout=0.4)
+  (out): Linear(in_features=768, out_features=41, bias=True)
+)
+2026-12-08 19:39:55,669: Model has 44,315,177 parameters
+2026-12-08 19:39:55,670: Model has 11,819,520 day-specific parameters | 26.67% of total parameters
+2026-12-08 19:39:57,875: Successfully initialized datasets
+2026-12-08 19:40:29,180: Train batch 99: loss: 298.65 grad norm: 666.88 time: 0.117
+2026-12-08 19:41:00,490: Train batch 199: loss: 42.78 grad norm: 93.58 time: 0.082
+2026-12-08 19:41:31,256: Train batch 299: loss: 45.00 grad norm: 19.58 time: 0.099
+2026-12-08 19:42:01,066: Train batch 399: loss: 41.56 grad norm: 61.14 time: 0.070
+2026-12-08 19:42:30,830: Train batch 499: loss: 47.32 grad norm: 77.32 time: 0.090
+2026-12-08 19:43:00,774: Train batch 599: loss: 34.97 grad norm: 27.58 time: 0.060
+2026-12-08 19:43:29,398: Train batch 699: loss: 39.08 grad norm: 39.02 time: 0.086
+2026-12-08 19:43:58,400: Train batch 799: loss: 30.51 grad norm: 35.62 time: 0.084
+2026-12-08 19:44:26,780: Train batch 899: loss: 31.68 grad norm: 33.78 time: 0.075
+2026-12-08 19:44:55,287: Train batch 999: loss: 35.35 grad norm: 45.51 time: 0.080
+2026-12-08 19:45:23,772: Train batch 1099: loss: 27.34 grad norm: 38.32 time: 0.085
+2026-12-08 19:45:53,696: Train batch 1199: loss: 28.56 grad norm: 36.14 time: 0.066
+2026-12-08 19:46:22,127: Train batch 1299: loss: 30.42 grad norm: 57.93 time: 0.092
+2026-12-08 19:46:49,402: Train batch 1399: loss: 32.78 grad norm: 54.75 time: 0.107
+2026-12-08 19:47:16,799: Train batch 1499: loss: 25.42 grad norm: 40.40 time: 0.060
+2026-12-08 19:47:44,157: Train batch 1599: loss: 26.71 grad norm: 46.19 time: 0.119
+2026-12-08 19:48:12,325: Train batch 1699: loss: 19.93 grad norm: 47.56 time: 0.083
+2026-12-08 19:48:40,943: Train batch 1799: loss: 21.29 grad norm: 41.20 time: 0.120
+2026-12-08 19:49:08,173: Train batch 1899: loss: 27.53 grad norm: 53.65 time: 0.097
+2026-12-08 19:49:36,754: Train batch 1999: loss: 18.94 grad norm: 37.96 time: 0.108
+2026-12-08 19:49:36,754: Running test after training batch: 1999
+2026-12-08 19:49:48,860: Val batch 1999: PER (avg): 0.3876 CTC Loss (avg): 39.9646 time: 12.106
+2026-12-08 19:49:48,860: t15.2023.08.13 val PER: 0.3680
+2026-12-08 19:49:48,861: t15.2023.08.18 val PER: 0.3529
+2026-12-08 19:49:48,861: t15.2023.08.20 val PER: 0.3296
+2026-12-08 19:49:48,861: t15.2023.08.25 val PER: 0.3117
+2026-12-08 19:49:48,861: t15.2023.08.27 val PER: 0.4180
+2026-12-08 19:49:48,861: t15.2023.09.01 val PER: 0.2906
+2026-12-08 19:49:48,861: t15.2023.09.03 val PER: 0.3705
+2026-12-08 19:49:48,861: t15.2023.09.24 val PER: 0.3398
+2026-12-08 19:49:48,861: t15.2023.09.29 val PER: 0.3669
+2026-12-08 19:49:48,861: t15.2023.10.01 val PER: 0.4161
+2026-12-08 19:49:48,861: t15.2023.10.06 val PER: 0.3391
+2026-12-08 19:49:48,861: t15.2023.10.08 val PER: 0.4520
+2026-12-08 19:49:48,861: t15.2023.10.13 val PER: 0.4600
+2026-12-08 19:49:48,861: t15.2023.10.15 val PER: 0.3955
+2026-12-08 19:49:48,861: t15.2023.10.20 val PER: 0.3725
+2026-12-08 19:49:48,861: t15.2023.10.22 val PER: 0.3463
+2026-12-08 19:49:48,861: t15.2023.11.03 val PER: 0.3853
+2026-12-08 19:49:48,861: t15.2023.11.04 val PER: 0.1843
+2026-12-08 19:49:48,862: t15.2023.11.17 val PER: 0.2691
+2026-12-08 19:49:48,862: t15.2023.11.19 val PER: 0.2435
+2026-12-08 19:49:48,862: t15.2023.11.26 val PER: 0.4457
+2026-12-08 19:49:48,862: t15.2023.12.03 val PER: 0.3824
+2026-12-08 19:49:48,862: t15.2023.12.08 val PER: 0.3795
+2026-12-08 19:49:48,862: t15.2023.12.10 val PER: 0.3272
+2026-12-08 19:49:48,862: t15.2023.12.17 val PER: 0.3711
+2026-12-08 19:49:48,862: t15.2023.12.29 val PER: 0.3926
+2026-12-08 19:49:48,862: t15.2024.02.25 val PER: 0.3104
+2026-12-08 19:49:48,862: t15.2024.03.08 val PER: 0.4225
+2026-12-08 19:49:48,862: t15.2024.03.15 val PER: 0.4221
+2026-12-08 19:49:48,862: t15.2024.03.17 val PER: 0.3919
+2026-12-08 19:49:48,862: t15.2024.05.10 val PER: 0.3938
+2026-12-08 19:49:48,862: t15.2024.06.14 val PER: 0.3833
+2026-12-08 19:49:48,862: t15.2024.07.19 val PER: 0.4687
+2026-12-08 19:49:48,862: t15.2024.07.21 val PER: 0.3524
+2026-12-08 19:49:48,862: t15.2024.07.28 val PER: 0.3654
+2026-12-08 19:49:48,863: t15.2025.01.10 val PER: 0.5193
+2026-12-08 19:49:48,863: t15.2025.01.12 val PER: 0.4026
+2026-12-08 19:49:48,863: t15.2025.03.14 val PER: 0.5355
+2026-12-08 19:49:48,863: t15.2025.03.16 val PER: 0.4398
+2026-12-08 19:49:48,863: t15.2025.03.30 val PER: 0.5057
+2026-12-08 19:49:48,863: t15.2025.04.13 val PER: 0.4351
+2026-12-08 19:49:48,863: New best test PER inf --> 0.3876
+2026-12-08 19:49:48,863: Checkpointing model
+2026-12-08 19:49:49,511: Saved model to checkpoint: studies/20240815_card/results/20261208_reader_train/runtime/checkpoint/best_checkpoint
+2026-12-08 19:49:49,524: Best avg val PER achieved: 0.38764
+2026-12-08 19:49:49,524: Total training time: 9.86 minutes
+=== [2026-12-08 19:49:50] Step 4 DONE ===
+
+##### 05_step5_score_own_run.log #####
+=== [2026-12-08 19:50:13] Step 5.1: infer.py on studies/20240815_card/results/20261208_reader_train/runtime ===
+checkpoint loaded | val_PER in ckpt: 0.3876352906227112
+[19:50:20] t15.2023.08.13 (day 1) done (35 trials, 2s)
+[19:50:23] t15.2023.08.18 (day 2) done (84 trials, 5s)
+[19:50:25] t15.2023.08.20 (day 3) done (132 trials, 8s)
+[19:50:27] t15.2023.08.25 (day 4) done (157 trials, 9s)
+[19:50:28] t15.2023.08.27 (day 5) done (182 trials, 10s)
+[19:50:30] t15.2023.09.01 (day 6) done (231 trials, 13s)
+[19:50:32] t15.2023.09.03 (day 7) done (265 trials, 14s)
+[19:50:34] t15.2023.09.24 (day 8) done (300 trials, 16s)
+[19:50:37] t15.2023.09.29 (day 9) done (348 trials, 19s)
+[19:50:39] t15.2023.10.01 (day 10) done (392 trials, 22s)
+[19:50:42] t15.2023.10.06 (day 11) done (428 trials, 24s)
+[19:50:43] t15.2023.10.08 (day 12) done (445 trials, 25s)
+[19:50:46] t15.2023.10.13 (day 13) done (489 trials, 28s)
+[19:50:49] t15.2023.10.15 (day 14) done (533 trials, 31s)
+[19:50:49] t15.2023.10.20 (day 15) done (542 trials, 31s)
+[19:50:51] t15.2023.10.22 (day 16) done (575 trials, 34s)
+[19:50:55] t15.2023.11.03 (day 17) done (625 trials, 37s)
+[19:50:56] t15.2023.11.04 (day 18) done (640 trials, 38s)
+[19:50:58] t15.2023.11.17 (day 19) done (665 trials, 40s)
+[19:50:59] t15.2023.11.19 (day 20) done (685 trials, 41s)
+[19:51:02] t15.2023.11.26 (day 21) done (729 trials, 44s)
+[19:51:05] t15.2023.12.03 (day 22) done (763 trials, 47s)
+[19:51:08] t15.2023.12.08 (day 23) done (813 trials, 50s)
+[19:51:10] t15.2023.12.10 (day 24) done (838 trials, 52s)
+[19:51:12] t15.2023.12.17 (day 25) done (868 trials, 54s)
+[19:51:15] t15.2023.12.29 (day 26) done (918 trials, 57s)
+[19:51:17] t15.2024.02.25 (day 27) done (941 trials, 59s)
+[19:51:18] t15.2024.03.08 (day 29) done (965 trials, 61s)
+[19:51:21] t15.2024.03.15 (day 30) done (1013 trials, 64s)
+[19:51:25] t15.2024.03.17 (day 31) done (1061 trials, 67s)
+[19:51:26] t15.2024.05.10 (day 34) done (1086 trials, 69s)
+[19:51:28] t15.2024.06.14 (day 35) done (1111 trials, 70s)
+[19:51:31] t15.2024.07.19 (day 36) done (1159 trials, 73s)
+[19:51:34] t15.2024.07.21 (day 37) done (1205 trials, 77s)
+[19:51:38] t15.2024.07.28 (day 38) done (1253 trials, 80s)
+[19:51:39] t15.2025.01.10 (day 39) done (1276 trials, 81s)
+[19:51:43] t15.2025.01.12 (day 40) done (1323 trials, 85s)
+[19:51:44] t15.2025.03.14 (day 41) done (1347 trials, 86s)
+[19:51:46] t15.2025.03.16 (day 42) done (1371 trials, 88s)
+[19:51:48] t15.2025.03.30 (day 43) done (1401 trials, 90s)
+[19:51:49] t15.2025.04.13 (day 44) done (1426 trials, 92s)
+saved studies/20240815_card/results/20261208_reader_train/runtime/t15_logits_fixed.hdf5 (1426 trials)
+=== [2026-12-08 19:51:50] Step 5.2: score_logits_per.py on studies/20240815_card/results/20261208_reader_train/runtime ===
+greedy PER (no language model): 0.38747
+  pooled over 41 sessions, 16038 edits / 41392 reference tokens
+  t15.2023.08.13   n= 35  PER  0.3659
+  t15.2023.08.18   n= 49  PER  0.3529
+  t15.2023.08.20   n= 48  PER  0.3304
+  t15.2023.08.25   n= 25  PER  0.3133
+  t15.2023.08.27   n= 25  PER  0.4212
+  t15.2023.09.01   n= 49  PER  0.2898
+  t15.2023.09.03   n= 34  PER  0.3705
+  t15.2023.09.24   n= 35  PER  0.3410
+  t15.2023.09.29   n= 48  PER  0.3676
+  t15.2023.10.01   n= 44  PER  0.4174
+  t15.2023.10.06   n= 36  PER  0.3380
+  t15.2023.10.08   n= 17  PER  0.4520
+  t15.2023.10.13   n= 44  PER  0.4616
+  t15.2023.10.15   n= 44  PER  0.3935
+  t15.2023.10.20   n=  9  PER  0.3725
+  t15.2023.10.22   n= 33  PER  0.3441
+  t15.2023.11.03   n= 50  PER  0.3840
+  t15.2023.11.04   n= 15  PER  0.1843
+  t15.2023.11.17   n= 25  PER  0.2675
+  t15.2023.11.19   n= 20  PER  0.2435
+  t15.2023.11.26   n= 44  PER  0.4442
+  t15.2023.12.03   n= 34  PER  0.3824
+  t15.2023.12.08   n= 50  PER  0.3795
+  t15.2023.12.10   n= 25  PER  0.3272
+  t15.2023.12.17   n= 30  PER  0.3742
+  t15.2023.12.29   n= 50  PER  0.3912
+  t15.2024.02.25   n= 23  PER  0.3104
+  t15.2024.03.08   n= 24  PER  0.4225
+  t15.2024.03.15   n= 48  PER  0.4221
+  t15.2024.03.17   n= 48  PER  0.3912
+  t15.2024.05.10   n= 25  PER  0.3938
+  t15.2024.06.14   n= 25  PER  0.3817
+  t15.2024.07.19   n= 48  PER  0.4674
+  t15.2024.07.21   n= 46  PER  0.3517
+  t15.2024.07.28   n= 48  PER  0.3654
+  t15.2025.01.10   n= 23  PER  0.5220
+  t15.2025.01.12   n= 47  PER  0.4011
+  t15.2025.03.14   n= 24  PER  0.5370
+  t15.2025.03.16   n= 24  PER  0.4398
+  t15.2025.03.30   n= 30  PER  0.5069
+  t15.2025.04.13   n= 25  PER  0.4337
+=== [2026-12-08 19:51:52] Step 5 DONE ===
+
+##### 06_step6_export_validate.log #####
+=== [2026-12-08 19:52:26] Step 6.1: export_sessions.py --session t15.2023.08.13 ===
+written   t15.2023.08.13: 383 trials, 381.1 MiB -> /root/autodl-tmp/communication-neuroprostheses-reproduction/studies/20240815_card/data/processed/t15/dryad_dncjsxm85_2023-08-13.h5
+=== [2026-12-08 19:52:49] Step 6.2: validate_session.py --source trials ===
+[PASS] studies/20240815_card/data/processed/t15/dryad_dncjsxm85_2023-08-13.h5
+    study=20240815_card dataset=dryad_dncjsxm85 participant=t15 session=t15.2023.08.13 trials=383
+    neural/input_features: channels=[512] in 383 trials
+    targets: phonemes (383), sentence (383), transcription (383)
+    source (348 trials): data/extracted/dryad_dncjsxm85/hdf5_data_final/t15.2023.08.13/data_train.hdf5
+    source (35 trials): data/extracted/dryad_dncjsxm85/hdf5_data_final/t15.2023.08.13/data_val.hdf5
+    source trace: 383/383 trials re-read and identical
+
+1 passed, 0 failed
+=== [2026-12-08 19:52:58] Step 6 DONE ===
