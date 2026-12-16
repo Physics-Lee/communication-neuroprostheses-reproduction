@@ -1,0 +1,15 @@
+{
+  "model": "facebook/opt-6.7b",
+  "dtype": "float16",
+  "n_trials": 417,
+  "n_days": 12,
+  "fixed_acs030_a055": {
+    "acs": 0.3,
+    "alpha": 0.55,
+    "total_edits": 1036,
+    "total_words": 2319,
+    "pooled_wer": 44.6744,
+    "equal_day_wer_mean": 46.75,
+    "equal_day_wer_sd": 15.5454
+  }
+}
