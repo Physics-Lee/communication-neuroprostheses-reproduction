@@ -33,10 +33,18 @@ card24_t15,2023-10-15,148,148,31,953,148,953,words,1692.640000000,"t15_copyTask.
 card24_t15,2023-10-20,50,50,3,302,50,302,words,574.800000000,"t15_copyTask.pkl, post-implant day 95",0.993377,31.524008
 card24_t15,2024-02-25,146,146,31,1001,146,1001,words,1758.000000000,"t15_copyTask.pkl, post-implant day 223",3.096903,34.163823
 card24_t15,2024-03-17,146,146,20,1097,146,1097,words,2372.080000000,"t15_copyTask.pkl, post-implant day 244",1.823154,27.747799
-kunz25_t12,2023-11-28,100,100,93,407,,,,,sentenceData.zip/sentenceData/t12.2023.11.28_imagined_50words_eval.mat,22.850123,
-kunz25_t15,2024-12-15,15,15,26,98,,,,,sentenceData.zip/sentenceData/t15.2024.12.15_imagined_125kwords_eval.mat,26.530612,
-kunz25_t15,2025-01-05,40,40,151,251,,,,,sentenceData.zip/sentenceData/t15.2025.01.05_imagined_125kwords_eval.mat,60.159363,
-kunz25_t16,2024-12-18,35,35,95,214,,,,,sentenceData.zip/sentenceData/t16.2024.12.18_imagined_125kwords_eval.mat,44.392523,
+wairagkar25_t15,2024-01-05,2,,,,2,16,words,45.690000000,Dryad_T15_all/t15_day172/t15_day172_neural_data.mat (random_test_idx),,21.011162
+wairagkar25_t15,2024-01-07,15,,,,15,103,words,272.850000000,Dryad_T15_all/t15_day174/t15_day174_neural_data.mat (random_test_idx),,22.649808
+wairagkar25_t15,2024-01-12,22,,,,22,151,words,388.640000000,Dryad_T15_all/t15_day179/t15_day179_neural_data.mat (random_test_idx),,23.312063
+wairagkar25_t15,2024-01-14,2,,,,2,17,words,46.170000000,Dryad_T15_all/t15_day181/t15_day181_neural_data.mat (random_test_idx),,22.092268
+wairagkar25_t15,2024-01-19,10,,,,10,58,words,137.340000000,Dryad_T15_all/t15_day186/t15_day186_neural_data.mat (random_test_idx),,25.338576
+wairagkar25_t15,2024-01-21,16,,,,16,93,words,213.340000000,Dryad_T15_all/t15_day188/t15_day188_neural_data.mat (random_test_idx),,26.155433
+wairagkar25_t15,2024-01-26,10,,,,10,62,words,154.120000000,Dryad_T15_all/t15_day193/t15_day193_neural_data.mat (random_test_idx),,24.137036
+wairagkar25_t15,2024-01-28,13,,,,13,86,words,176.160000000,Dryad_T15_all/t15_day195/t15_day195_neural_data.mat (random_test_idx),,29.291553
+kunz25_t12,2023-11-28,100,100,93,407,100,407,words,896.960000000,sentenceData.zip/sentenceData/t12.2023.11.28_imagined_50words_eval.mat,22.850123,27.225294
+kunz25_t15,2024-12-15,15,15,26,98,15,98,words,247.390000000,sentenceData.zip/sentenceData/t15.2024.12.15_imagined_125kwords_eval.mat,26.530612,23.768139
+kunz25_t15,2025-01-05,40,40,151,251,40,251,words,1111.290000000,sentenceData.zip/sentenceData/t15.2025.01.05_imagined_125kwords_eval.mat,60.159363,13.551818
+kunz25_t16,2024-12-18,35,35,95,214,35,214,words,506.300000000,sentenceData.zip/sentenceData/t16.2024.12.18_imagined_125kwords_eval.mat,44.392523,25.360458
 jude26a_t17,2024-06-03,20,20,10,85,20,384,characters,1003.814000000,"Data.zip/t17/t17.2024.06.03, Fig. 3 blocks",11.764706,4.590492
 jude26a_t17,2024-06-04,55,55,26,260,55,1311,characters,3737.842000000,"Data.zip/t17/t17.2024.06.04, Fig. 3 blocks",10.000000,4.208846
 jude26a_t17,2024-06-05,31,29,13,124,29,560,characters,1637.942000000,"Data.zip/t17/t17.2024.06.05, Fig. 3 blocks",10.483871,4.102709

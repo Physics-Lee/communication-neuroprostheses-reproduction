@@ -505,10 +505,24 @@
       "openness_code": 2,
       "wer_mean": 43.75,
       "wer_sd": null,
-      "speed_wpm_mean": null,
-      "speed_wpm_sd": null,
+      "daily_series": "wairagkar25_t15",
+      "released_days": 37,
       "wer_caliber": "listener median*\n90 trials",
-      "speed_caliber": "n/r"
+      "wer_dates": [],
+      "speed_wpm_mean": 24.24848721241382,
+      "speed_wpm_sd": 2.6412089441233513,
+      "speed_wpm_dates": [
+        "2024-01-05",
+        "2024-01-07",
+        "2024-01-12",
+        "2024-01-14",
+        "2024-01-19",
+        "2024-01-21",
+        "2024-01-26",
+        "2024-01-28"
+      ],
+      "speed_count_unit": "words",
+      "speed_caliber": "mean±SD\n8 of 37 d"
     },
     {
       "label": "Kunz et al., 2025 (T12)",
@@ -522,12 +536,14 @@
       "wer_dates": [
         "2023-11-28"
       ],
-      "speed_wpm_mean": null,
+      "speed_wpm_mean": 27.22529432750624,
       "speed_wpm_sd": null,
-      "speed_wpm_dates": [],
-      "speed_count_unit": null,
+      "speed_wpm_dates": [
+        "2023-11-28"
+      ],
+      "speed_count_unit": "words",
       "wer_caliber": "single day\n1 of 1 d",
-      "speed_caliber": "n/r"
+      "speed_caliber": "single day\n1 of 1 d"
     },
     {
       "label": "Kunz et al., 2025 (T15)",
@@ -542,12 +558,15 @@
         "2024-12-15",
         "2025-01-05"
       ],
-      "speed_wpm_mean": null,
-      "speed_wpm_sd": null,
-      "speed_wpm_dates": [],
-      "speed_count_unit": null,
+      "speed_wpm_mean": 18.659978766176238,
+      "speed_wpm_sd": 7.224030011885761,
+      "speed_wpm_dates": [
+        "2024-12-15",
+        "2025-01-05"
+      ],
+      "speed_count_unit": "words",
       "wer_caliber": "mean±SD\n2 of 3 d",
-      "speed_caliber": "n/r"
+      "speed_caliber": "mean±SD\n2 of 3 d"
     },
     {
       "label": "Kunz et al., 2025 (T16)",
@@ -561,12 +580,14 @@
       "wer_dates": [
         "2024-12-18"
       ],
-      "speed_wpm_mean": null,
+      "speed_wpm_mean": 25.360458226348015,
       "speed_wpm_sd": null,
-      "speed_wpm_dates": [],
-      "speed_count_unit": null,
+      "speed_wpm_dates": [
+        "2024-12-18"
+      ],
+      "speed_count_unit": "words",
       "wer_caliber": "single day\n1 of 2 d",
-      "speed_caliber": "n/r"
+      "speed_caliber": "single day\n1 of 2 d"
     },
     {
       "label": "Jude et al., 2026a (T17)",
@@ -710,28 +731,28 @@
       "label": "Kunz et al., 2025 (T12)",
       "metric": "per",
       "ours": 61.4,
-      "ours_sd": 0.0,
-      "paper": 24.0,
-      "paper_sd": 0.0,
-      "note": "50-w sess."
+      "ours_sd": null,
+      "paper": null,
+      "paper_sd": null,
+      "note": "50-w sess. (single day); paper reports WER only (PER n/r)"
     },
     {
       "label": "Kunz et al., 2025 (T15)",
       "metric": "per",
       "ours": 59.7,
       "ours_sd": 8.38,
-      "paper": 54.0,
-      "paper_sd": 33.15,
-      "note": "3-sess. subset"
+      "paper": null,
+      "paper_sd": null,
+      "note": "3-sess. subset (50w 51.5%, 125k 54.4%/67.2%); paper reports WER only (PER n/r)"
     },
     {
       "label": "Kunz et al., 2025 (T16)",
       "metric": "per",
       "ours": 61.5,
       "ours_sd": 12.13,
-      "paper": 52.0,
-      "paper_sd": 0.0,
-      "note": "2-sess. subset"
+      "paper": null,
+      "paper_sd": null,
+      "note": "2-sess. subset (50w 52.2%, 125k 69.4%); paper reports WER only (PER n/r)"
     },
     {
       "label": "Jude et al., 2026a (T17)",
@@ -1223,26 +1244,26 @@
     {
       "category": "Willett et al., 2021 (T5)",
       "official_gb": 56.0,
-      "ours_gb": 26.9,
-      "note": "mmap + lazy FST"
+      "ours_gb": 3.02,
+      "note": "unified 3GB KenLM5"
     },
     {
       "category": "Willett et al., 2023 (T12)",
       "official_gb": 300.0,
-      "ours_gb": 19.6,
-      "note": "mmap + .idx"
+      "ours_gb": 3.02,
+      "note": "unified 3GB KenLM5"
     },
     {
       "category": "Fan et al., 2023 (T5)",
       "official_gb": 40.0,
-      "ours_gb": 18.4,
-      "note": "TF GC fix"
+      "ours_gb": 3.01,
+      "note": "unified 3GB KenLM5"
     },
     {
       "category": "Card et al., 2024 (T15)",
       "official_gb": 300.0,
-      "ours_gb": 19.6,
-      "note": "mmap + .idx"
+      "ours_gb": 3.06,
+      "note": "unified 3GB KenLM5"
     },
     {
       "category": "Wairagkar et al., 2025 (T15)",
@@ -1253,28 +1274,28 @@
     {
       "category": "Kunz et al., 2025 (T12/15/16)",
       "official_gb": 300.0,
-      "ours_gb": 19.6,
-      "note": "mmap + .idx"
+      "ours_gb": 2.97,
+      "note": "unified 3GB KenLM5"
     },
     {
       "category": "Jude et al., 2026a (T17/T18)",
       "official_gb": 64.0,
-      "ours_gb": 22.5,
-      "note": "drop unpruned FST"
+      "ours_gb": 3.02,
+      "note": "unified 3GB KenLM5"
     },
     {
       "category": "Jude et al., 2026b (T17)",
       "official_gb": 300.0,
-      "ours_gb": 19.6,
-      "note": "mmap + .idx"
+      "ours_gb": 3.0,
+      "note": "unified 3GB KenLM5"
     }
   ],
   "panel_h_gpu_vram_walls": [
     {
       "category": "Willett et al., 2021 (T5)",
       "official_gb": 44.0,
-      "ours_gb": 4.0,
-      "note": "RNN + GPT-2"
+      "ours_gb": 13.1,
+      "note": "RNN + OPT-6.7B"
     },
     {
       "category": "Willett et al., 2023 (T12)",
@@ -1285,8 +1306,8 @@
     {
       "category": "Fan et al., 2023 (T5)",
       "official_gb": 40.0,
-      "ours_gb": 4.0,
-      "note": "seed + CORP"
+      "ours_gb": 13.0,
+      "note": "CORP + OPT-6.7B"
     },
     {
       "category": "Card et al., 2024 (T15)",
@@ -1309,8 +1330,8 @@
     {
       "category": "Jude et al., 2026a (T17/T18)",
       "official_gb": 24.0,
-      "ours_gb": 11.5,
-      "note": "BF16 port"
+      "ours_gb": 12.9,
+      "note": "BF16 + OPT-6.7B"
     },
     {
       "category": "Jude et al., 2026b (T17)",

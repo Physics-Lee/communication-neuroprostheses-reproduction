@@ -1302,13 +1302,6 @@ def render_figure2(yaml_path=None, session_json_path=None, out_stem="communicati
              fontsize=6.0, color="#555555", linespacing="normal")
 
     # (d) Communication speed
-    # 2026-11-06 n/r round (user: "I think we had better add the kunz25
-    # and wairagkar25 back to fig2d. leave them as n/r"): the panel
-    # returns to the full 11-slot panel-(c) order (the one-to-one rule);
-    # the four speed-None rows (Wairagkar et al., 2025; Kunz et al., 2025
-    # T12/T15/T16) draw as explicit gray "n/r" slots at the axis base --
-    # panel (f)'s Wairagkar convention -- instead of leaving the axis,
-    # and the title's name list collapses to the abbreviation key.
     # 2026-11-10 semilogy + handwriting WPM round (user: "把fig2d的速度改成
     # semilogy。再去找一下正常人handwriting wpm（要靠谱文章）。记得把html也更新。"):
     # panel (d) switches to a logarithmic y-axis (1.5–420 wpm, 1-2-5 log
@@ -1334,13 +1327,13 @@ def render_figure2(yaml_path=None, session_json_path=None, out_stem="communicati
             ax3.errorbar(x, spd, yerr=spdsd, color="#333333", capsize=2.0,
                          elinewidth=1.0, capthick=1.0, zorder=4)
         note = f"{spd:.1f}\u00b1{spdsd:.1f}" if spdsd is not None else f"{spd:.1f}"
+        label_box = dict(facecolor="white", edgecolor="none", pad=0.25)
         ax3.text(x, top * 1.07, note, ha="center", va="bottom",
-                 fontsize=6.8)
+                 fontsize=6.8, bbox=label_box)
         ax3.text(x, top * 1.32,
                  f"vocab {vocab}\n{s_cal}",
                  ha="center", va="bottom", fontsize=4.6, color="#555555",
-                 linespacing="normal")
-    LX = 3.92
+                 linespacing="normal", bbox=label_box)
     d_badges = []
     for spd_v, spd_lab, above in (
             (160, "160 wpm natural conversation (Card et al., 2024)", True),
@@ -1350,8 +1343,12 @@ def render_figure2(yaml_path=None, session_json_path=None, out_stem="communicati
             (10, "5\u201310 wpm eye typing (Hamid & Kristensson, 2024)", True),
             (8, "8 wpm point-and-click BCI (Willett et al., 2021)", False)):
         ax3.axhline(spd_v, color=C_NORM, linewidth=0.9, linestyle=(0, (4, 2)))
-        yv = spd_v * 1.04 if above else spd_v / 1.05
-        _t_d = ax3.text(LX, yv, spd_lab, ha="left",
+        # Keep the three midrange labels together above the bars. The
+        # dashed lines remain at the exact reference rates.
+        yv = {25.1: 68, 36.2: 87, 51.6: 112}.get(
+            spd_v, spd_v * 1.04 if above else spd_v / 1.05)
+
+        _t_d = ax3.text(1.8 if spd_v <= 10 else 3.92, yv, spd_lab, ha="left",
                         va="bottom" if above else "top",
                         fontsize=5.6, color="#666666", zorder=3,
                         bbox=dict(boxstyle="round,pad=0.12", fc="white",
@@ -1373,11 +1370,8 @@ def render_figure2(yaml_path=None, session_json_path=None, out_stem="communicati
         fontsize=6.4, rotation=75, ha="right", rotation_mode="anchor")
     ax3.set_xlim(-0.75, len(rows_cd) - 0.25)
     ax3.set_ylabel("words per minute")
-    # second line carries the n/r key (the 2026-10-29 name list retired
-    # with the n/r slots); two lines keep row 2's title tops level with
-    # (c)'s 2-line title and (b)'s padded 1-line title
     ax3.set_title("(d) Communication speed (online)\n"
-                  "n/r: speed unavailable",
+                  "Reference words per trial minute",
                   fontsize=9.8, fontweight="bold")
     ax3.text(0.98, 0.985, DAILY_SPEED_NOTE,
              transform=ax3.transAxes, ha="right", va="top",
@@ -1402,31 +1396,43 @@ def render_figure2(yaml_path=None, session_json_path=None, out_stem="communicati
     ax_h.bar(x_h - w / 2, [p["ours"] for p in per], w,
              label="our reproduction (16 GB home PC)",
              color=fc_ours, edgecolor=C_SPEECH_I, linewidth=0.8)
-    ax_h.bar(x_h + w / 2, [p["paper"] for p in per], w,
-             label="paper / benchmark anchor",
-             color=fc_ref, edgecolor=c_ref, linewidth=0.8)
+    # 2026-12-16 n/r round (CI red since 1b35e1c set the Kunz 2025 paper
+    # anchors to null -- the paper reports WER only): anchor bars whose
+    # paper value is null drop out of the vector call and their slots draw
+    # the gray "n/r" convention from panels (d)/(f) instead.
+    anchor_x = [x_h[i] + w / 2 for i, p in enumerate(per)
+                if p["paper"] is not None]
+    anchor_v = [p["paper"] for p in per if p["paper"] is not None]
+    if anchor_x:
+        ax_h.bar(anchor_x, anchor_v, w,
+                 label="paper / benchmark anchor",
+                 color=fc_ref, edgecolor=c_ref, linewidth=0.8)
     for i, p in enumerate(per):
         xe = x_h[i]
         o_val, o_sd = p["ours"], p.get("ours_sd")
         p_val, p_sd = p["paper"], p.get("paper_sd")
         top_o = o_val + o_sd if o_sd is not None else o_val
-        top_p = p_val + p_sd if p_sd is not None else p_val
         if o_sd is not None:
             ax_h.errorbar(xe - w / 2, o_val,
                           yerr=[[min(o_val, o_sd)], [o_sd]],
                           color="#333333", capsize=1.8,
                           elinewidth=0.9, capthick=0.9, zorder=4)
-        if p_sd is not None:
+        if p_val is not None and p_sd is not None:
             ax_h.errorbar(xe + w / 2, p_val,
                           yerr=[[min(p_val, p_sd)], [p_sd]],
                           color="#333333", capsize=1.8,
                           elinewidth=0.9, capthick=0.9, zorder=4)
         o_txt = f"{o_val:.1f}\u00b1{o_sd:.1f}" if o_sd is not None else f"{o_val:.1f}"
-        p_txt = f"{p_val:.1f}\u00b1{p_sd:.1f}" if p_sd is not None else f"{p_val:.1f}"
         ax_h.text(xe - w / 2 - 0.08, top_o + 1.1, o_txt,
                   ha="center", va="bottom", fontsize=5.0)
-        ax_h.text(xe + w / 2 + 0.08, top_p + 1.1, p_txt,
-                  ha="center", va="bottom", fontsize=5.0)
+        if p_val is None:
+            ax_h.text(xe + w / 2, 2.0, "n/r", ha="center", va="bottom",
+                      fontsize=5.0, color="#777777")
+        else:
+            top_p = p_val + p_sd if p_sd is not None else p_val
+            p_txt = f"{p_val:.1f}\u00b1{p_sd:.1f}" if p_sd is not None else f"{p_val:.1f}"
+            ax_h.text(xe + w / 2 + 0.08, top_p + 1.1, p_txt,
+                      ha="center", va="bottom", fontsize=5.0)
     ax_h.set_xticks(x_h)
     ax_h.set_xticklabels([p["label"] for p in per], fontsize=6.0, rotation=75,
                          ha="right", rotation_mode="anchor")
@@ -1767,6 +1773,7 @@ def render_figure2(yaml_path=None, session_json_path=None, out_stem="communicati
         export_interactive_html(
             out_html=out_stem + ".html",
             f2_svg_tuple=f2_svg_tuple,
+            rows_cd=rows_cd,
             verify_overlaps=verify_overlaps,
         )
     return len(rows_b), len(per)
@@ -2215,12 +2222,11 @@ def _build_fig2_full_svg(
         [2, 5, 10, 20, 50, 100, 200],
         ["2", "5", "10", "20", "50", "100", "200"],
         "words per minute",
-        "(d) Communication speed (online)\nn/r: speed unavailable",
+        "(d) Communication speed (online)\nReference words per trial minute",
         title_fs=9.8,
         minor_yticks=[3, 4, 6, 7, 8, 9, 30, 40, 60, 70, 80, 90, 300, 400],
     )
     s.append(ch_d)
-    LX = 3.92
     for spd_v in (160, 51.6, 36.2, 25.1, 10, 8):
         _, sy_l = d2svg(ax3, 0, spd_v)
         s.append(f'<line x1="{d_x0:.1f}" y1="{sy_l:.1f}" x2="{d_x1:.1f}" y2="{sy_l:.1f}" '
@@ -2229,7 +2235,7 @@ def _build_fig2_full_svg(
         bp = t_obj.get_bbox_patch().get_window_extent(renderer)
         s.append(f'<rect x="{SX(bp.x0):.1f}" y="{SY(bp.y1):.1f}" width="{bp.width * 0.5:.1f}" '
                  f'height="{bp.height * 0.5:.1f}" rx="2.5" fill="#ffffff" fill-opacity="0.88"/>')
-        tx, ty = d2svg(ax3, LX, ly_d)
+        tx, ty = d2svg(ax3, t_obj.get_position()[0], ly_d)
         s.append(multiline_svg(tx, ty, spd_lab, 5.6, "#666666", anchor="start",
                                va="bottom" if above else "top"))
     s.append(multiline_svg(
@@ -2386,40 +2392,54 @@ def _build_fig2_full_svg(
         o_val, o_sd = p["ours"], p.get("ours_sd")
         p_val, p_sd = p["paper"], p.get("paper_sd")
         top_o = o_val + o_sd if o_sd is not None else o_val
-        top_p = p_val + p_sd if p_sd is not None else p_val
         o_txt = f"{o_val:.1f}\u00b1{o_sd:.1f}" if o_sd is not None else f"{o_val:.1f}"
-        p_txt = f"{p_val:.1f}\u00b1{p_sd:.1f}" if p_sd is not None else f"{p_val:.1f}"
+        # 2026-12-16 n/r round: null paper anchors (Kunz 2025, WER-only
+        # paper) render the gray n/r slot instead of an anchor bar,
+        # mirroring the matplotlib panel above and panels (d)/(f).
+        if p_val is None:
+            p_txt = "n/r"
+        elif p_sd is not None:
+            p_txt = f"{p_val:.1f}\u00b1{p_sd:.1f}"
+        else:
+            p_txt = f"{p_val:.1f}"
+        p_disp = f"{p_txt}%" if p_val is not None else p_txt
         bx0_l, by0_l = d2svg(ax_h, xe - w, o_val)
         bx1_l, by1_l = d2svg(ax_h, xe, 0)
-        bx0_r, by0_r = d2svg(ax_h, xe, p_val)
+        bx0_r, by0_r = d2svg(ax_h, xe, p_val if p_val is not None else 0)
         bx1_r, _ = d2svg(ax_h, xe + w, 0)
         cx_slot = 0.5 * (bx1_l + bx0_r)
         cx_l = 0.5 * (bx0_l + bx1_l)
         cx_r = 0.5 * (bx0_r + bx1_r)
         lbl_clean = p["label"].replace("\n", " ")
         s.append(f'<g class="f2-slot" data-id="{sid}" data-panel="e">')
-        s.append(f'<title>{esc(lbl_clean)} \u2014 Acoustic/synthesis: Ours {esc(o_txt)}% vs. Paper {esc(p_txt)}% (click to inspect study)</title>')
+        s.append(f'<title>{esc(lbl_clean)} \u2014 Acoustic/synthesis: Ours {esc(o_txt)}% vs. Paper {esc(p_disp)} (click to inspect study)</title>')
         s.append(f'<rect class="f2-hit" fill="none" pointer-events="all" x="{bx0_l - 3:.1f}" y="{e_y0:.1f}" width="{bx1_r - bx0_l + 6:.1f}" height="{e_y1 - e_y0 + 115:.1f}"/>')
         s.append(f'<rect class="f2-bar" x="{bx0_l:.1f}" y="{by0_l:.1f}" width="{bx1_l - bx0_l:.1f}" height="{by1_l - by0_l:.1f}" '
                  f'fill="{C_SPEECH_I}" fill-opacity="0.35" stroke="{C_SPEECH_I}" stroke-width="{SW(0.8)}"/>')
-        s.append(f'<rect class="f2-bar" x="{bx0_r:.1f}" y="{by0_r:.1f}" width="{bx1_r - bx0_r:.1f}" height="{by1_l - by0_r:.1f}" '
-                 f'fill="{OPEN_C[2]}" fill-opacity="0.35" stroke="{OPEN_C[2]}" stroke-width="{SW(0.8)}"/>')
+        if p_val is not None:
+            s.append(f'<rect class="f2-bar" x="{bx0_r:.1f}" y="{by0_r:.1f}" width="{bx1_r - bx0_r:.1f}" height="{by1_l - by0_r:.1f}" '
+                     f'fill="{OPEN_C[2]}" fill-opacity="0.35" stroke="{OPEN_C[2]}" stroke-width="{SW(0.8)}"/>')
         if o_sd is not None:
             _, ey_hi = d2svg(ax_h, xe - w / 2, o_val + o_sd)
             _, ey_lo = d2svg(ax_h, xe - w / 2, max(0.0, o_val - o_sd))
             s.append(f'<line x1="{cx_l:.1f}" y1="{ey_hi:.1f}" x2="{cx_l:.1f}" y2="{ey_lo:.1f}" stroke="#333333" stroke-width="{SW(0.9)}"/>')
             s.append(f'<line x1="{cx_l - 2.3:.1f}" y1="{ey_hi:.1f}" x2="{cx_l + 2.3:.1f}" y2="{ey_hi:.1f}" stroke="#333333" stroke-width="{SW(0.9)}"/>')
             s.append(f'<line x1="{cx_l - 2.3:.1f}" y1="{ey_lo:.1f}" x2="{cx_l + 2.3:.1f}" y2="{ey_lo:.1f}" stroke="#333333" stroke-width="{SW(0.9)}"/>')
-        if p_sd is not None:
+        if p_val is not None and p_sd is not None:
             _, ey_hi = d2svg(ax_h, xe + w / 2, p_val + p_sd)
             _, ey_lo = d2svg(ax_h, xe + w / 2, max(0.0, p_val - p_sd))
             s.append(f'<line x1="{cx_r:.1f}" y1="{ey_hi:.1f}" x2="{cx_r:.1f}" y2="{ey_lo:.1f}" stroke="#333333" stroke-width="{SW(0.9)}"/>')
             s.append(f'<line x1="{cx_r - 2.3:.1f}" y1="{ey_hi:.1f}" x2="{cx_r + 2.3:.1f}" y2="{ey_hi:.1f}" stroke="#333333" stroke-width="{SW(0.9)}"/>')
             s.append(f'<line x1="{cx_r - 2.3:.1f}" y1="{ey_lo:.1f}" x2="{cx_r + 2.3:.1f}" y2="{ey_lo:.1f}" stroke="#333333" stroke-width="{SW(0.9)}"/>')
         tx_o, ty_o = d2svg(ax_h, xe - w / 2 - 0.08, top_o + 1.1)
-        tx_p, ty_p = d2svg(ax_h, xe + w / 2 + 0.08, top_p + 1.1)
         s.append(multiline_svg(tx_o, ty_o, o_txt, 5.0, "#1f2937", anchor="middle", va="bottom", cls="f2-val"))
-        s.append(multiline_svg(tx_p, ty_p, p_txt, 5.0, "#1f2937", anchor="middle", va="bottom", cls="f2-val"))
+        if p_val is None:
+            tx_p, ty_p = d2svg(ax_h, xe + w / 2, 2.0)
+            s.append(multiline_svg(tx_p, ty_p, "n/r", 5.0, "#777777", anchor="middle", va="bottom", cls="f2-val"))
+        else:
+            top_p = p_val + p_sd if p_sd is not None else p_val
+            tx_p, ty_p = d2svg(ax_h, xe + w / 2 + 0.08, top_p + 1.1)
+            s.append(multiline_svg(tx_p, ty_p, p_txt, 5.0, "#1f2937", anchor="middle", va="bottom", cls="f2-val"))
         s.append(f'<line x1="{cx_slot:.1f}" y1="{e_y1:.1f}" x2="{cx_slot:.1f}" y2="{e_y1 + 3.5:.1f}" stroke="#1f2937" stroke-width="{SW(0.8)}"/>')
         s.append(rot_xtick_svg(cx_slot, e_y1 + 6.0, p["label"], 6.0))
         s.append("</g>")
@@ -3483,6 +3503,7 @@ document.documentElement.classList.add('js');</script>
 
   /* ---------- Figure 2 interactive SVG classes ---------- */
   .f2-slot { cursor: pointer; transition: opacity .15s ease; }
+  .f2-slot[data-panel="d"] text { paint-order: stroke; stroke: white; stroke-width: 1.5px; }
   .f2-slot .f2-hit { fill: transparent; }
   .f2-slot .f2-bar { transition: stroke-width .12s ease, fill-opacity .12s ease; }
   .f2-slot:hover .f2-bar, .f2-slot.hovered .f2-bar, .f2-slot.selected .f2-bar {
@@ -3757,17 +3778,17 @@ document.documentElement.classList.add('js');</script>
         </tr>
       </thead>
       <tbody>
-        <tr class="repro-row" data-id="willett2021"><td>Willett et al., 2021 [9]</td><td>T5</td><td>1,000</td><td>95</td><td>10</td><td>5</td><td>15.4±2.2</td><td>23.9±8.4</td><td>6.57±3.55</td><td>163</td><td>33</td></tr>
-        <tr class="repro-row" data-id="willett2023"><td>Willett et al., 2023 [4]</td><td>T12</td><td>9,680</td><td>275</td><td>24</td><td>5</td><td>65.3±0.9</td><td>23.8±1.8</td><td>19.46±3.82</td><td>400</td><td>200</td></tr>
-        <tr class="repro-row" data-id="fan2023"><td>Fan et al., 2023 [10]</td><td>T5</td><td>1,315</td><td>105</td><td>21</td><td>10</td><td>14.6±2.2</td><td>4.0±1.2</td><td>—</td><td>377</td><td>—</td></tr>
-        <tr class="repro-row" data-id="card2024"><td>Card et al., 2024 [1]</td><td>T15</td><td>9,498</td><td>265</td><td>45</td><td>14</td><td>32.5±2.7</td><td>4.9±3.3</td><td>6.45±6.20</td><td>1,628</td><td>514</td></tr>
-        <tr class="repro-row" data-id="wairagkar2025"><td>Wairagkar et al., 2025 [6]</td><td>T15</td><td>8,489</td><td>—</td><td>37</td><td>8</td><td>—</td><td>43.8</td><td>—</td><td>90</td><td>—</td></tr>
-        <tr class="repro-row" data-id="kunz2025"><td>Kunz et al., 2025 [12]</td><td>T12</td><td>500</td><td>12</td><td>1</td><td>1</td><td>—</td><td>22.9</td><td>94.35</td><td>100</td><td>100</td></tr>
-        <tr class="repro-row" data-id="kunz2025"><td>Kunz et al., 2025 [12]</td><td>T15</td><td>720</td><td>18</td><td>3</td><td>2</td><td>—</td><td>43.3±23.8</td><td>91.65±1.71</td><td>55</td><td>55</td></tr>
-        <tr class="repro-row" data-id="kunz2025"><td>Kunz et al., 2025 [12]</td><td>T16</td><td>450</td><td>14</td><td>2</td><td>1</td><td>—</td><td>44.4</td><td>105.61</td><td>35</td><td>35</td></tr>
-        <tr class="repro-row" data-id="jude2026a"><td>Jude et al., 2026a [8]</td><td>T17</td><td>668</td><td>47</td><td>8</td><td>6</td><td>6.8±1.8</td><td>10.5±3.1</td><td>11.28±6.67</td><td>161</td><td>104</td></tr>
-        <tr class="repro-row" data-id="jude2026a"><td>Jude et al., 2026a [8]</td><td>T18</td><td>1,035</td><td>89</td><td>8</td><td>7</td><td>14.0±4.5</td><td>3.5±0.6</td><td>7.61±2.69</td><td>580</td><td>140</td></tr>
-        <tr class="repro-row" data-id="jude2026b"><td>Jude et al., 2026b [7]</td><td>T17</td><td>3,674</td><td>96</td><td>13</td><td>4</td><td>34.1±7.7</td><td>66.5±18.1</td><td>46.08±22.30</td><td>469</td><td>131</td></tr>
+        <tr class="repro-row" data-id="willett2021"><td>Willett et al., 2021 [9]</td><td>T5</td><td>1,000</td><td>95</td><td>10</td><td>5</td><td>__SPEED_willett21_t5__</td><td>23.9±8.4</td><td>6.57±3.55</td><td>163</td><td>33</td></tr>
+        <tr class="repro-row" data-id="willett2023"><td>Willett et al., 2023 [4]</td><td>T12</td><td>9,680</td><td>275</td><td>24</td><td>5</td><td>__SPEED_willett23_t12__</td><td>23.8±1.8</td><td>19.46±3.82</td><td>400</td><td>200</td></tr>
+        <tr class="repro-row" data-id="fan2023"><td>Fan et al., 2023 [10]</td><td>T5</td><td>1,315</td><td>105</td><td>21</td><td>10</td><td>__SPEED_fan23_t5__</td><td>4.0±1.2</td><td>—</td><td>377</td><td>—</td></tr>
+        <tr class="repro-row" data-id="card2024"><td>Card et al., 2024 [1]</td><td>T15</td><td>9,498</td><td>265</td><td>45</td><td>14</td><td>__SPEED_card24_t15__</td><td>4.9±3.3</td><td>6.45±6.20</td><td>1,628</td><td>514</td></tr>
+        <tr class="repro-row" data-id="wairagkar2025"><td>Wairagkar et al., 2025 [6]</td><td>T15</td><td>8,489</td><td>—</td><td>37</td><td>8</td><td>__SPEED_wairagkar25_t15__</td><td>43.8</td><td>—</td><td>90</td><td>—</td></tr>
+        <tr class="repro-row" data-id="kunz2025"><td>Kunz et al., 2025 [12]</td><td>T12</td><td>500</td><td>12</td><td>1</td><td>1</td><td>__SPEED_kunz25_t12__</td><td>22.9</td><td>94.35</td><td>100</td><td>100</td></tr>
+        <tr class="repro-row" data-id="kunz2025"><td>Kunz et al., 2025 [12]</td><td>T15</td><td>720</td><td>18</td><td>3</td><td>2</td><td>__SPEED_kunz25_t15__</td><td>43.3±23.8</td><td>91.65±1.71</td><td>55</td><td>55</td></tr>
+        <tr class="repro-row" data-id="kunz2025"><td>Kunz et al., 2025 [12]</td><td>T16</td><td>450</td><td>14</td><td>2</td><td>1</td><td>__SPEED_kunz25_t16__</td><td>44.4</td><td>105.61</td><td>35</td><td>35</td></tr>
+        <tr class="repro-row" data-id="jude2026a"><td>Jude et al., 2026a [8]</td><td>T17</td><td>668</td><td>47</td><td>8</td><td>6</td><td>__SPEED_jude26a_t17__</td><td>10.5±3.1</td><td>11.28±6.67</td><td>161</td><td>104</td></tr>
+        <tr class="repro-row" data-id="jude2026a"><td>Jude et al., 2026a [8]</td><td>T18</td><td>1,035</td><td>89</td><td>8</td><td>7</td><td>__SPEED_jude26a_t18__</td><td>3.5±0.6</td><td>7.61±2.69</td><td>580</td><td>140</td></tr>
+        <tr class="repro-row" data-id="jude2026b"><td>Jude et al., 2026b [7]</td><td>T17</td><td>3,674</td><td>96</td><td>13</td><td>4</td><td>__SPEED_jude26b_t17__</td><td>66.5±18.1</td><td>46.08±22.30</td><td>469</td><td>131</td></tr>
       </tbody>
     </table>
   </div>
@@ -4554,6 +4575,7 @@ apply();
 def export_interactive_html(
     out_html,
     f2_svg_tuple,
+    rows_cd,
     verify_overlaps=True,
     pm_svgs=None,
 ):
@@ -4567,6 +4589,8 @@ def export_interactive_html(
         Destination path for ``communication_neuroprostheses_reproduction.html``.
     f2_svg_tuple : tuple of (str, int, int)
         ``(svg_inner, vw, vh)`` produced by :func:`_build_fig2_full_svg`.
+    rows_cd : list of dict
+        Resolved daily summaries for the online speed column.
     verify_overlaps : bool, optional
         Whether to run the pairwise text overlap check on Figure 6.
     pm_svgs : dict of str to tuple of (str, int, int), optional
@@ -4679,8 +4703,15 @@ def export_interactive_html(
         .replace("__F6_VH__", str(f6_vh))
         .replace("__STUDIES__", studies_json)
     )
+    for row in rows_cd:
+        mean, sd = row["speed_wpm_mean"], row["speed_wpm_sd"]
+        value = "—" if mean is None else f"{mean:.1f}"
+        if sd is not None:
+            value += f"±{sd:.1f}"
+        doc = doc.replace(f"__SPEED_{row['daily_series']}__", value)
     with open(out_html, "w", encoding="utf-8", newline="\n") as f:
-        f.write(doc)
+        # Matplotlib wraps long SVG paths with spaces before the newline.
+        f.write(re.sub(r"[ \t]+\n", "\n", doc))
 
     # Also keep index.html redirect in sync alongside out_html
     out_dir = os.path.dirname(os.path.abspath(out_html))

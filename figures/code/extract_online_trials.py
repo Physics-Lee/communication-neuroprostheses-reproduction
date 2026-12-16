@@ -379,6 +379,55 @@ def card(path):
                             f"t15_copyTask.pkl, post-implant day {day}")
 
 
+def wairagkar(archive, listener_csv):
+    """Measure full go periods for the 90 random listener trials.
+
+    Parameters
+    ----------
+    archive, listener_csv : pathlib.Path
+        Dryad neural ZIP and the study's zero-based listener trial map.
+
+    Yields
+    ------
+    dict
+        Daily speeds only. The published listener WER has no daily counts.
+    """
+    with listener_csv.open(encoding="utf-8", newline="") as stream:
+        trials = [r for r in csv.DictReader(stream) if r["set"] == "random"]
+    with zipfile.ZipFile(archive) as release:
+        base = "Dryad_T15_all"
+        with release.open(f"{base}/test_idx.mat") as stream:
+            indices = loadmat(stream, squeeze_me=True)["random_test_idx"].ravel()
+        if (len({r["trial_id"] for r in trials}) != 90 or
+                sorted(int(r["global_index"]) for r in trials) != sorted(indices)):
+            raise ValueError("Listener map does not match the random benchmark")
+        for session in sorted({r["session"] for r in trials}):
+            selected = [r for r in trials if r["session"] == session]
+            member = f"{base}/{session}/{session}_neural_data.mat"
+            fields = ("neural_bin_size_ms", "spikepow_trials", "cues", "brain2voice_pred_audio_16kHz")
+            with release.open(member) as stream:
+                data = loadmat(stream, variable_names=fields, squeeze_me=True)
+            count = frames = 0
+            for trial in selected:
+                i = int(trial["trial_id"].split("/")[-1])
+                cue = text(data["cues"][i])
+                bins = len(data["spikepow_trials"][i])
+                if (cue != trial["reference"] or not words(cue) or not bins or
+                        not data["brain2voice_pred_audio_16kHz"][i].size):
+                    raise ValueError(f"Invalid closed-loop trial {trial['trial_id']}")
+                count += len(words(cue))
+                frames += bins
+            seconds = frames * int(data["neural_bin_size_ms"]) / 1000
+            del data
+            day = date(2023, 7, 17) + timedelta(days=int(session.split("day")[1]))
+            row = dict(zip(COUNT_FIELDS, (
+                "wairagkar25_t15", day.isoformat(), len(selected), "", "", "",
+                len(selected), count, "words", f"{seconds:.9f}", f"{member} (random_test_idx)",
+            ), strict=True))
+            row.update(format_daily_rates(*daily_rates_from_counts(row)))
+            yield row
+
+
 def kunz(root):
     """Extract the selected Kunz 2025 closed-loop inner-speech blocks.
 
@@ -391,16 +440,17 @@ def kunz(root):
     Yields
     ------
     dict
-        Daily WER counts for T12, T15, and T16 in the selected vocabulary
-        conditions. Speed fields are empty.
+        Daily WER and go-period speed for the same imagined sentences.
     """
-    fields = ("sentenceText", "decodedSentenceText")
+    fields = ("sentenceText", "decodedSentenceText", "sentenceDurations", "goTrialEpochs", "binSize")
     for filename, series in KUNZ_DAYS.items():
         data = loadmat(root / filename, variable_names=fields, squeeze_me=True)
-        result = Day(None)
+        result = Day("words")
         # Each selected *_eval.mat contains only online evaluation trials.
-        for ref, hyp in zip(*(data[k] for k in fields), strict=True):
-            result.add(display_text(ref), display_text(hyp))
+        for ref, hyp, duration, (start, end) in zip(*(data[k] for k in fields[:4]), strict=True):
+            if duration != end - start or duration <= 0:
+                raise ValueError(f"Inconsistent go duration in {filename}")
+            result.add(display_text(ref), display_text(hyp), float(duration) * data["binSize"] / 1000)
         day = filename[4:14].replace(".", "-")
         yield result.record(series, day, f"sentenceData.zip/sentenceData/{filename}")
 
@@ -612,6 +662,7 @@ def rebuild(manifest, destination):
         (willett23, ("willett23_sentences_archive",)),
         (fan, ("fan23_archive",)),
         (card, ("card24_copy_task",)),
+        (wairagkar, ("wairagkar25_archive", "wairagkar25_listener_csv")),
         (kunz, ("kunz25_sentence_data",)),
         (jude26a, ("jude26a_data", "jude26a_figure3_source_data")),
         (jude26b, ("jude26b_data",)),

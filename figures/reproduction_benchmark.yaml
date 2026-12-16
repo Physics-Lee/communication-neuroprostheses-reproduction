@@ -344,12 +344,11 @@ panel_cd_online_wer_speed:
   openness_code: 2
   wer_mean: 43.75
   wer_sd: null
-  speed_wpm_mean: null
-  speed_wpm_sd: null
+  daily_series: wairagkar25_t15
+  released_days: 37
   wer_caliber: 'listener median*
 
     90 trials'
-  speed_caliber: n/r
 - label: Kunz et al., 2025 (T12)
   study_key: Kunz et al., 2025
   vocab_tag: 50-w

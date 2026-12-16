@@ -210,9 +210,15 @@ def apply_daily_metrics(data, yaml_path):
         if "daily_series" not in row:
             continue
         stats = daily.pop(row["daily_series"])
+        # Voice synthesis has daily timing but only a published listener median.
+        if not stats["wer_dates"] and row.get("wer_mean") is not None:
+            stats["wer_mean"] = row["wer_mean"]
+            stats["wer_sd"] = row["wer_sd"]
         row.update(stats)
         for metric, label in (("wer", "wer_caliber"), ("speed_wpm", "speed_caliber")):
             n = len(stats[f"{metric}_dates"])
+            if n == 0 and stats[f"{metric}_mean"] is not None:
+                continue
             if n > row["released_days"]:
                 raise ValueError(f"{row['label']} has more evaluated than released days")
             if n == 0:

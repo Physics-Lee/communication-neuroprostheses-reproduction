@@ -9,7 +9,7 @@ Open the [English notebook](../../tutorial.ipynb) to reproduce the panel values 
 - **WER, panel (c).** Sum the word edit counts for the day, divide by the total reference words, and multiply by 100. Word edits include insertions, deletions, and substitutions. Text is case-folded and split on whitespace after translating release-specific symbols, then punctuation is stripped within tokens except for apostrophes.
 - **Speed, panel (d).** Divide the total reference count by total trial minutes for that day. Speech uses reference words. Handwriting and typing use five reference characters, including spaces, per word equivalent. This is task throughput, so it is independent of whether a word was decoded correctly. Unless noted below, the duration is from the go cue to the recorded trial end.
 - **Across days.** The bar is the arithmetic mean of the daily rates. The whisker is one sample standard deviation across those days, with a denominator of *n* − 1. Single-day results have a bar and no whisker. Missing rates are left blank.
-- **Voice synthesis.** Wairagkar 2025 reports a **43.75% listener transcription median** from open transcription of 90 sampled synthesized-speech trials. The panel marks that value and shows it without a whisker. The Dryad file inventory lists neural data, speech timing, target speech features, and the models used online. The paper’s supplementary videos contain examples of the synthesized audio.
+- **Voice synthesis.** Wairagkar 2025 reports a **43.75% listener transcription median** from open transcription of 90 sampled synthesized-speech trials. The panel marks that value and shows it without a whisker. Panel (d) uses the same 90 random trials (83 vocalized and 7 mimed) across eight of the 37 recording days. The [listener map](../../../studies/20250612_wairagkar/data/splits/README.md) interprets `random_test_idx` as zero-based. Count words in `cues` and time the full go period from the number of `spikepow_trials` frames times `neural_bin_size_ms`. This includes pauses and the time to signal completion. The daily CSV leaves WER fields blank because the listener median is supplied separately.
 
 The CSV contains the daily numerators and denominators. `released_trials` counts trials in the selected released blocks or conditions. `wer_trials` counts trials with a usable reference and a recoverable output record. `speed_trials` counts scored trials with a positive, finite duration. The `speed_unit` field specifies which count goes into the WPM conversion. The final two columns, `wer_pct` and `speed_wpm`, contain rates calculated from the counts and rounded to six decimal places. Missing rates are blank. The figure computes its summaries directly from the counts at full precision.
 
@@ -22,7 +22,7 @@ The CSV contains the daily numerators and denominators. `released_trials` counts
 | Fan 2023, T5 | Ten released recalibration evaluation sessions. Compare `lm_decoded` with `sentences`. Each `tx_feats` row is one 20 ms bin in the trial’s go period. | [Dryad](https://doi.org/10.5061/dryad.hqbzkh1p6) |
 | Card 2024, T15 | The 14 evaluation days in Supplementary Table S3. Use the 125,000-word trials in `t15_copyTask.pkl` with their cue, decoded sentence, and recorded speech duration. | [Dryad](https://doi.org/10.5061/dryad.dncjsxm85) |
 | Wairagkar 2025, T15 | Paper Fig. 2l human open-transcription median. Seven listeners transcribed each of the 90 sampled trials. The paper grouped trials into sentence pairs when scoring. | [Paper](https://doi.org/10.1038/s41586-025-09127-3) · [Dryad](https://doi.org/10.5061/dryad.2280gb64f) |
-| Kunz 2025, T12/T15/T16 | Closed-loop imagined speech in the released `*_eval.mat` files. T12 uses one day with the 50-word vocabulary. T15 and T16 use two days and one day, respectively, with the large vocabulary. The figure shows no speed for these conditions. | [Dryad](https://doi.org/10.5061/dryad.gf1vhhn1j) |
+| Kunz 2025, T12/T15/T16 | Closed-loop imagined speech in the released `*_eval.mat` files. T12 uses one day with the 50-word vocabulary. T15 and T16 use two days and one day, respectively, with the large vocabulary. Use the same trials for speed. Multiply `sentenceDurations` by the file’s `binSize` in milliseconds (20 for T12 and T16, 10 for T15). The elapsed interval equals end minus start in `goTrialEpochs`. This measures imagined speech task throughput. | [Dryad](https://doi.org/10.5061/dryad.gf1vhhn1j) |
 | Jude 2026a, T17/T18 | Use the blocks named in the paper’s Fig. 3b,c speed sheets. Score the released trials in those blocks and combine copy-typing and personal-use trials on the same date. Three T17 blocks have different paper and release counts, listed below. | [Dryad](https://doi.org/10.5061/dryad.cz8w9gjjk) · [Paper Source Data](https://www.nature.com/articles/s41593-026-02218-y#Sec17) |
 | Jude 2026b, T17 | Use the same unconstrained-vocabulary blocks for WER and speed on trial days 33, 68, 75, and 89, matching the cohort used for the earlier WER bar. Use all scored trials in those blocks and the recorded go-cue-to-end time for speed. | [Dryad](https://doi.org/10.5061/dryad.vq83bk481) |
 
@@ -53,6 +53,8 @@ To regenerate the table from the public releases, install `numpy`, `scipy`, `edi
   "willett23_sentences_archive": "sentences.tar.gz",
   "fan23_archive": "CORP_data_release.zip",
   "card24_copy_task": "t15_copyTask.pkl",
+  "wairagkar25_archive": "t15_neural_data.zip",
+  "wairagkar25_listener_csv": "studies/20250612_wairagkar/data/splits/dryad_2280gb64f__listener_benchmark.csv",
   "kunz25_sentence_data": "sentenceData",
   "jude26a_data": "jude-typing/Data",
   "jude26a_figure3_source_data": "SourceData_Figure3.xlsx",
@@ -79,10 +81,10 @@ The rebuild reads one recording at a time. For Willett 2023 it streams the archi
 | Willett 2023, T12 | 23.9 ± 1.8 | 23.8 ± 1.8 | 65.3 ± 0.9 | 65.9 ± 0.9 |
 | Fan 2023, T5 | 4.0 ± 1.2 | 4.0 ± 1.2 | 14.6 ± 2.2 | 14.4 ± 1.6 |
 | Card 2024, T15 | 4.9 ± 3.3 | 4.9 ± 3.3 | 32.5 ± 2.7 | 32.6 ± 2.6 |
-| Wairagkar 2025, T15 | 43.8 (median) | 43.8 (median) | — | — |
-| Kunz 2025, T12 | 23.7 ± 0.0 | 22.9 | — | — |
-| Kunz 2025, T15 | 51.3 ± 33.1 | 43.3 ± 23.8 | — | — |
-| Kunz 2025, T16 | 46.6 ± 0.0 | 44.4 | — | — |
+| Wairagkar 2025, T15 | 43.8 (median) | 43.8 (median) | — | 24.2 ± 2.6 |
+| Kunz 2025, T12 | 23.7 ± 0.0 | 22.9 | — | 27.2 |
+| Kunz 2025, T15 | 51.3 ± 33.1 | 43.3 ± 23.8 | — | 18.7 ± 7.2 |
+| Kunz 2025, T16 | 46.6 ± 0.0 | 44.4 | — | 25.4 |
 | Jude 2026a, T17 | 12.5 ± 2.5 | 10.5 ± 3.1 | 6.8 ± 1.8 | 5.7 ± 1.7 |
 | Jude 2026a, T18 | 3.4 ± 0.8 | 3.5 ± 0.6 | 14.0 ± 4.5 | 13.0 ± 4.2 |
 | Jude 2026b, T17 | 66.5 ± 18.1 | 66.5 ± 18.1 | 34.1 ± 7.7 | 31.9 ± 1.4 |
