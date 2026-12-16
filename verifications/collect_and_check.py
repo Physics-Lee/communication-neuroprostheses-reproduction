@@ -15,6 +15,7 @@ import importlib.metadata
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -242,12 +243,12 @@ def cmd_init(args):
     print(f"[OK] Auto-filled machine/software -> {yml_path}")
     print(f"     GPU={machine['gpu_model']} ({machine['gpu_vram_gb']} GB) | RAM={machine['ram_gb']} GB | commit={info['repo_commit']}")
     print("\nNext steps:")
-    print(f"  1. Copy each study's small text results (summary.json, opt_summary.json, final.tsv, opt_fixed_*.tsv, trials.csv, greedy CSV) into:")
+    print("  1. Auto-pack each study's small text results (skips weights/binaries/>5MB nbest.tsv):")
     for sid in studies:
-        print(f"       {out_dir.relative_to(REPO_ROOT) / sid}")
-    print(f"  2. Run autofill + check:")
-    print(f"       python verifications/collect_and_check.py check --dir {out_dir.relative_to(REPO_ROOT)} --autofill")
-    print(f"  3. Open {yml_path.relative_to(REPO_ROOT)} and fill remaining TODOs (resources/times/deviations).")
+        print(f"       python verifications/collect_and_check.py pack --dir {out_dir.relative_to(REPO_ROOT).as_posix()} --study {sid} --from <your_result_folder>")
+    print(f"  2. Open {yml_path.relative_to(REPO_ROOT).as_posix()} and fill remaining TODOs (reproduction_tier / train time / peak VRAM).")
+    print(f"  3. Re-run check, then git add / commit / push:")
+    print(f"       python verifications/collect_and_check.py check --dir {out_dir.relative_to(REPO_ROOT).as_posix()}")
 
 
 def try_autofill_study(study_entry, study_dir: Path):
@@ -425,6 +426,53 @@ def cmd_check(args):
     print(f"  git push -u origin verify/{handle}")
 
 
+ALLOWED_PACK_EXTS = {".json", ".tsv", ".csv", ".yaml", ".yml", ".txt"}
+
+
+def cmd_pack(args):
+    vdir = Path(args.dir)
+    if not vdir.is_absolute():
+        vdir = (REPO_ROOT / vdir).resolve()
+    sid = args.study.strip()
+    if sid not in STUDY_META:
+        print(f"[ERROR] Unknown study_id: {sid}. Valid: {list(STUDY_META.keys())}")
+        sys.exit(1)
+    dst_dir = vdir / sid
+    dst_dir.mkdir(parents=True, exist_ok=True)
+
+    copied, skipped_big, skipped_ext = [], [], []
+    for raw_src in args.src_dirs:
+        src = Path(raw_src)
+        if not src.is_absolute():
+            src = (REPO_ROOT / src).resolve()
+        if not src.exists():
+            print(f"[ERROR] Source path does not exist: {src}")
+            sys.exit(1)
+        cand_files = [src] if src.is_file() else sorted(p for p in src.iterdir() if p.is_file())
+        for p in cand_files:
+            ext = p.suffix.lower()
+            sz = p.stat().st_size
+            if ext in FORBIDDEN_EXTS or ext not in ALLOWED_PACK_EXTS:
+                skipped_ext.append(p.name)
+                continue
+            if sz > MAX_FILE_BYTES:
+                skipped_big.append(f"{p.name} ({sz/1e6:.1f} MB)")
+                continue
+            shutil.copy2(p, dst_dir / p.name)
+            copied.append(p.name)
+
+    print(f"[PACK] {sid} -> {dst_dir.relative_to(REPO_ROOT).as_posix()}")
+    print(f"  Copied ({len(copied)}): {', '.join(copied) if copied else 'NONE'}")
+    if skipped_big:
+        print(f"  Skipped >5 MB: {', '.join(skipped_big)}")
+    if skipped_ext:
+        print(f"  Skipped non-text/binary ({len(skipped_ext)}): {', '.join(skipped_ext[:6])}{' ...' if len(skipped_ext) > 6 else ''}")
+
+    # Automatically autofill & check right after packing
+    args.autofill = True
+    cmd_check(args)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Collect and verify independent BCI reproduction results.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -436,6 +484,12 @@ def main():
     p_init.add_argument("--date", default="", help="Optional YYYYMMDD override (default today)")
     p_init.add_argument("--force", action="store_true", help="Overwrite existing YAML")
 
+    p_pack = sub.add_parser("pack", help="Auto-copy allowed small text results from run folder(s), autofill YAML, and check")
+    p_pack.add_argument("--dir", required=True, help="Path to verifications/<yyyymmdd>_<handle>")
+    p_pack.add_argument("--study", required=True, help="Study ID (e.g. 20240815_card)")
+    p_pack.add_argument("--from", dest="src_dirs", nargs="+", required=True,
+                        help="One or more result folder/file paths (e.g. Stage 1 folder + Stage 2 folder)")
+
     p_chk = sub.add_parser("check", help="Validate files/sizes/git status and optionally autofill metrics")
     p_chk.add_argument("--dir", required=True, help="Path to verifications/<yyyymmdd>_<handle>")
     p_chk.add_argument("--autofill", action="store_true", help="Auto-fill metrics & artifact list from summary.json / *_summary.json")
@@ -443,6 +497,8 @@ def main():
     args = ap.parse_args()
     if args.cmd == "init":
         cmd_init(args)
+    elif args.cmd == "pack":
+        cmd_pack(args)
     else:
         cmd_check(args)
 
