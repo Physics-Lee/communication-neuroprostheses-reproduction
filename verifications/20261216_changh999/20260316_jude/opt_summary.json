@@ -1,0 +1,24 @@
+{
+  "model": "facebook/opt-6.7b",
+  "dtype": "float16",
+  "acs": 1.0,
+  "alpha": 0.5,
+  "opt_fixed_a05": {
+    "n_trials": 275,
+    "pooled_wer": 7.178841309823677,
+    "word_errors": 114,
+    "ref_words": 1588,
+    "equal_day_wer_mean": 7.009585198135471,
+    "equal_day_wer_sd": 6.9391885571497625,
+    "per_group": {
+      "t17": {
+        "pooled_wer": 12.660028449502134,
+        "n_trials": 134
+      },
+      "t18": {
+        "pooled_wer": 2.824858757062147,
+        "n_trials": 141
+      }
+    }
+  }
+}

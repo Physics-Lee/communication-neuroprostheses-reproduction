@@ -1,0 +1,26 @@
+{
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "platform": "Linux-5.15.0-94-generic-x86_64-with-glibc2.31",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "cudnn": 91900,
+  "pid": 1167,
+  "allocator_env": "expandable_segments:True",
+  "script_sha256": "c8d87a3e51a20971500150cb98de47de575cc6db62e5887edcfd31724afef20a",
+  "method": "runpy.run_path with run_name=__main__; original source unchanged; no model, optimizer, batch, or allocator API monkeypatches",
+  "torch_sample_interval_seconds": 0.2,
+  "peak_scope": "Entire instrumented process from CUDA initialization until success or failure; failed allocation sizes are not counted as allocated memory.",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "total_device_bytes": 25252724736,
+  "argv": [
+    "/root/autodl-tmp/communication-neuroprostheses-reproduction/studies/20260316_jude/code/pytorch_port/train_multisession.py",
+    "--participant",
+    "t18",
+    "--out-root",
+    "/root/autodl-tmp/communication-neuroprostheses-reproduction/studies/20260316_jude/results/20261210_144613_original_allocator_t18/models",
+    "--batches",
+    "10000",
+    "--ft-batches",
+    "1500"
+  ]
+}

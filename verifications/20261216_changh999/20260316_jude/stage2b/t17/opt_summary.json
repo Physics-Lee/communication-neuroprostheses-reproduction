@@ -1,0 +1,14 @@
+{
+  "opt_fixed_a05": {
+    "n_trials": 134,
+    "pooled_wer": 12.660028449502134,
+    "word_errors": 89,
+    "ref_words": 703,
+    "equal_day_wer_mean": 11.52485214402083,
+    "equal_day_wer_sd": 7.219223765527171
+  },
+  "model": "facebook/opt-6.7b",
+  "dtype": "float16",
+  "acs": 1.0,
+  "alpha": 0.5
+}
