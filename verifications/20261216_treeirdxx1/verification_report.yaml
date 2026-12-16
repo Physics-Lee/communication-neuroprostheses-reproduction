@@ -1,0 +1,189 @@
+schema_version: '1.0'
+verifier:
+  handle: treeirdxx1
+  name: treeirdxx1
+  date_completed: '2026-12-16'
+  repo_commit: af392fe
+  git_branch: verify/treeirdxx1
+machine:
+  os: Linux-5.15.0-78-generic-x86_64-with-glibc2.35
+  execution_mode: native_linux
+  cpu_model: Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz
+  cpu_cores_logical: 128
+  ram_gb: 64
+  gpu_model: NVIDIA GeForce RTX 4090 D
+  gpu_vram_gb: 24
+  gpu_driver: unknown
+  storage_type: AutoDL data volume (interface unverified)
+software:
+  conda_env: bci-repro
+  python: 3.11.18
+  pytorch: 2.11.0+cu128
+  cuda_runtime: '12.8'
+  tensorflow: 2.14.0
+  transformers: 5.22.1
+  kenlm_source: built_from_source_linux
+  g5_lm_source: hf_G5_trie_bin
+studies:
+- study_id: 20230831_willett
+  status: completed
+  reproduction_tier: full_from_scratch
+  architecture_or_arm: unidirectional_5_layer_gru
+  seed: 10
+  train_steps_or_epochs: 60000
+  n_eval_trials: 880
+  n_eval_days: 24
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: facebook/opt-6.7b
+    stage2b_dtype: float16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    stage1_greedy_metric_name: PER
+    stage1_greedy_pooled: 22.9286
+    stage1_greedy_equal_day_mean: 23.3976
+    stage1_greedy_equal_day_sd: 6.3193
+    stage2a_kenlm_pooled_wer: 24.4364
+    stage2a_kenlm_equal_day_mean: 25.8496
+    stage2a_kenlm_equal_day_sd: 11.5317
+    stage2b_llm_fixed_pooled_wer: 23.1273
+    stage2b_llm_fixed_equal_day_mean: 24.39
+    stage2b_llm_fixed_equal_day_sd: 10.7102
+    per_subgroup: {}
+  resources:
+    stage1_train_wall_min: 181.82
+    stage1_infer_wall_min: 0.23
+    stage1_peak_vram_gb: null
+    stage1_peak_ram_gb: 3.7
+    stage2a_kenlm_wall_min: 0.08
+    stage2a_peak_ram_gb: 3.02
+    stage2b_llm_wall_min: 2.61
+    stage2b_peak_vram_gb: null
+  committed_artifacts:
+  - 20230831_willett/final.tsv
+  - 20230831_willett/opt_fixed_a055.tsv
+  - 20230831_willett/opt_summary.json
+  - 20230831_willett/summary.json
+  - 20230831_willett/test_partition_greedy_per_trial.csv
+  - 20230831_willett/trials.csv
+  deviations_and_issues:
+  - AutoDL GPU training. The collector ran later in CPU-only mode. CPU fields describe
+    the collection host. RAM is the training container limit (GiB). GPU capacity is
+    nominal. Driver and peak VRAM were not recorded.
+  - Model seed 10, dataset seed 1. Metrics are percentages. OPT summaries were computed
+    from fixed-weight TSVs joined by key to trials.csv. Daily SD uses ddof=1.
+  - Run commit af392fe. The 1000-batch smoke test is excluded. Inference time covers
+    logits export. Peak RAM is training process RSS in GiB.
+  - The speechBCI reference checkout was verified after training due to a network
+    interruption. The Card trainer was verified before training.
+- study_id: 20240815_card
+  status: completed
+  reproduction_tier: full_from_scratch
+  architecture_or_arm: unidirectional_5_layer_gru
+  seed: 10
+  train_steps_or_epochs: 120000
+  n_eval_trials: 1426
+  n_eval_days: 41
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: facebook/opt-6.7b
+    stage2b_dtype: float16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    stage1_greedy_metric_name: PER
+    stage1_greedy_pooled: 10.2073
+    stage1_greedy_equal_day_mean: 10.5598
+    stage1_greedy_equal_day_sd: 6.3729
+    stage2a_kenlm_pooled_wer: 8.5654
+    stage2a_kenlm_equal_day_mean: 9.0898
+    stage2a_kenlm_equal_day_sd: 7.287
+    stage2b_llm_fixed_pooled_wer: 7.4749
+    stage2b_llm_fixed_equal_day_mean: 7.9217
+    stage2b_llm_fixed_equal_day_sd: 6.9824
+    per_subgroup: {}
+  resources:
+    stage1_train_wall_min: 1668.05
+    stage1_infer_wall_min: null
+    stage1_peak_vram_gb: null
+    stage1_peak_ram_gb: null
+    stage2a_kenlm_wall_min: 0.17
+    stage2a_peak_ram_gb: 3.06
+    stage2b_llm_wall_min: null
+    stage2b_peak_vram_gb: null
+  committed_artifacts:
+  - 20240815_card/card_full_audit.csv
+  - 20240815_card/final.tsv
+  - 20240815_card/full_resumed_per.json
+  - 20240815_card/opt_fixed_a055.tsv
+  - 20240815_card/opt_summary.json
+  - 20240815_card/summary.json
+  - 20240815_card/trials.csv
+  deviations_and_issues:
+  - AutoDL GPU training. The collector ran later in CPU-only mode. CPU fields describe
+    the collection host. RAM is the training container limit (GiB). GPU capacity is
+    nominal. Driver and peak VRAM were not recorded.
+  - Model seed 10, dataset seed 1. Metrics are percentages. OPT summaries were computed
+    from fixed-weight TSVs joined by key to trials.csv. Daily SD uses ddof=1.
+  - Acoustic code 1b35e1c, word decoding 5718d3b. Training resumed at optimizer step
+    86000 with model, optimizer and scheduler state. RNG state was not saved. Microbatch
+    32 with two accumulation steps. Training minutes approximate the retained segments
+    excluding downtime.
+  - Stage 1 uses the trial audit of fresh inference. The audit columns edits and tokens
+    are phoneme edit distance and reference length.
+- study_id: 20260428_jude
+  status: completed
+  reproduction_tier: full_from_scratch
+  architecture_or_arm: unidirectional_5_layer_gru
+  seed: 10
+  train_steps_or_epochs: 25000
+  n_eval_trials: 417
+  n_eval_days: 12
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: facebook/opt-6.7b
+    stage2b_dtype: float16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    stage1_greedy_metric_name: PER
+    stage1_greedy_pooled: 38.1969
+    stage1_greedy_equal_day_mean: 38.8107
+    stage1_greedy_equal_day_sd: 8.0516
+    stage2a_kenlm_pooled_wer: 46.4424
+    stage2a_kenlm_equal_day_mean: 48.0203
+    stage2a_kenlm_equal_day_sd: 14.8282
+    stage2b_llm_fixed_pooled_wer: 44.6744
+    stage2b_llm_fixed_equal_day_mean: 46.75
+    stage2b_llm_fixed_equal_day_sd: 15.5454
+    per_subgroup: {}
+  resources:
+    stage1_train_wall_min: 104.12
+    stage1_infer_wall_min: 0.18
+    stage1_peak_vram_gb: null
+    stage1_peak_ram_gb: 2.76
+    stage2a_kenlm_wall_min: 0.1
+    stage2a_peak_ram_gb: 3.0
+    stage2b_llm_wall_min: 1.33
+    stage2b_peak_vram_gb: null
+  committed_artifacts:
+  - 20260428_jude/final.tsv
+  - 20260428_jude/opt_fixed_a055.tsv
+  - 20260428_jude/opt_summary.json
+  - 20260428_jude/summary.json
+  - 20260428_jude/trials.csv
+  - 20260428_jude/val_greedy_per_trial.csv
+  deviations_and_issues:
+  - AutoDL GPU training. The collector ran later in CPU-only mode. CPU fields describe
+    the collection host. RAM is the training container limit (GiB). GPU capacity is
+    nominal. Driver and peak VRAM were not recorded.
+  - Model seed 10, dataset seed 1. Metrics are percentages. OPT summaries were computed
+    from fixed-weight TSVs joined by key to trials.csv. Daily SD uses ddof=1.
+  - Run commit af392fe. The 1000-batch smoke test is excluded. Inference time covers
+    logits export. Peak RAM is training process RSS in GiB.
+readme_feedback:
+  followed_doc: README.md
+  clarity_rating_1_to_5: null
+  issues_found:
+  - The Willett single-session conversion requires --output-dir alongside --session.
+  suggestions:
+  - Show a fresh output directory in the single-session example.
+  - Include an OPT summary export for fixed-weight runs.
