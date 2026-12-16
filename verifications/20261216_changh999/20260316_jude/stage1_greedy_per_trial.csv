@@ -1,0 +1,276 @@
+key,participant,session,ref,greedy,word_errors,ref_words,char_errors,ref_chars
+t17.2024.04.25__000,t17,t17.2024.04.25,how very right.,how tfery rit t.,3,3,4,14
+t17.2024.04.25__001,t17,t17.2024.04.25,what is my need?,enat is muy nerd.,3,4,4,15
+t17.2024.04.25__002,t17,t17.2024.04.25,"goodbye, i am going.",toodbypl i al fooinng.,3,4,7,18
+t17.2024.04.25__003,t17,t17.2024.04.25,i feel bad here.,i fel gad aer.,3,4,4,15
+t17.2024.04.25__004,t17,t17.2024.04.25,how is that?,how  iis that?,1,3,1,11
+t17.2024.04.25__005,t17,t17.2024.04.25,tell my family i am not thirsty.,tellkiy fanily i al mor thirlty .,6,7,7,31
+t17.2024.04.25__006,t17,t17.2024.04.25,do you like that?,do you like that.,0,4,0,16
+t17.2024.04.25__007,t17,t17.2024.04.25,do you have it here?,do you havve it here?,1,5,1,19
+t17.2024.04.25__008,t17,t17.2024.04.25,they are not very thirsty.,tthey ar nott fery heoray.,5,5,9,25
+t17.2024.04.25__009,t17,t17.2024.04.25,hope is good.,hop is fod.,2,3,3,12
+t17.2024.04.25__010,t17,t17.2024.04.25,is it going outside?,ilshiptgii gg iotrssce?,4,4,12,19
+t17.2024.04.25__011,t17,t17.2024.04.25,i have it very good.,i nhae itfery good.,3,5,4,19
+t17.2024.04.25__012,t17,t17.2024.04.25,"yes, you are coming here.",yesl yuou are omin hee.,4,5,5,23
+t17.2024.04.25__013,t17,t17.2024.04.25,i hope my nurse is hungry.,i hope ly nurse is hongry.,2,6,2,25
+t17.2024.04.25__014,t17,t17.2024.04.25,what they do.,what they do.,0,3,0,12
+t17.2024.04.25__015,t17,t17.2024.04.25,you do not need that.,you do not ned thhat.,2,5,2,20
+t17.2024.04.25__016,t17,t17.2024.04.25,i have they.,i have tghey.,1,3,1,11
+t17.2024.04.25__017,t17,t17.2024.04.25,i hope i do not need my family.,i i hhopr i do mot need my calily.,4,8,7,30
+t17.2024.04.25__018,t17,t17.2024.04.25,they are that bad.,they that gbav.,2,4,6,17
+t17.2024.04.25__019,t17,t17.2024.04.25,they have faith.,they havve tfaith.,2,3,2,15
+t17.2024.06.03__000,t17,t17.2024.06.03,i hope you feel heard.,i hopr uou crel heatd.,4,5,5,21
+t17.2024.06.03__001,t17,t17.2024.06.03,i love change.,i love dhante?,1,3,2,13
+t17.2024.06.03__002,t17,t17.2024.06.03,we are short on time.,we are short onytime.,2,5,1,20
+t17.2024.06.03__003,t17,t17.2024.06.03,i will go there now.,i ell go e ere now.,3,5,4,19
+t17.2024.06.03__004,t17,t17.2024.06.03,she got this from me.,she oot his oni m.,4,5,7,20
+t17.2024.06.03__005,t17,t17.2024.06.03,i am taking a break.,i am taking a break.,0,5,0,19
+t17.2024.06.03__006,t17,t17.2024.06.03,it is a good choice.,it is a good hoice.,1,5,1,19
+t17.2024.06.03__007,t17,t17.2024.06.03,it is a good choice.,it is a good choice.,0,5,0,19
+t17.2024.06.03__008,t17,t17.2024.06.03,it's show time.,itws how time.,2,3,2,14
+t17.2024.06.03__009,t17,t17.2024.06.03,this is far from it.,this is bfsar rombit.,3,5,4,19
+t17.2024.06.03__010,t17,t17.2024.06.03,isn't this very good?,ist tthis cesh tood?,4,4,7,20
+t17.2024.06.03__011,t17,t17.2024.06.03,let's keep going.,lets keep tgoing.,2,3,2,16
+t17.2024.06.03__012,t17,t17.2024.06.03,do you play chess?,do you lbay ct yes.,3,4,6,17
+t17.2024.06.03__013,t17,t17.2024.06.03,only four days to go.,only cfour daths o eot.,4,5,6,20
+t17.2024.06.03__014,t17,t17.2024.06.03,what's your point?,her gour poikt?,3,3,7,17
+t17.2024.06.03__015,t17,t17.2024.06.03,i'd love to join you.,is loe ito join you.,3,5,4,20
+t17.2024.06.03__016,t17,t17.2024.06.03,i believe in people.,i telieveve in pole.,2,4,5,19
+t17.2024.06.03__017,t17,t17.2024.06.03,to each their own.,to eavh theire own,2,4,2,17
+t17.2024.06.03__018,t17,t17.2024.06.03,we need more water.,we ned lote wate.,3,4,4,18
+t17.2024.06.03__019,t17,t17.2024.06.03,that was a close call.,t hat eas  coode calo.,5,5,7,21
+t17.2024.06.04__000,t17,t17.2024.06.04,how old are you?,how ole ar you.,2,4,2,15
+t17.2024.06.04__001,t17,t17.2024.06.04,it is my second job.,it is py sevone not.,3,5,5,19
+t17.2024.06.04__002,t17,t17.2024.06.04,it's been a pleasure.,itss bern a pleeasure.,3,4,3,20
+t17.2024.06.04__003,t17,t17.2024.06.04,may i come in?,kay i coe in.,2,4,2,13
+t17.2024.06.04__004,t17,t17.2024.06.04,this looks very neat.,tethis looke erh neatt.,4,4,6,20
+t17.2024.06.04__005,t17,t17.2024.06.04,what's your problem?,whate your pro lek.,3,3,4,19
+t17.2024.06.04__006,t17,t17.2024.06.04,are you up to it?,ate you np to it.,2,5,2,16
+t17.2024.06.04__007,t17,t17.2024.06.04,what's your problem?,ehat houtr problek?,3,3,6,19
+t17.2024.06.04__008,t17,t17.2024.06.04,only five days to go.,only civd aya to to.,3,5,5,20
+t17.2024.06.04__009,t17,t17.2024.06.04,this is called life.,this is calles lire.,2,4,2,19
+t17.2024.06.04__010,t17,t17.2024.06.04,let's go outside.,lets to outsidee.,3,3,3,16
+t17.2024.06.04__011,t17,t17.2024.06.04,can you see my work?,csan you se my woiprrl..,3,5,6,19
+t17.2024.06.04__012,t17,t17.2024.06.04,i saw a fleet of cars.,i saw a f leeuy of csar.,3,6,5,21
+t17.2024.06.04__013,t17,t17.2024.06.04,i'll be leaving soon.,ill be leaving csoon.,2,4,2,20
+t17.2024.06.04__014,t17,t17.2024.06.04,what's wrong with you?,wh ats wrong with you.,2,4,2,21
+t17.2024.06.04__015,t17,t17.2024.06.04,how old are your kids?,thow ole are your kid?,3,5,3,21
+t17.2024.06.04__016,t17,t17.2024.06.04,we have company.,e bhave coom.enty.,4,3,6,15
+t17.2024.06.04__017,t17,t17.2024.06.04,do you play chess?,o hou play ches.,3,4,3,17
+t17.2024.06.04__018,t17,t17.2024.06.04,that's not the case.,wthartl not the ccae.,2,4,6,19
+t17.2024.06.04__019,t17,t17.2024.06.04,my heart is with you.,iy  yeart ois ith you.,4,5,4,20
+t17.2024.06.05__000,t17,t17.2024.06.05,enjoy your time away.,wenjoy your timee aray.,3,4,3,20
+t17.2024.06.05__001,t17,t17.2024.06.05,i want to go out.,want o go out.,2,5,3,16
+t17.2024.06.05__002,t17,t17.2024.06.05,local or federal government?,losl or roestal toverkmnt.,3,4,10,27
+t17.2024.06.05__003,t17,t17.2024.06.05,i get to pick my team.,i te oo pick my team.,2,6,3,21
+t17.2024.06.05__004,t17,t17.2024.06.05,this is quite unusual.,istis is uote unustl.,3,4,7,21
+t17.2024.06.05__005,t17,t17.2024.06.05,nice to see you again.,nie to de you aagain.,3,5,4,21
+t17.2024.06.05__006,t17,t17.2024.06.05,the couple lives in pittsburgh.,tthe wseouple plivess in ppitsttirr.,4,5,13,30
+t17.2024.06.05__007,t17,t17.2024.06.05,how old are you?,howw ole are you?,2,4,2,15
+t17.2024.06.05__008,t17,t17.2024.06.05,let me be very clear.,let h.ne be cerh clear.,3,5,5,20
+t17.2024.06.05__009,t17,t17.2024.06.05,i mean no trouble.,i kmteant no trougle.,2,4,4,17
+t17.2024.06.05__010,t17,t17.2024.06.05,if i would just work all day long.,id i dould iunust woorkk alo tay lont.,7,8,10,33
+t17.2024.06.05__011,t17,t17.2024.06.05,because it wouldn't make any sense.,tedasius ot wou.nt ake ny eends,7,6,14,34
+t17.2024.06.05__012,t17,t17.2024.06.05,her mother was divorced at nineteen.,thee moter wa ditotded aat nineten.,6,6,9,35
+t17.2024.06.05__013,t17,t17.2024.06.05,what would be interesting?,wwhat oouls be interesting.,2,4,3,25
+t17.2024.06.05__014,t17,t17.2024.06.05,we must go there now.,se mluset two theee mow.,5,5,7,20
+t17.2024.06.05__015,t17,t17.2024.06.05,may i come in?,mtsty i dcome irn.,3,4,5,13
+t17.2024.06.05__016,t17,t17.2024.06.05,the whole concept of death row.,th e whople conepty of wearthtow.,6,6,8,30
+t17.2024.06.05__017,t17,t17.2024.06.05,"your decision is a wise one,.",yout eesseision is abeiste one.,4,6,8,27
+t17.2024.06.05__018,t17,t17.2024.06.05,in our little local paper.,ivn our alitls lootva por.,4,5,11,25
+t17.2024.06.05__019,t17,t17.2024.06.05,we are short on time.,we are short on time.,0,5,0,20
+t17.2024.06.13__000,t17,t17.2024.06.13,don't eat the yolk at all.,dong eat the yol t aallp.,4,6,6,25
+t17.2024.06.13__001,t17,t17.2024.06.13,i married into a military family.,i knareierd ingo a military tmil .,3,6,8,32
+t17.2024.06.13__002,t17,t17.2024.06.13,i think it's a foregone conclusion.,j think its a cortone aconglusion.,4,6,7,34
+t17.2024.06.13__003,t17,t17.2024.06.13,these are done with a flour tortilla.,these are riong with a foour tortilla.,2,7,4,36
+t17.2024.06.13__004,t17,t17.2024.06.13,it was when i was a child.,it sad thevn i reesas  fjils.,5,7,12,25
+t17.2024.06.13__005,t17,t17.2024.06.13,the child's love and security.,the fhillsslore anus sevurity.,4,5,8,29
+t17.2024.06.13__006,t17,t17.2024.06.13,do you think that's good or bad?,do you think thears to is tar.,4,7,10,31
+t17.2024.06.13__007,t17,t17.2024.06.13,we had a case like that here.,er rhar a dase like that here.,3,7,5,28
+t17.2024.06.13__008,t17,t17.2024.06.13,i think that's a possibility.,i think thats a pootitsilig .,2,5,7,28
+t17.2024.06.13__009,t17,t17.2024.06.13,take a seat and enjoy the ride,itsske a seat snd rnnooy the ide.,4,7,8,30
+t17.2024.07.09__000,t17,t17.2024.07.09,"for me, i had no choice but to move.",tfor le i thad jo choice but to mofe.,5,9,5,34
+t17.2024.07.09__001,t17,t17.2024.07.09,they're in school down the street.,thetyre in seyool tcirn the srecet.,4,6,10,33
+t17.2024.07.09__002,t17,t17.2024.07.09,it's quick reading you know.,itss anuisk reacing you know.,3,5,5,27
+t17.2024.07.09__003,t17,t17.2024.07.09,i don't really know for sure.,i dont really ion for sure.,2,6,4,28
+t17.2024.07.09__004,t17,t17.2024.07.09,the only thing that sticks.,the ouly thing thats sicls.,3,5,4,26
+t17.2024.07.09__005,t17,t17.2024.07.09,they recently released him.,they revxntly released yo.,2,4,5,26
+t17.2024.07.09__006,t17,t17.2024.07.09,that's a thing to consider.,tthars a thing to cinsidet.,2,5,5,26
+t17.2024.07.09__007,t17,t17.2024.07.09,which is unfortunate for them.,whtic  is ungorunate for them.,2,5,4,29
+t17.2024.07.09__008,t17,t17.2024.07.09,i guess we're kind of fortunate.,i thuess wrre mking of borunate.,4,6,8,31
+t17.2024.07.09__009,t17,t17.2024.07.09,what's my role in this thing?,whhats my role in theiss thingl?,3,6,5,28
+t17.2024.07.09__010,t17,t17.2024.07.09,maybe five or six years ago.,kaybe tive ot six utears aato.,5,6,7,27
+t17.2024.07.09__011,t17,t17.2024.07.09,drunk drivers kill people.,sry l stiers kil peiople.,5,4,9,25
+t17.2024.07.09__012,t17,t17.2024.07.09,they said it was really riveting.,they sais it sas realln riveting.,3,6,3,32
+t17.2024.07.09__013,t17,t17.2024.07.09,go over there and rebuild all those.,to ofet therr aks tebiilde all thlse.,6,7,10,35
+t17.2024.07.09__014,t17,t17.2024.07.09,these are the ages of the kids.,these are the abex of the kics.,2,7,3,30
+t17.2024.07.09__015,t17,t17.2024.07.09,spray it in one part of your lawn.,sptatay ot in oikne part oor your laen.,5,8,9,33
+t17.2024.07.09__016,t17,t17.2024.07.09,i don't have too much on credit cards.,i dont tave tool kuc  on cresit card.,6,8,7,37
+t17.2024.07.09__017,t17,t17.2024.07.09,"so, strap in and enjoy the ride",lon. str in ane rnuo the tise .,5,7,10,30
+t17.2024.07.09__018,t17,t17.2024.07.09,people have to be involved.,icrple thve to tre inoled.,4,5,9,26
+t17.2024.07.09__019,t17,t17.2024.07.09,that forces you to pay for it.,thar borces you to pay ffor it.,3,7,3,29
+t17.2024.07.10__000,t17,t17.2024.07.10,i did a lot and i experienced a lot.,i sit a lot and i experienced a low.,2,9,3,35
+t17.2024.07.10__001,t17,t17.2024.07.10,i'd like to think that it's quite low.,is like go think that its squite low.,4,8,5,37
+t17.2024.07.10__002,t17,t17.2024.07.10,gardening in texas is really interesting.,tardenint in texas is really interesting.,1,6,2,40
+t17.2024.07.10__003,t17,t17.2024.07.10,texas leads the nation in uninsured children.,tesas leeavs the nation in unonsures chilsren.,4,7,6,44
+t17.2024.07.22__000,t17,t17.2024.07.22,it's only getting worse exponentially.,its of  teting sotde sxponentisll .,5,5,12,37
+t17.2024.07.22__001,t17,t17.2024.07.22,experience in the courtroom.,expeince in he doutoon.,3,4,7,27
+t17.2024.07.22__002,t17,t17.2024.07.22,let me ask you the question.,let ikt ask you the uestoon.,2,6,5,27
+t17.2024.07.22__003,t17,t17.2024.07.22,with a more expensive college.,wit a mots expensite doll .,4,5,8,29
+t17.2024.07.22__004,t17,t17.2024.07.22,i know the taxes are a lot higher.,i know the taxeded are a plot hit e.,4,8,7,33
+t17.2024.07.22__005,t17,t17.2024.07.22,it's only getting worse exponentially.,ists only bering oofd exxponestially.,4,5,11,37
+t17.2024.07.22__006,t17,t17.2024.07.22,about a quarter acre of that.,ayout  udte acri llf thet.,6,6,11,28
+t17.2024.07.22__007,t17,t17.2024.07.22,there was some really nasty patronizing.,hehete es one trlly nsty paronixzint.,6,6,14,39
+t17.2024.07.22__008,t17,t17.2024.07.22,for anyone worried about exposure.,or antone soi out expsur.,5,5,11,33
+t17.2024.07.22__009,t17,t17.2024.07.22,i'd like to think that it's quite low.,it oikt to thenls that its uite lo.,6,8,10,37
+t17.2024.07.22__010,t17,t17.2024.07.22,i was born in nineteen hundred sixty nine.,i s orn in inetien yenares ixty ning.,6,8,11,41
+t17.2024.07.22__011,t17,t17.2024.07.22,it is bad everywhere except for vietnam.,wtit is barn tetyiyer pretr for civgn.,5,7,20,39
+t17.2024.07.22__012,t17,t17.2024.07.22,"we are, quite simply, at a tipping point.",er are  ruite smply ra tipng point.,6,8,9,38
+t17.2024.07.22__013,t17,t17.2024.07.22,canada has socialized medicine.,waddd had sofialierd mecdivine.,4,4,10,30
+t17.2024.07.22__014,t17,t17.2024.07.22,i guess what you have to do is just relax.,i tuex aret ou have to o ix just rel.,6,10,11,41
+t17.2024.07.22__015,t17,t17.2024.07.22,really enjoyed it quite a bit.,tesll  enicoyed it iite a boet.,4,6,9,29
+t17.2024.07.22__016,t17,t17.2024.07.22,i had really liked turquoise.,i had texally like te esuoide.,4,5,8,28
+t17.2024.07.22__017,t17,t17.2024.07.22,when i had my magazines at home.,twhet  i had my maxine at ofe.,3,7,8,31
+t17.2024.07.22__018,t17,t17.2024.07.22,this brings me to my next point though.,this beings me to ky nextt poi thhoutg .,5,8,8,38
+t17.2024.07.22__019,t17,t17.2024.07.22,you'll find it in the next aisle.,youll rind it in the next aidle.,3,7,3,32
+t18.2024.12.04__000,t18,t18.2024.12.04,fifty to a hundred miles every sunday.,fifty to a hunsred miles every sunday.,1,7,1,37
+t18.2024.12.05__000,t18,t18.2024.12.05,that was the only reason i quit.,ythat was the only reaspon i quit.,2,7,2,31
+t18.2024.12.05__001,t18,t18.2024.12.05,you've already been preapproved.,youve already been preap.orived.,3,4,4,31
+t18.2024.12.05__002,t18,t18.2024.12.05,i haven't talked to them this weekend.,i havent tamed to thel this wemend.,4,7,6,37
+t18.2024.12.05__003,t18,t18.2024.12.05,the music in that was fantastic.,the musicin that was vanastic.,3,6,3,31
+t18.2024.12.05__004,t18,t18.2024.12.05,do you still keep up with them?,do you still ssstila kep up withhm?,4,7,12,30
+t18.2024.12.05__005,t18,t18.2024.12.05,i had really liked turquoise.,i had iad really  liked tuurilpise.,2,5,8,28
+t18.2024.12.05__006,t18,t18.2024.12.05,you always get into the paper.,you alwaus tert into the paper.,2,6,3,29
+t18.2024.12.05__007,t18,t18.2024.12.05,hope you have enjoyed this tutorial.,hoe you have enuoyed this tutorial.,2,6,2,35
+t18.2024.12.05__008,t18,t18.2024.12.05,i totally agree with that.,i totally agre wiith that.,2,5,2,25
+t18.2024.12.05__009,t18,t18.2024.12.05,you shouldn't have left it there.,you s ouldnt have pllevt it ther.,4,6,6,32
+t18.2024.12.05__010,t18,t18.2024.12.05,you just have less variety.,you nust have less vsrieerty.,2,5,4,26
+t18.2024.12.05__011,t18,t18.2024.12.05,their statistics aren't very accurate.,their statistics arent very addurate.,2,5,3,37
+t18.2024.12.05__012,t18,t18.2024.12.05,i had to change the water in that.,i had to change the water in that.,0,8,0,33
+t18.2024.12.05__013,t18,t18.2024.12.05,there's an employment problem.,theres an employment problem.,1,4,1,29
+t18.2024.12.05__014,t18,t18.2024.12.05,then you have to make a salad.,then you have to make a salad.,0,7,0,29
+t18.2024.12.05__015,t18,t18.2024.12.05,we all had snack time together.,w all had snack time together.,1,6,1,30
+t18.2024.12.05__016,t18,t18.2024.12.05,but you actually enjoy it.,but you actually enupy it.,1,5,2,25
+t18.2024.12.05__017,t18,t18.2024.12.05,anywhere from two to four semesters.,anyehere from to to four semesters.,2,6,2,35
+t18.2024.12.05__018,t18,t18.2024.12.05,we didn't understand the culture.,we didnt understtand the culture.,2,5,2,32
+t18.2024.12.05__019,t18,t18.2024.12.05,how did it reach this point?,hiw did it reach this point.,1,6,1,27
+t18.2025.01.14__000,t18,t18.2025.01.14,they don't take kid into kindergarten.,they eont tame mid into mindergarten.,4,6,5,37
+t18.2025.01.14__001,t18,t18.2025.01.14,when i first started working.,whhen i first wstarted working.,2,5,2,28
+t18.2025.01.14__002,t18,t18.2025.01.14,i lived there for a long time.,i lived there ror a ling timne.,3,7,3,29
+t18.2025.01.14__003,t18,t18.2025.01.14,if they penalize businesses.,uf they penaliae busisenes.,3,4,5,27
+t18.2025.01.14__004,t18,t18.2025.01.14,every time something new came up.,eery ime something new dame uyo.,4,6,5,32
+t18.2025.01.14__005,t18,t18.2025.01.14,the boy's name has not been released.,the boys name has not ben realleasead.,3,7,5,36
+t18.2025.01.14__006,t18,t18.2025.01.14,i barely made it through high school.,i baraely made it t roug hig  schol.,5,7,5,36
+t18.2025.01.14__007,t18,t18.2025.01.14,and they were not really fighting.,and they were not really fighring.,1,6,1,33
+t18.2025.01.14__008,t18,t18.2025.01.14,i liked it a little bit but i didn't.,i liked it a little bit but i didnt.,1,9,1,36
+t18.2025.01.14__009,t18,t18.2025.01.14,i will start doing it well.,i will start eoing it wel.,2,6,2,26
+t18.2025.01.14__010,t18,t18.2025.01.14,it's a number of different things.,itits ag.ii as,6,6,25,33
+t18.2025.01.14__011,t18,t18.2025.01.14,i'm at a little bit of a loss.,im at a little bgit od a los .,4,8,4,29
+t18.2025.01.14__012,t18,t18.2025.01.14,toss the recycled items as well.,toss the recycld itelmms as wel.,3,6,4,31
+t18.2025.01.14__013,t18,t18.2025.01.14,the carpet cleaning companies.,the caroet cleaning companies.,1,4,1,29
+t18.2025.01.14__014,t18,t18.2025.01.14,he dug a hole under the fence.,he eug a nole under the rence.,3,7,3,29
+t18.2025.01.14__015,t18,t18.2025.01.14,so it's been real fun here to see.,so its been rea. fun here to see.,2,8,2,33
+t18.2025.01.14__016,t18,t18.2025.01.14,glad i never had to pay for one.,glad i never had to pay ror one.,1,8,1,31
+t18.2025.01.14__017,t18,t18.2025.01.14,the same patterns of behavior.,the same pstterns of gehavior .,2,5,2,29
+t18.2025.01.14__018,t18,t18.2025.01.14,and then sunday nights we watch.,and then sunday nights we watch.,0,6,0,31
+t18.2025.01.14__019,t18,t18.2025.01.14,their mother's maiden name.,their mothers maisen name.,2,4,2,26
+t18.2025.01.15__000,t18,t18.2025.01.15,she's real interested in recycling.,lex real interested in redycling.,2,5,5,34
+t18.2025.01.15__001,t18,t18.2025.01.15,you have to do a whole lot of sit ups.,you hare to co a whole lot of sit ips.,3,10,3,37
+t18.2025.01.15__002,t18,t18.2025.01.15,it was a decision that would pay off.,it was a decion that would pay off.,1,8,2,36
+t18.2025.01.15__003,t18,t18.2025.01.15,i never quite found a new york fan.,i neveer quite vound a new york fan.,2,8,2,34
+t18.2025.01.15__004,t18,t18.2025.01.15,if you're willing to work for it.,if youre willing to work vor it.,2,7,2,32
+t18.2025.01.15__005,t18,t18.2025.01.15,i watch her kids on the weekend.,i watch her kis on the wekends.,2,7,3,31
+t18.2025.01.15__006,t18,t18.2025.01.15,to the price of what i buy.,to the price of what i biu.,1,7,2,26
+t18.2025.01.15__007,t18,t18.2025.01.15,"we do, as a matter of fact.",we do as a matter of fact.,0,7,0,25
+t18.2025.01.15__008,t18,t18.2025.01.15,then i could take the van.,then i could take the van.,0,6,0,25
+t18.2025.01.15__009,t18,t18.2025.01.15,you probably have all kinds of trees.,you probaby have all kinc of tes.,3,7,5,36
+t18.2025.01.15__010,t18,t18.2025.01.15,that's probably a major one.,thats orobabaly a manor one.,3,5,4,27
+t18.2025.01.15__011,t18,t18.2025.01.15,i'm up there at my kids' school.,im up therre at my kiss schil.,4,7,6,31
+t18.2025.01.15__012,t18,t18.2025.01.15,i have to keep up with them.,i have to mep iup with them.,2,7,3,27
+t18.2025.01.15__013,t18,t18.2025.01.15,i'm happy with that decision.,im napy with that deecision.,3,5,4,28
+t18.2025.01.15__014,t18,t18.2025.01.15,i think i'm really going to enjoy it.,i thinl im really going to enoy it.,3,8,3,36
+t18.2025.01.15__015,t18,t18.2025.01.15,i like country and western.,i like coimtry and western.,1,5,2,26
+t18.2025.01.15__016,t18,t18.2025.01.15,are you involved in any other?,are you infolved in any other?,1,6,1,29
+t18.2025.01.15__017,t18,t18.2025.01.15,i just came in from outside.,i just came in from outsise.,1,6,1,27
+t18.2025.01.15__018,t18,t18.2025.01.15,she didn't announce that to you.,she disnt anoince that to you.,2,6,4,31
+t18.2025.01.15__019,t18,t18.2025.01.15,add your voice to the conversation.,ac your voice to the comversation.,2,6,3,34
+t18.2025.01.21__000,t18,t18.2025.01.21,i don't know if i'm that brave yet.,i dont lnow if im that brave yet.,3,8,3,34
+t18.2025.01.21__001,t18,t18.2025.01.21,i want to make some flower beds.,i want to make some flower beds.,0,7,0,31
+t18.2025.01.21__002,t18,t18.2025.01.21,rats mice problems in car garages.,rats mice purobkems in the barage.,3,6,7,33
+t18.2025.01.21__003,t18,t18.2025.01.21,there's so much going on here.,theres so much going on here.,1,6,1,29
+t18.2025.01.21__004,t18,t18.2025.01.21,why not get the whole thing?,why not get the whole thing,0,6,0,27
+t18.2025.01.21__005,t18,t18.2025.01.21,that's not really surprising.,thats not really suroising,2,4,3,28
+t18.2025.01.21__006,t18,t18.2025.01.21,as far as income tax is concerned.,cashvar as oincome tac is conderned .,5,7,6,33
+t18.2025.01.21__007,t18,t18.2025.01.21,out of an office every day.,out of an office every day,0,6,0,26
+t18.2025.01.21__008,t18,t18.2025.01.21,because he was carrying a camera.,because he was caruing a camera.,1,6,2,32
+t18.2025.01.21__009,t18,t18.2025.01.21,that's what i see burning a lot.,thats whatt i see burning a lot.,2,7,2,31
+t18.2025.01.21__010,t18,t18.2025.01.21,then he's not eligible for parole.,the hes njot eligiblewe vor parole.,5,6,6,33
+t18.2025.01.21__011,t18,t18.2025.01.21,what i saw on the news today.,what i saw in the nees today.,2,7,2,28
+t18.2025.01.21__012,t18,t18.2025.01.21,it would make life easier.,it would make life easier.,0,5,0,25
+t18.2025.01.21__013,t18,t18.2025.01.21,you don't understand this.,you cont understand this.,1,4,2,25
+t18.2025.01.21__014,t18,t18.2025.01.21,he supposedly got this one usually.,he suoposecly got this one usually.,1,6,2,34
+t18.2025.01.21__015,t18,t18.2025.01.21,i would kind of like to go.,i would kind of like to go.,0,7,0,26
+t18.2025.01.21__016,t18,t18.2025.01.21,music seemed to really help.,music seemed to really hwllp.,1,5,2,27
+t18.2025.01.21__017,t18,t18.2025.01.21,it's never sticky or grainy feeling.,its never sticky or grainy feling.,2,6,2,35
+t18.2025.01.21__018,t18,t18.2025.01.21,do you have a personal computer?,do you have a persinam computer.,1,6,2,31
+t18.2025.01.21__019,t18,t18.2025.01.21,they are wanting to do another.,they are wantinint.tio ceo anothe.,4,6,7,30
+t18.2025.01.22__000,t18,t18.2025.01.22,it's all independent choices.,its all indepecent choices.,2,4,3,28
+t18.2025.01.22__001,t18,t18.2025.01.22,he's run into so many problems.,hes rin into so many ptiblems.,3,6,4,30
+t18.2025.01.22__002,t18,t18.2025.01.22,it might let more people get off.,it might let more pwiple bet off,2,7,3,32
+t18.2025.01.22__003,t18,t18.2025.01.22,places like ross dress for less.,places like ros dress for less.,1,6,1,31
+t18.2025.01.22__004,t18,t18.2025.01.22,ten percent or thirteen percent.,ten percent or thirten oercent,2,5,2,31
+t18.2025.01.22__005,t18,t18.2025.01.22,know where to draw a line.,mow wher ro draw a line.,3,6,4,25
+t18.2025.01.22__006,t18,t18.2025.01.22,i've been pretty successful with that.,ive ben pretty succesful wit that.,4,6,4,37
+t18.2025.01.22__007,t18,t18.2025.01.22,i wish they would require it.,i wish they would reauire it.,1,6,1,28
+t18.2025.01.22__008,t18,t18.2025.01.22,i thought the topic was boring.,i thought the toic was boring.,1,6,1,30
+t18.2025.01.22__009,t18,t18.2025.01.22,you are going to get caught anyways.,you are going to get caught anyways.,0,7,0,35
+t18.2025.01.22__010,t18,t18.2025.01.22,people will have batteries.,oeiple willl have battwrie,3,4,5,26
+t18.2025.01.22__011,t18,t18.2025.01.22,i think that's a little war condition.,i think thats a litle war ciondition.,3,7,3,37
+t18.2025.01.22__012,t18,t18.2025.01.22,that i think should change.,that i think should change.,0,5,0,26
+t18.2025.01.22__013,t18,t18.2025.01.22,but i've never actually even made it.,fit ive never actually even made it.,2,7,3,36
+t18.2025.01.22__014,t18,t18.2025.01.22,have something to do with it.,have something to do with it.,0,6,0,28
+t18.2025.01.22__015,t18,t18.2025.01.22,i think he got a real good deal.,i thinl he got a eeall good deal.,2,8,3,31
+t18.2025.01.22__016,t18,t18.2025.01.22,and most people like that are old.,and most people like that are old.,0,7,0,33
+t18.2025.01.22__017,t18,t18.2025.01.22,i get most of my news from the paper.,i get most if my nees dfrom the papwr.,4,9,4,36
+t18.2025.01.22__018,t18,t18.2025.01.22,is so careful about recycling.,is so careful about recycoing.,1,5,1,29
+t18.2025.01.22__019,t18,t18.2025.01.22,they kept putting off doing that.,they mept puting of doing that,3,6,3,32
+t18.2025.02.04__000,t18,t18.2025.02.04,i did not get the last part of the talk.,i did not get the last oart of the tall.,2,10,2,39
+t18.2025.02.04__001,t18,t18.2025.02.04,i want to pick the best place to live.,i want to pick the best olace to live.,1,9,1,37
+t18.2025.02.04__002,t18,t18.2025.02.04,that is kind of wild.,that is lind of wild.,1,5,1,20
+t18.2025.02.04__003,t18,t18.2025.02.04,where do you want to eat?,where do you want to wat.,1,6,1,24
+t18.2025.02.04__004,t18,t18.2025.02.04,yes there's quite a bit of crime.,yes theres wuite a bit o ctime.,4,7,4,32
+t18.2025.02.04__005,t18,t18.2025.02.04,up in new england where i'm from.,up in nee england wnere im fom.,4,7,4,32
+t18.2025.02.04__006,t18,t18.2025.02.04,she gave me a warm hug.,ahe gave me a warm hug.,1,6,1,22
+t18.2025.02.04__007,t18,t18.2025.02.04,i have been thinking about what you said.,i have ben thinking agout what you said.,2,8,2,40
+t18.2025.02.04__008,t18,t18.2025.02.04,it sounds that way to me.,it sounds that way to me.,0,6,0,24
+t18.2025.02.04__009,t18,t18.2025.02.04,we need more bees.,twe ned more bes.,3,4,3,17
+t18.2025.02.04__010,t18,t18.2025.02.04,it was like contract work.,it was like contreact work.,1,5,1,25
+t18.2025.02.04__011,t18,t18.2025.02.04,she is full of hope this year.,she is ful of hoe this year.,2,7,2,29
+t18.2025.02.04__012,t18,t18.2025.02.04,this was a good call.,thid was a good call.,1,5,1,20
+t18.2025.02.04__013,t18,t18.2025.02.04,we don't really eat out too much.,we dont really wat out to kuch.,4,7,4,32
+t18.2025.02.04__014,t18,t18.2025.02.04,my kids are very good at this game.,my kida are very good at this game.,1,8,1,34
+t18.2025.02.04__015,t18,t18.2025.02.04,that's a great salad in summertime.,thats a great dalad in sumertime.,3,6,3,34
+t18.2025.02.04__016,t18,t18.2025.02.04,try not to make so much noise.,tey not to make so muc  nose.,3,7,3,29
+t18.2025.02.04__017,t18,t18.2025.02.04,i told you to sell that part of the company.,i told you to wrell that part of the coamny.,2,10,5,43
+t18.2025.02.04__018,t18,t18.2025.02.04,please step into this room.,ieease sstepo into this room.,2,5,4,26
+t18.2025.02.04__019,t18,t18.2025.02.04,i hope we find a nice place.,i how we find a nuce olace.,3,7,4,27
+t18.2025.02.05__000,t18,t18.2025.02.05,if you want to play tennis.,if you want to play tenis.,1,6,1,26
+t18.2025.02.05__001,t18,t18.2025.02.05,build and deploy manually.,bild and deploy manually.,1,4,1,25
+t18.2025.02.05__002,t18,t18.2025.02.05,we live next to the school.,w live next to the schol.,2,6,2,26
+t18.2025.02.05__003,t18,t18.2025.02.05,my dad is a big blue grass fan.,my cas is a big blue barass daran.,3,8,7,30
+t18.2025.02.05__004,t18,t18.2025.02.05,what do you think of the spoilers?,what co you think of the sooilers..,2,7,2,33
+t18.2025.02.05__005,t18,t18.2025.02.05,that was a turning point in the war.,that wa a turning ount i the wayr.,4,8,5,35
+t18.2025.02.05__006,t18,t18.2025.02.05,i called him the other day.,i called hune the other fay.,2,6,4,26
+t18.2025.02.05__007,t18,t18.2025.02.05,this is a hard problem to work on.,this is a hard proiblem to work pm.,2,8,3,33
+t18.2025.02.05__008,t18,t18.2025.02.05,i own less stuff than you.,i own less stuf than you.,1,6,1,25
+t18.2025.02.05__009,t18,t18.2025.02.05,only four days to go.,inly four days ro go.,2,5,2,20
+t18.2025.02.05__010,t18,t18.2025.02.05,his side of the family.,his side of the family.,0,5,0,22
+t18.2025.02.05__011,t18,t18.2025.02.05,i love this country too much.,i love this country to myuch.,2,6,2,28
+t18.2025.02.05__012,t18,t18.2025.02.05,i read this with my family every week.,i read this woth my family wveery weem.,3,8,4,37
+t18.2025.02.05__013,t18,t18.2025.02.05,it was an interesting experience.,it was an intewresting wxperie nce.,3,5,3,32
+t18.2025.02.05__014,t18,t18.2025.02.05,now you are just making stuff up.,now you are nust maming stuff up.,2,7,2,32
+t18.2025.02.05__015,t18,t18.2025.02.05,your feedback is welcome as usual.,your feedback is weldome as usisl.,2,6,3,33
+t18.2025.02.05__016,t18,t18.2025.02.05,we grew more every year.,we gre mor wvery yeat.,4,5,4,23
+t18.2025.02.05__017,t18,t18.2025.02.05,this deal depends on employees.,this ceall coends on demployes.,3,5,7,30
+t18.2025.02.05__018,t18,t18.2025.02.05,running is great for some people.,rinkipng is great for some pwoille,2,6,6,32
+t18.2025.02.05__019,t18,t18.2025.02.05,some people like to work all the time.,some peiple like to work all the toime.,2,8,2,37

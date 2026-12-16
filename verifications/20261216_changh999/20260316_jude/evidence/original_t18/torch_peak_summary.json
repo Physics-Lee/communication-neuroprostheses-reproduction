@@ -1,0 +1,12 @@
+{
+  "status": "DONE",
+  "started": 1796885174.9678335,
+  "completed_all_training_finetuning_evaluation_export": true,
+  "time": 1796894632.9993634,
+  "allocated_bytes": 18087936,
+  "reserved_bytes": 24293408768,
+  "max_allocated_bytes": 22038248960,
+  "max_reserved_bytes": 24773656576,
+  "finished": 1796894632.999969,
+  "script_sha256_after": "c8d87a3e51a20971500150cb98de47de575cc6db62e5887edcfd31724afef20a"
+}

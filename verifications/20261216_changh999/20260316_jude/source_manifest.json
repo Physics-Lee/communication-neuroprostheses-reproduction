@@ -1,0 +1,182 @@
+[
+  {
+    "source": "studies/20260316_jude/results/20261209_172815_autodl_remaining/multisession/t17/t17.2024.04.25/final_report.json",
+    "destination": "20260316_jude/stage1/t17/t17.2024.04.25/final_report.json",
+    "sha256": "bef073378d001da072a9d1da5a909687e974119673ec0fb1cb9e4ec878e271d4"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261209_172815_autodl_remaining/multisession/t17/t17.2024.06.03/final_report.json",
+    "destination": "20260316_jude/stage1/t17/t17.2024.06.03/final_report.json",
+    "sha256": "071b8f0638fac519025bd159c24ba78308a8b21ac3bfaecdd1c91b64e0e94bc8"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261209_172815_autodl_remaining/multisession/t17/t17.2024.06.04/final_report.json",
+    "destination": "20260316_jude/stage1/t17/t17.2024.06.04/final_report.json",
+    "sha256": "b59575e51e6ff9aa389dc98bfe8b9be6cba5a6a3354df7a7b02b9248513261cc"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261209_172815_autodl_remaining/multisession/t17/t17.2024.06.05/final_report.json",
+    "destination": "20260316_jude/stage1/t17/t17.2024.06.05/final_report.json",
+    "sha256": "a836196ea6e883116963d2f9fdf0cb17903808f22ec109b9393cff75ebca2d64"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261209_172815_autodl_remaining/multisession/t17/t17.2024.06.13/final_report.json",
+    "destination": "20260316_jude/stage1/t17/t17.2024.06.13/final_report.json",
+    "sha256": "1ec73fc5b28a7c496dd6535e4e20ebfc3d403a51e6bedcbb9145422080db50e9"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261209_172815_autodl_remaining/multisession/t17/t17.2024.07.09/final_report.json",
+    "destination": "20260316_jude/stage1/t17/t17.2024.07.09/final_report.json",
+    "sha256": "db19d5be4172cba0ed492e5d65aacc4f8f88df5d2063370ec5494894143cf21d"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261209_172815_autodl_remaining/multisession/t17/t17.2024.07.10/final_report.json",
+    "destination": "20260316_jude/stage1/t17/t17.2024.07.10/final_report.json",
+    "sha256": "604db61492cc8931db1694d58d1ae69216456a4550df5893959eeac61c5405aa"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261209_172815_autodl_remaining/multisession/t17/t17.2024.07.22/final_report.json",
+    "destination": "20260316_jude/stage1/t17/t17.2024.07.22/final_report.json",
+    "sha256": "9b2250dac717e54a98ac4f5466fbd10a255ac1e25949c5b29464dd53dbaf535c"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261209_172815_autodl_remaining/multisession/t17/multisession_summary.json",
+    "destination": "20260316_jude/stage1/t17/multisession_summary.json",
+    "sha256": "3cd72164ad8098454860e1ea67ed5289558e2b016438dbd41858d851a715b889"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261215_101022_kenlm5_opt_fixed/t17/summary.json",
+    "destination": "20260316_jude/stage2a/t17/summary.json",
+    "sha256": "b2acd2ca93e48f02a6372993300b2d79791cea96741fc68f618f1fab58d3bc47"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261215_101022_kenlm5_opt_fixed/t17/final.tsv",
+    "destination": "20260316_jude/stage2a/t17/final.tsv",
+    "sha256": "e38541ea91092732484db805558a1d53cf8c6dca3af39cabbb653d0316fd93a5"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261215_101022_kenlm5_opt_fixed/t17/trials.csv",
+    "destination": "20260316_jude/stage2a/t17/trials.csv",
+    "sha256": "864e2d38826fd40faeb8c5e6050ec01a066fdbdd523b5fdae958f0f30a06ff6b"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261215_101022_kenlm5_opt_fixed/t17/opt_fixed_a05.tsv",
+    "destination": "20260316_jude/stage2b/t17/opt_fixed_a05.tsv",
+    "sha256": "a9a9a3018ce4d51201e89576b8ae4c117731d0fde1c06dcac23790d629ef9c7a"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/models/t18/t18.2024.12.04/final_report.json",
+    "destination": "20260316_jude/stage1/t18/t18.2024.12.04/final_report.json",
+    "sha256": "0ff75f2026af9ba46d42d54e8996e14e8b2a4b537e089c565db1d1270c5a47e4"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/models/t18/t18.2024.12.05/final_report.json",
+    "destination": "20260316_jude/stage1/t18/t18.2024.12.05/final_report.json",
+    "sha256": "39add7dbbe82b56f83ed9aa3d377c50635dc40ac9513813520e5cf1db0007767"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/models/t18/t18.2025.01.14/final_report.json",
+    "destination": "20260316_jude/stage1/t18/t18.2025.01.14/final_report.json",
+    "sha256": "84b8ad45e37844cfb1507621fa16215068bbd91b1723df4ce161f7daf6921fe8"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/models/t18/t18.2025.01.15/final_report.json",
+    "destination": "20260316_jude/stage1/t18/t18.2025.01.15/final_report.json",
+    "sha256": "00ac39ca7f3b5fba26a7ac68d85e82669bf5dadc16a6e02b4d3957b37c011951"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/models/t18/t18.2025.01.21/final_report.json",
+    "destination": "20260316_jude/stage1/t18/t18.2025.01.21/final_report.json",
+    "sha256": "75510d6ec429c858e55bace349a9a97216c7befa00ed38b6d4af0e7f6fced15e"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/models/t18/t18.2025.01.22/final_report.json",
+    "destination": "20260316_jude/stage1/t18/t18.2025.01.22/final_report.json",
+    "sha256": "8d7eb60a05515e4125bef5efe68812b3a4b0ff2e6d49ed58f1964bbf69a7962b"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/models/t18/t18.2025.02.04/final_report.json",
+    "destination": "20260316_jude/stage1/t18/t18.2025.02.04/final_report.json",
+    "sha256": "c916de3dca14dcbd144369503ebcbdd3c75bc79ff5c272560555ab74a884bb58"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/models/t18/t18.2025.02.05/final_report.json",
+    "destination": "20260316_jude/stage1/t18/t18.2025.02.05/final_report.json",
+    "sha256": "6eedec0fa99518b3aec081fea5835e239c1bd881b7fab124d605f7e749f75acc"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/models/t18/multisession_summary.json",
+    "destination": "20260316_jude/stage1/t18/multisession_summary.json",
+    "sha256": "2391c3c52a324df5139e43dbf66266b4d9a8df6c31964ab830ccfbd6c52116a6"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261215_101022_kenlm5_opt_fixed/t18/summary.json",
+    "destination": "20260316_jude/stage2a/t18/summary.json",
+    "sha256": "2c9a0b083bf581506d9726e22790777042493834f0f82e940e0a5d9d8e123ec2"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261215_101022_kenlm5_opt_fixed/t18/final.tsv",
+    "destination": "20260316_jude/stage2a/t18/final.tsv",
+    "sha256": "4d98b19b70875366b394372c311bab3814e8115cefa79dc8f3b294a8984a34f5"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261215_101022_kenlm5_opt_fixed/t18/trials.csv",
+    "destination": "20260316_jude/stage2a/t18/trials.csv",
+    "sha256": "2ec1910df717254cf4ea917d8c111a1df6f95abfca4c908b2dfca74ca5675599"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261215_101022_kenlm5_opt_fixed/t18/opt_fixed_a05.tsv",
+    "destination": "20260316_jude/stage2b/t18/opt_fixed_a05.tsv",
+    "sha256": "0b345f10b98490f8587909bf85491cc26749ea22767bb58812a349b9d314adbe"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/torch_peak_summary.json",
+    "destination": "20260316_jude/evidence/original_t18/torch_peak_summary.json",
+    "sha256": "8c2cebd15627295ca18e4598a82ab10ba2cd79eb7e4a4e5fdf744888336f5320"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/nvidia_peak_summary.json",
+    "destination": "20260316_jude/evidence/original_t18/nvidia_peak_summary.json",
+    "sha256": "562031d934ef48f943a325b5f00f5b9289f93c37a82fe9ba8ad0d63bfe9de410"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/environment.json",
+    "destination": "20260316_jude/evidence/original_t18/environment.json",
+    "sha256": "4e9176bfdb41ed7936aabf5f4df1c2ec522c16aa475bbe81a02fcd04270da3bc"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261210_144613_original_allocator_t18/repository_commit.txt",
+    "destination": "20260316_jude/evidence/original_t18/repository_commit.txt",
+    "sha256": "060d7292baf33cac0fed1d0a07697924520c3187e8b93fcae8d036bea22f82db"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261209_172815_autodl_remaining/hdf5_validate.log",
+    "destination": "20260316_jude/evidence/hdf5_validate.log",
+    "sha256": "002ac55533b32afcf5f3b504b14ff424e25c8b8516a802b3f7174989aec0735e"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261215_101022_kenlm5_opt_fixed/environment.json",
+    "destination": "20260316_jude/evidence/decoding_environment.json",
+    "sha256": "1a721069d52b51fb44e18c6511cb68668e6a17e354d5ccaad477f3f58711fbc4"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261215_101022_kenlm5_opt_fixed/evaluation.json",
+    "destination": "20260316_jude/evidence/evaluation.json",
+    "sha256": "fe097d7681da96d76c31c6ed0207dbe01ee70abec62a3a8ca67e1d01eaf71788"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261215_101022_kenlm5_opt_fixed/status.json",
+    "destination": "20260316_jude/evidence/decoding_status.json",
+    "sha256": "7ac937c9ed94530f51291058ce8415090852f76c0b2a781c40ea1ba78114f23d"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261209_172815_autodl_remaining/single_full/final_report.json",
+    "destination": "20260316_jude/evidence/single_session_full_report.json",
+    "sha256": "dd3dd1b8a828f4dfe2b8df768ba53f986812103e1a757ebbffd21177d9d1e992"
+  },
+  {
+    "source": "studies/20260316_jude/results/20261208_225338_autodl_reader/runtime/final_report.json",
+    "destination": "20260316_jude/evidence/single_session_reader_report.json",
+    "sha256": "867159cdecd98580fb96ba81bc7e8366fbfb3b91b8eb2db85854d057bb308971"
+  }
+]

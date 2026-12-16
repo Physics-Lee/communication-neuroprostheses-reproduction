@@ -1,0 +1,102 @@
+{
+  "n_trials": 134,
+  "n_sessions": 8,
+  "n_empty": 0,
+  "ref_words": 703,
+  "ref_chars": 3294,
+  "greedy_wer": 62.5889,
+  "greedy_cer": 23.4366,
+  "pooled_wer": 12.5178,
+  "pooled_cer": 7.5592,
+  "equal_day_wer_mean": 11.1314,
+  "equal_day_wer_sd": 8.2386,
+  "exact_match_trials": 84,
+  "exact_match_pct": 62.69,
+  "oracle_nbest_wer": 9.2461,
+  "mean_nbest_cands": 90.97,
+  "word_errors": 88,
+  "char_errors": 249,
+  "per_group": {
+    "t17": {
+      "n_sessions": 8,
+      "pooled_wer": 12.5178,
+      "equal_day_mean": 11.1314,
+      "equal_day_sd": 8.2386,
+      "word_errors": 88,
+      "ref_words": 703
+    }
+  },
+  "per_session": {
+    "t17.2024.04.25": {
+      "wer": 9.0909,
+      "greedy_wer": 57.9545,
+      "cer": 6.812,
+      "we": 8,
+      "nw": 88
+    },
+    "t17.2024.06.03": {
+      "wer": 2.2989,
+      "greedy_wer": 58.6207,
+      "cer": 2.1739,
+      "we": 2,
+      "nw": 87
+    },
+    "t17.2024.06.04": {
+      "wer": 1.1905,
+      "greedy_wer": 66.6667,
+      "cer": 0.813,
+      "we": 1,
+      "nw": 84
+    },
+    "t17.2024.06.05": {
+      "wer": 15.8416,
+      "greedy_wer": 70.297,
+      "cer": 9.7872,
+      "we": 16,
+      "nw": 101
+    },
+    "t17.2024.06.13": {
+      "wer": 14.2857,
+      "greedy_wer": 55.5556,
+      "cer": 7.7181,
+      "we": 9,
+      "nw": 63
+    },
+    "t17.2024.07.09": {
+      "wer": 13.1148,
+      "greedy_wer": 60.6557,
+      "cer": 7.0946,
+      "we": 16,
+      "nw": 122
+    },
+    "t17.2024.07.10": {
+      "wer": 6.6667,
+      "greedy_wer": 36.6667,
+      "cer": 2.5641,
+      "we": 2,
+      "nw": 30
+    },
+    "t17.2024.07.22": {
+      "wer": 26.5625,
+      "greedy_wer": 71.0938,
+      "cer": 14.5401,
+      "we": 34,
+      "nw": 128
+    }
+  },
+  "study": "jude26a",
+  "lm_path": "/root/autodl-tmp/communication-neuroprostheses-reproduction/studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin",
+  "lm_order": 5,
+  "alpha": 1.0,
+  "beta": 0.5,
+  "beam": 250,
+  "topk": 8,
+  "boundary": "blank",
+  "free_close_penalty": 2.5,
+  "ac_scale": 1.0,
+  "blank_penalty": 0.0,
+  "score_eos": true,
+  "nbest_cap": 100,
+  "runtime_sec": 16.7,
+  "peak_rss_gb": 3.02
+}

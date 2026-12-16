@@ -1,0 +1,12 @@
+[PASS] studies/20260316_jude/data/processed/t17/dryad_cz8w9gjjk_2024-04-25.h5
+    study=20260316_jude dataset=dryad_cz8w9gjjk participant=t17 session=t17.2024.04.25 trials=80
+    neural/spike_pow: channels=[384] in 80 trials
+    neural/tx: channels=[384] in 80 trials
+    targets: char_class_ids (80), sentence (80), transcription (80)
+    source (20 trials): data/extracted/dryad_cz8w9gjjk/Data/t17/t17.2024.04.25/Typing/RedisMat/20240425_135520_(1).mat
+    source (20 trials): data/extracted/dryad_cz8w9gjjk/Data/t17/t17.2024.04.25/Typing/RedisMat/20240425_163735_(3).mat
+    source (20 trials): data/extracted/dryad_cz8w9gjjk/Data/t17/t17.2024.04.25/Typing/RedisMat/20240425_170250_(4).mat
+    source (20 trials): data/extracted/dryad_cz8w9gjjk/Data/t17/t17.2024.04.25/Typing/RedisMat/20240425_173857_(5).mat
+    source trace: 80/80 trials re-read and identical
+
+1 passed, 0 failed

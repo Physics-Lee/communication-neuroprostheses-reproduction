@@ -1,0 +1,26 @@
+{
+  "n_trials": 275,
+  "n_days": 16,
+  "n_sessions": 16,
+  "ref_words": 1588,
+  "ref_chars": 7566,
+  "word_errors": 116,
+  "char_errors": 330,
+  "pooled_wer": 7.30478589420655,
+  "pooled_cer": 4.361617763679619,
+  "equal_day_wer_mean": 6.960043155547648,
+  "equal_day_wer_sd": 7.235954151432889,
+  "peak_rss_gb": 3.02,
+  "wall_sec": 28.66,
+  "per_group": {
+    "t17": {
+      "n_trials": 134,
+      "pooled_wer": 12.5178
+    },
+    "t18": {
+      "n_trials": 141,
+      "pooled_wer": 3.1638
+    }
+  },
+  "aggregation_note": "Combined participant values are administrative totals; participant-specific results are primary. Equal-session SD uses ddof=1."
+}

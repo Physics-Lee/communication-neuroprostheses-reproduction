@@ -1,0 +1,9 @@
+{
+  "script_sha256": {
+    "shared/tools/decode_chars_kenlm.py": "a990ce1e974f91fdf557bc38ae9027cf82a2dfa815f064a27e288c53dde5b9ec",
+    "shared/tools/opt_rescore.py": "8f609df4a38c525d9351fa03984dd9fbd1ce5888fdcaf60101e3918467041c02",
+    "studies/20260316_jude/README.md": "1246a536cfccc30412f7e103de34853811bff7ef473d7963300202115b3ee520"
+  },
+  "kenlm_version": "0.3.0",
+  "torch_version": "2.11.0+cu128"
+}

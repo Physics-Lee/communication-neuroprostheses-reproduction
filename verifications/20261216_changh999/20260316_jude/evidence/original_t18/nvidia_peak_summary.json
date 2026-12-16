@@ -1,0 +1,12 @@
+{
+  "child_pid": 1167,
+  "requested_sampling_interval_seconds": 0.5,
+  "device_sampled_peak_mib": 24076.0,
+  "process_sampled_peaks_mib": {
+    "1167": 24066.0
+  },
+  "samples": 18892,
+  "errors": [],
+  "limitations": "nvidia-smi values are sampled, may miss short transients, and device memory includes context and any other process. Process PID is reported as exposed by NVML and may differ from container PID; an absent row is not zero usage. PyTorch allocator lifetime max counters are recorded separately. No minimal GPU capacity is inferred.",
+  "exit_code": 0
+}
