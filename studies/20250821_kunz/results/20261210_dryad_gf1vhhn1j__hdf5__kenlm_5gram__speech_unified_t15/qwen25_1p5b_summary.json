@@ -1,0 +1,81 @@
+{
+  "arm": "kunz25_t15",
+  "model": "D:\\repositories\\20260710_Design_of_Large_Corpus\\LLM\\Qwen2.5-1.5B",
+  "dtype": "bfloat16",
+  "prefix_token": "\\n",
+  "prefix_ids": [
+    198
+  ],
+  "n_trials": 105,
+  "n_aug_cands": 16700,
+  "elapsed_sec": 28.23,
+  "peak_vram_gb": 3.12,
+  "fixed": {
+    "acs": 0.3,
+    "alpha": 0.55,
+    "word_bonus": 0.0,
+    "pooled_wer": 78.9963,
+    "equal_day_wer_mean": 80.5812,
+    "equal_day_wer_sd": 18.9824,
+    "n_days": 3,
+    "n_trials": 105,
+    "exact_match_pct": 8.57,
+    "word_errors": 425,
+    "ref_words": 538,
+    "hyp_words": 340,
+    "per_day": {
+      "2024.03.03": {
+        "edits": 102,
+        "words": 189,
+        "n_trials": 50,
+        "wer": 53.9683
+      },
+      "2024.12.15": {
+        "edits": 95,
+        "words": 98,
+        "n_trials": 15,
+        "wer": 96.9388
+      },
+      "2025.01.05": {
+        "edits": 228,
+        "words": 251,
+        "n_trials": 40,
+        "wer": 90.8367
+      }
+    }
+  },
+  "swept_best": {
+    "acs": 0.4,
+    "alpha": 0.5,
+    "word_bonus": 0.5,
+    "pooled_wer": 75.4647,
+    "equal_day_wer_mean": 76.9898,
+    "equal_day_wer_sd": 21.9803,
+    "n_days": 3,
+    "n_trials": 105,
+    "exact_match_pct": 12.38,
+    "word_errors": 406,
+    "ref_words": 538,
+    "hyp_words": 389,
+    "per_day": {
+      "2024.03.03": {
+        "edits": 87,
+        "words": 189,
+        "n_trials": 50,
+        "wer": 46.0317
+      },
+      "2024.12.15": {
+        "edits": 93,
+        "words": 98,
+        "n_trials": 15,
+        "wer": 94.898
+      },
+      "2025.01.05": {
+        "edits": 226,
+        "words": 251,
+        "n_trials": 40,
+        "wer": 90.0398
+      }
+    }
+  }
+}

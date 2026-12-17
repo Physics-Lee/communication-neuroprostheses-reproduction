@@ -1,0 +1,537 @@
+{
+  "arm": "card24_p4_unigru",
+  "model": "D:\\repositories\\20260710_Design_of_Large_Corpus\\LLM\\Qwen3-1.7B-Base",
+  "dtype": "bfloat16",
+  "prefix_token": "\\n",
+  "prefix_ids": [
+    198
+  ],
+  "n_trials": 1426,
+  "n_aug_cands": 204639,
+  "elapsed_sec": 268.71,
+  "peak_vram_gb": 3.72,
+  "fixed": {
+    "acs": 0.3,
+    "alpha": 0.55,
+    "word_bonus": 0.0,
+    "pooled_wer": 7.9513,
+    "equal_day_wer_mean": 8.3467,
+    "equal_day_wer_sd": 7.3907,
+    "n_days": 41,
+    "n_trials": 1426,
+    "exact_match_pct": 71.25,
+    "word_errors": 751,
+    "ref_words": 9445,
+    "hyp_words": 9417,
+    "per_day": {
+      "2023.08.13": {
+        "edits": 11,
+        "words": 230,
+        "n_trials": 35,
+        "wer": 4.7826
+      },
+      "2023.08.18": {
+        "edits": 11,
+        "words": 277,
+        "n_trials": 49,
+        "wer": 3.9711
+      },
+      "2023.08.20": {
+        "edits": 7,
+        "words": 292,
+        "n_trials": 48,
+        "wer": 2.3973
+      },
+      "2023.08.25": {
+        "edits": 8,
+        "words": 159,
+        "n_trials": 25,
+        "wer": 5.0314
+      },
+      "2023.08.27": {
+        "edits": 21,
+        "words": 138,
+        "n_trials": 25,
+        "wer": 15.2174
+      },
+      "2023.09.01": {
+        "edits": 10,
+        "words": 299,
+        "n_trials": 49,
+        "wer": 3.3445
+      },
+      "2023.09.03": {
+        "edits": 15,
+        "words": 183,
+        "n_trials": 34,
+        "wer": 8.1967
+      },
+      "2023.09.24": {
+        "edits": 15,
+        "words": 196,
+        "n_trials": 35,
+        "wer": 7.6531
+      },
+      "2023.09.29": {
+        "edits": 21,
+        "words": 349,
+        "n_trials": 48,
+        "wer": 6.0172
+      },
+      "2023.10.01": {
+        "edits": 21,
+        "words": 313,
+        "n_trials": 44,
+        "wer": 6.7093
+      },
+      "2023.10.06": {
+        "edits": 6,
+        "words": 222,
+        "n_trials": 36,
+        "wer": 2.7027
+      },
+      "2023.10.08": {
+        "edits": 23,
+        "words": 150,
+        "n_trials": 17,
+        "wer": 15.3333
+      },
+      "2023.10.13": {
+        "edits": 69,
+        "words": 242,
+        "n_trials": 44,
+        "wer": 28.5124
+      },
+      "2023.10.15": {
+        "edits": 22,
+        "words": 336,
+        "n_trials": 44,
+        "wer": 6.5476
+      },
+      "2023.10.20": {
+        "edits": 10,
+        "words": 71,
+        "n_trials": 9,
+        "wer": 14.0845
+      },
+      "2023.10.22": {
+        "edits": 22,
+        "words": 213,
+        "n_trials": 33,
+        "wer": 10.3286
+      },
+      "2023.11.03": {
+        "edits": 55,
+        "words": 342,
+        "n_trials": 50,
+        "wer": 16.0819
+      },
+      "2023.11.04": {
+        "edits": 0,
+        "words": 80,
+        "n_trials": 15,
+        "wer": 0.0
+      },
+      "2023.11.17": {
+        "edits": 1,
+        "words": 168,
+        "n_trials": 25,
+        "wer": 0.5952
+      },
+      "2023.11.19": {
+        "edits": 3,
+        "words": 130,
+        "n_trials": 20,
+        "wer": 2.3077
+      },
+      "2023.11.26": {
+        "edits": 34,
+        "words": 278,
+        "n_trials": 44,
+        "wer": 12.2302
+      },
+      "2023.12.03": {
+        "edits": 4,
+        "words": 212,
+        "n_trials": 34,
+        "wer": 1.8868
+      },
+      "2023.12.08": {
+        "edits": 7,
+        "words": 333,
+        "n_trials": 50,
+        "wer": 2.1021
+      },
+      "2023.12.10": {
+        "edits": 2,
+        "words": 168,
+        "n_trials": 25,
+        "wer": 1.1905
+      },
+      "2023.12.17": {
+        "edits": 13,
+        "words": 233,
+        "n_trials": 30,
+        "wer": 5.5794
+      },
+      "2023.12.29": {
+        "edits": 18,
+        "words": 333,
+        "n_trials": 50,
+        "wer": 5.4054
+      },
+      "2024.02.25": {
+        "edits": 3,
+        "words": 164,
+        "n_trials": 23,
+        "wer": 1.8293
+      },
+      "2024.03.08": {
+        "edits": 17,
+        "words": 161,
+        "n_trials": 24,
+        "wer": 10.559
+      },
+      "2024.03.15": {
+        "edits": 53,
+        "words": 362,
+        "n_trials": 48,
+        "wer": 14.6409
+      },
+      "2024.03.17": {
+        "edits": 8,
+        "words": 336,
+        "n_trials": 48,
+        "wer": 2.381
+      },
+      "2024.05.10": {
+        "edits": 9,
+        "words": 156,
+        "n_trials": 25,
+        "wer": 5.7692
+      },
+      "2024.06.14": {
+        "edits": 8,
+        "words": 151,
+        "n_trials": 25,
+        "wer": 5.298
+      },
+      "2024.07.19": {
+        "edits": 29,
+        "words": 350,
+        "n_trials": 48,
+        "wer": 8.2857
+      },
+      "2024.07.21": {
+        "edits": 6,
+        "words": 345,
+        "n_trials": 46,
+        "wer": 1.7391
+      },
+      "2024.07.28": {
+        "edits": 11,
+        "words": 305,
+        "n_trials": 48,
+        "wer": 3.6066
+      },
+      "2025.01.10": {
+        "edits": 47,
+        "words": 173,
+        "n_trials": 23,
+        "wer": 27.1676
+      },
+      "2025.01.12": {
+        "edits": 7,
+        "words": 298,
+        "n_trials": 47,
+        "wer": 2.349
+      },
+      "2025.03.14": {
+        "edits": 44,
+        "words": 162,
+        "n_trials": 24,
+        "wer": 27.1605
+      },
+      "2025.03.16": {
+        "edits": 15,
+        "words": 172,
+        "n_trials": 24,
+        "wer": 8.7209
+      },
+      "2025.03.30": {
+        "edits": 46,
+        "words": 204,
+        "n_trials": 30,
+        "wer": 22.549
+      },
+      "2025.04.13": {
+        "edits": 19,
+        "words": 159,
+        "n_trials": 25,
+        "wer": 11.9497
+      }
+    }
+  },
+  "swept_best": {
+    "acs": 0.325,
+    "alpha": 0.55,
+    "word_bonus": 0.0,
+    "pooled_wer": 7.8666,
+    "equal_day_wer_mean": 8.243,
+    "equal_day_wer_sd": 7.2856,
+    "n_days": 41,
+    "n_trials": 1426,
+    "exact_match_pct": 71.32,
+    "word_errors": 743,
+    "ref_words": 9445,
+    "hyp_words": 9424,
+    "per_day": {
+      "2023.08.13": {
+        "edits": 11,
+        "words": 230,
+        "n_trials": 35,
+        "wer": 4.7826
+      },
+      "2023.08.18": {
+        "edits": 10,
+        "words": 277,
+        "n_trials": 49,
+        "wer": 3.6101
+      },
+      "2023.08.20": {
+        "edits": 7,
+        "words": 292,
+        "n_trials": 48,
+        "wer": 2.3973
+      },
+      "2023.08.25": {
+        "edits": 8,
+        "words": 159,
+        "n_trials": 25,
+        "wer": 5.0314
+      },
+      "2023.08.27": {
+        "edits": 21,
+        "words": 138,
+        "n_trials": 25,
+        "wer": 15.2174
+      },
+      "2023.09.01": {
+        "edits": 10,
+        "words": 299,
+        "n_trials": 49,
+        "wer": 3.3445
+      },
+      "2023.09.03": {
+        "edits": 14,
+        "words": 183,
+        "n_trials": 34,
+        "wer": 7.6503
+      },
+      "2023.09.24": {
+        "edits": 13,
+        "words": 196,
+        "n_trials": 35,
+        "wer": 6.6327
+      },
+      "2023.09.29": {
+        "edits": 21,
+        "words": 349,
+        "n_trials": 48,
+        "wer": 6.0172
+      },
+      "2023.10.01": {
+        "edits": 22,
+        "words": 313,
+        "n_trials": 44,
+        "wer": 7.0288
+      },
+      "2023.10.06": {
+        "edits": 6,
+        "words": 222,
+        "n_trials": 36,
+        "wer": 2.7027
+      },
+      "2023.10.08": {
+        "edits": 24,
+        "words": 150,
+        "n_trials": 17,
+        "wer": 16.0
+      },
+      "2023.10.13": {
+        "edits": 67,
+        "words": 242,
+        "n_trials": 44,
+        "wer": 27.686
+      },
+      "2023.10.15": {
+        "edits": 19,
+        "words": 336,
+        "n_trials": 44,
+        "wer": 5.6548
+      },
+      "2023.10.20": {
+        "edits": 9,
+        "words": 71,
+        "n_trials": 9,
+        "wer": 12.6761
+      },
+      "2023.10.22": {
+        "edits": 22,
+        "words": 213,
+        "n_trials": 33,
+        "wer": 10.3286
+      },
+      "2023.11.03": {
+        "edits": 53,
+        "words": 342,
+        "n_trials": 50,
+        "wer": 15.4971
+      },
+      "2023.11.04": {
+        "edits": 0,
+        "words": 80,
+        "n_trials": 15,
+        "wer": 0.0
+      },
+      "2023.11.17": {
+        "edits": 1,
+        "words": 168,
+        "n_trials": 25,
+        "wer": 0.5952
+      },
+      "2023.11.19": {
+        "edits": 3,
+        "words": 130,
+        "n_trials": 20,
+        "wer": 2.3077
+      },
+      "2023.11.26": {
+        "edits": 30,
+        "words": 278,
+        "n_trials": 44,
+        "wer": 10.7914
+      },
+      "2023.12.03": {
+        "edits": 4,
+        "words": 212,
+        "n_trials": 34,
+        "wer": 1.8868
+      },
+      "2023.12.08": {
+        "edits": 7,
+        "words": 333,
+        "n_trials": 50,
+        "wer": 2.1021
+      },
+      "2023.12.10": {
+        "edits": 2,
+        "words": 168,
+        "n_trials": 25,
+        "wer": 1.1905
+      },
+      "2023.12.17": {
+        "edits": 13,
+        "words": 233,
+        "n_trials": 30,
+        "wer": 5.5794
+      },
+      "2023.12.29": {
+        "edits": 22,
+        "words": 333,
+        "n_trials": 50,
+        "wer": 6.6066
+      },
+      "2024.02.25": {
+        "edits": 3,
+        "words": 164,
+        "n_trials": 23,
+        "wer": 1.8293
+      },
+      "2024.03.08": {
+        "edits": 17,
+        "words": 161,
+        "n_trials": 24,
+        "wer": 10.559
+      },
+      "2024.03.15": {
+        "edits": 50,
+        "words": 362,
+        "n_trials": 48,
+        "wer": 13.8122
+      },
+      "2024.03.17": {
+        "edits": 8,
+        "words": 336,
+        "n_trials": 48,
+        "wer": 2.381
+      },
+      "2024.05.10": {
+        "edits": 9,
+        "words": 156,
+        "n_trials": 25,
+        "wer": 5.7692
+      },
+      "2024.06.14": {
+        "edits": 8,
+        "words": 151,
+        "n_trials": 25,
+        "wer": 5.298
+      },
+      "2024.07.19": {
+        "edits": 33,
+        "words": 350,
+        "n_trials": 48,
+        "wer": 9.4286
+      },
+      "2024.07.21": {
+        "edits": 6,
+        "words": 345,
+        "n_trials": 46,
+        "wer": 1.7391
+      },
+      "2024.07.28": {
+        "edits": 12,
+        "words": 305,
+        "n_trials": 48,
+        "wer": 3.9344
+      },
+      "2025.01.10": {
+        "edits": 47,
+        "words": 173,
+        "n_trials": 23,
+        "wer": 27.1676
+      },
+      "2025.01.12": {
+        "edits": 7,
+        "words": 298,
+        "n_trials": 47,
+        "wer": 2.349
+      },
+      "2025.03.14": {
+        "edits": 44,
+        "words": 162,
+        "n_trials": 24,
+        "wer": 27.1605
+      },
+      "2025.03.16": {
+        "edits": 15,
+        "words": 172,
+        "n_trials": 24,
+        "wer": 8.7209
+      },
+      "2025.03.30": {
+        "edits": 46,
+        "words": 204,
+        "n_trials": 30,
+        "wer": 22.549
+      },
+      "2025.04.13": {
+        "edits": 19,
+        "words": 159,
+        "n_trials": 25,
+        "wer": 11.9497
+      }
+    }
+  }
+}

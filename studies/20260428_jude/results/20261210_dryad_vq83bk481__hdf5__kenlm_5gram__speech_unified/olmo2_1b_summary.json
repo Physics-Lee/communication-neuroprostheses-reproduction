@@ -1,0 +1,189 @@
+{
+  "arm": "jude26b_t17",
+  "model": "D:\\repositories\\20260710_Design_of_Large_Corpus\\LLM\\OLMo-2-0425-1B",
+  "dtype": "bfloat16",
+  "prefix_token": "<|endoftext|>",
+  "prefix_ids": [
+    100257
+  ],
+  "n_trials": 417,
+  "n_aug_cands": 65563,
+  "elapsed_sec": 66.99,
+  "peak_vram_gb": 3.12,
+  "fixed": {
+    "acs": 0.3,
+    "alpha": 0.55,
+    "word_bonus": 0.0,
+    "pooled_wer": 47.1324,
+    "equal_day_wer_mean": 48.6861,
+    "equal_day_wer_sd": 15.4136,
+    "n_days": 12,
+    "n_trials": 417,
+    "exact_match_pct": 16.55,
+    "word_errors": 1093,
+    "ref_words": 2319,
+    "hyp_words": 2246,
+    "per_day": {
+      "2024.03.26": {
+        "edits": 72,
+        "words": 184,
+        "n_trials": 40,
+        "wer": 39.1304
+      },
+      "2024.04.02": {
+        "edits": 40,
+        "words": 64,
+        "n_trials": 11,
+        "wer": 62.5
+      },
+      "2024.04.15": {
+        "edits": 119,
+        "words": 232,
+        "n_trials": 40,
+        "wer": 51.2931
+      },
+      "2024.04.16": {
+        "edits": 138,
+        "words": 252,
+        "n_trials": 40,
+        "wer": 54.7619
+      },
+      "2024.04.17": {
+        "edits": 14,
+        "words": 29,
+        "n_trials": 6,
+        "wer": 48.2759
+      },
+      "2024.05.06": {
+        "edits": 95,
+        "words": 243,
+        "n_trials": 40,
+        "wer": 39.0947
+      },
+      "2024.05.07": {
+        "edits": 64,
+        "words": 257,
+        "n_trials": 40,
+        "wer": 24.9027
+      },
+      "2024.05.13": {
+        "edits": 160,
+        "words": 233,
+        "n_trials": 40,
+        "wer": 68.6695
+      },
+      "2024.05.14": {
+        "edits": 73,
+        "words": 269,
+        "n_trials": 40,
+        "wer": 27.1375
+      },
+      "2024.05.28": {
+        "edits": 159,
+        "words": 234,
+        "n_trials": 40,
+        "wer": 67.9487
+      },
+      "2024.08.12": {
+        "edits": 55,
+        "words": 169,
+        "n_trials": 40,
+        "wer": 32.5444
+      },
+      "2024.08.13": {
+        "edits": 104,
+        "words": 153,
+        "n_trials": 40,
+        "wer": 67.9739
+      }
+    }
+  },
+  "swept_best": {
+    "acs": 0.36,
+    "alpha": 0.3,
+    "word_bonus": 0.0,
+    "pooled_wer": 46.658,
+    "equal_day_wer_mean": 48.0293,
+    "equal_day_wer_sd": 15.3149,
+    "n_days": 12,
+    "n_trials": 417,
+    "exact_match_pct": 16.79,
+    "word_errors": 1082,
+    "ref_words": 2319,
+    "hyp_words": 2272,
+    "per_day": {
+      "2024.03.26": {
+        "edits": 63,
+        "words": 184,
+        "n_trials": 40,
+        "wer": 34.2391
+      },
+      "2024.04.02": {
+        "edits": 39,
+        "words": 64,
+        "n_trials": 11,
+        "wer": 60.9375
+      },
+      "2024.04.15": {
+        "edits": 126,
+        "words": 232,
+        "n_trials": 40,
+        "wer": 54.3103
+      },
+      "2024.04.16": {
+        "edits": 134,
+        "words": 252,
+        "n_trials": 40,
+        "wer": 53.1746
+      },
+      "2024.04.17": {
+        "edits": 14,
+        "words": 29,
+        "n_trials": 6,
+        "wer": 48.2759
+      },
+      "2024.05.06": {
+        "edits": 97,
+        "words": 243,
+        "n_trials": 40,
+        "wer": 39.9177
+      },
+      "2024.05.07": {
+        "edits": 64,
+        "words": 257,
+        "n_trials": 40,
+        "wer": 24.9027
+      },
+      "2024.05.13": {
+        "edits": 158,
+        "words": 233,
+        "n_trials": 40,
+        "wer": 67.8112
+      },
+      "2024.05.14": {
+        "edits": 76,
+        "words": 269,
+        "n_trials": 40,
+        "wer": 28.2528
+      },
+      "2024.05.28": {
+        "edits": 157,
+        "words": 234,
+        "n_trials": 40,
+        "wer": 67.094
+      },
+      "2024.08.12": {
+        "edits": 52,
+        "words": 169,
+        "n_trials": 40,
+        "wer": 30.7692
+      },
+      "2024.08.13": {
+        "edits": 102,
+        "words": 153,
+        "n_trials": 40,
+        "wer": 66.6667
+      }
+    }
+  }
+}
