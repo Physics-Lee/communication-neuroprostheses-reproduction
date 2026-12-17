@@ -1,0 +1,979 @@
+##### 01_build_kenlm_decoder.log #####
+=== [2026-12-14 18:16:40] Step 1.1: System info & install build dependencies ===
+CPU threads: 128
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          30G  9.3G   21G  31% /
+/dev/md0         50G   26G   25G  51% /root/autodl-tmp
+Get:1 https://repo.huaweicloud.com/ubuntu focal InRelease [265 kB]
+Get:2 https://repo.huaweicloud.com/ubuntu focal-backports InRelease [128 kB]
+Get:3 https://repo.huaweicloud.com/ubuntu focal-proposed InRelease [277 kB]
+Get:4 https://repo.huaweicloud.com/ubuntu focal-security InRelease [128 kB]
+Get:5 https://repo.huaweicloud.com/ubuntu focal-updates InRelease [128 kB]
+Get:6 https://repo.huaweicloud.com/ubuntu focal/main Sources [1079 kB]
+Get:7 https://repo.huaweicloud.com/ubuntu focal/restricted Sources [7198 B]
+Get:8 https://repo.huaweicloud.com/ubuntu focal/universe Sources [12.3 MB]
+Get:9 https://repo.huaweicloud.com/ubuntu focal/multiverse Sources [208 kB]
+Get:10 https://repo.huaweicloud.com/ubuntu focal/main amd64 Packages [1275 kB]
+Get:11 https://repo.huaweicloud.com/ubuntu focal/universe amd64 Packages [11.3 MB]
+Get:12 https://repo.huaweicloud.com/ubuntu focal/restricted amd64 Packages [33.4 kB]
+Get:13 https://repo.huaweicloud.com/ubuntu focal/multiverse amd64 Packages [177 kB]
+Get:14 https://repo.huaweicloud.com/ubuntu focal-backports/universe Sources [11.7 kB]
+Get:15 https://repo.huaweicloud.com/ubuntu focal-backports/main Sources [10.9 kB]
+Get:16 https://repo.huaweicloud.com/ubuntu focal-backports/universe amd64 Packages [28.4 kB]
+Get:17 https://repo.huaweicloud.com/ubuntu focal-backports/main amd64 Packages [54.7 kB]
+Get:18 https://repo.huaweicloud.com/ubuntu focal-proposed/restricted Sources [6506 B]
+Get:19 https://repo.huaweicloud.com/ubuntu focal-proposed/universe Sources [7828 B]
+Get:20 https://repo.huaweicloud.com/ubuntu focal-proposed/main Sources [21.9 kB]
+Get:21 https://repo.huaweicloud.com/ubuntu focal-proposed/restricted amd64 Packages [669 kB]
+Get:22 https://repo.huaweicloud.com/ubuntu focal-proposed/main amd64 Packages [414 kB]
+Get:23 https://repo.huaweicloud.com/ubuntu focal-proposed/multiverse amd64 Packages [933 B]
+Get:24 https://repo.huaweicloud.com/ubuntu focal-proposed/universe amd64 Packages [46.2 kB]
+Get:25 https://repo.huaweicloud.com/ubuntu focal-security/universe Sources [318 kB]
+Get:26 https://repo.huaweicloud.com/ubuntu focal-security/multiverse Sources [24.8 kB]
+Get:27 https://repo.huaweicloud.com/ubuntu focal-security/main Sources [424 kB]
+Get:28 https://repo.huaweicloud.com/ubuntu focal-security/restricted Sources [68.4 kB]
+Get:29 https://repo.huaweicloud.com/ubuntu focal-security/universe amd64 Packages [1300 kB]
+Get:30 https://repo.huaweicloud.com/ubuntu focal-security/multiverse amd64 Packages [32.5 kB]
+Get:31 https://repo.huaweicloud.com/ubuntu focal-security/restricted amd64 Packages [4710 kB]
+Get:32 https://repo.huaweicloud.com/ubuntu focal-security/main amd64 Packages [4368 kB]
+Get:33 https://repo.huaweicloud.com/ubuntu focal-updates/multiverse Sources [37.3 kB]
+Get:34 https://repo.huaweicloud.com/ubuntu focal-updates/universe Sources [521 kB]
+Get:35 https://repo.huaweicloud.com/ubuntu focal-updates/main Sources [791 kB]
+Get:36 https://repo.huaweicloud.com/ubuntu focal-updates/restricted Sources [69.9 kB]
+Get:37 https://repo.huaweicloud.com/ubuntu focal-updates/universe amd64 Packages [1588 kB]
+Get:38 https://repo.huaweicloud.com/ubuntu focal-updates/multiverse amd64 Packages [36.2 kB]
+Get:39 https://repo.huaweicloud.com/ubuntu focal-updates/main amd64 Packages [4850 kB]
+Get:40 https://repo.huaweicloud.com/ubuntu focal-updates/restricted amd64 Packages [4904 kB]
+Fetched 52.7 MB in 7s (7059 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+liblzma-dev is already the newest version (5.2.4-1ubuntu1.1).
+liblzma-dev set to manually installed.
+zlib1g-dev is already the newest version (1:1.2.11.dfsg-2ubuntu1.5).
+zlib1g-dev set to manually installed.
+build-essential is already the newest version (12.8ubuntu1.1).
+cmake is already the newest version (3.16.3-1ubuntu1.20.04.1).
+The following additional packages will be installed:
+  bzip2-doc libboost-atomic1.71-dev libboost-atomic1.71.0
+  libboost-chrono1.71-dev libboost-chrono1.71.0 libboost-date-time1.71-dev
+  libboost-date-time1.71.0 libboost-program-options1.71-dev
+  libboost-program-options1.71.0 libboost-serialization1.71-dev
+  libboost-serialization1.71.0 libboost-system1.71-dev libboost-system1.71.0
+  libboost-test1.71-dev libboost-test1.71.0 libboost-thread1.71-dev
+  libboost-thread1.71.0 libboost1.71-dev
+Suggested packages:
+  libboost1.71-doc libboost-container1.71-dev libboost-context1.71-dev
+  libboost-contract1.71-dev libboost-coroutine1.71-dev
+  libboost-exception1.71-dev libboost-fiber1.71-dev
+  libboost-filesystem1.71-dev libboost-graph1.71-dev
+  libboost-graph-parallel1.71-dev libboost-iostreams1.71-dev
+  libboost-locale1.71-dev libboost-log1.71-dev libboost-math1.71-dev
+  libboost-mpi1.71-dev libboost-mpi-python1.71-dev libboost-numpy1.71-dev
+  libboost-python1.71-dev libboost-random1.71-dev libboost-regex1.71-dev
+  libboost-stacktrace1.71-dev libboost-timer1.71-dev
+  libboost-type-erasure1.71-dev libboost-wave1.71-dev libboost1.71-tools-dev
+  libmpfrc++-dev libntl-dev libeigen3-doc
+The following NEW packages will be installed:
+  bzip2-doc libboost-atomic1.71-dev libboost-atomic1.71.0
+  libboost-chrono1.71-dev libboost-chrono1.71.0 libboost-date-time1.71-dev
+  libboost-date-time1.71.0 libboost-program-options-dev
+  libboost-program-options1.71-dev libboost-program-options1.71.0
+  libboost-serialization1.71-dev libboost-serialization1.71.0
+  libboost-system-dev libboost-system1.71-dev libboost-system1.71.0
+  libboost-test-dev libboost-test1.71-dev libboost-test1.71.0
+  libboost-thread-dev libboost-thread1.71-dev libboost-thread1.71.0
+  libboost1.71-dev libbz2-dev libeigen3-dev time
+0 upgraded, 25 newly installed, 0 to remove and 187 not upgraded.
+Need to get 15.0 MB of archives.
+After this operation, 190 MB of additional disk space will be used.
+Get:1 https://repo.huaweicloud.com/ubuntu focal/main amd64 time amd64 1.7-25.1build1 [26.2 kB]
+Get:2 https://repo.huaweicloud.com/ubuntu focal/main amd64 bzip2-doc all 1.0.8-2 [501 kB]
+Get:3 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost1.71-dev amd64 1.71.0-6ubuntu6 [9068 kB]
+Get:4 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-atomic1.71.0 amd64 1.71.0-6ubuntu6 [205 kB]
+Get:5 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-atomic1.71-dev amd64 1.71.0-6ubuntu6 [205 kB]
+Get:6 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-chrono1.71.0 amd64 1.71.0-6ubuntu6 [217 kB]
+Get:7 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-chrono1.71-dev amd64 1.71.0-6ubuntu6 [225 kB]
+Get:8 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-date-time1.71.0 amd64 1.71.0-6ubuntu6 [219 kB]
+Get:9 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-serialization1.71.0 amd64 1.71.0-6ubuntu6 [302 kB]
+Get:10 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-serialization1.71-dev amd64 1.71.0-6ubuntu6 [344 kB]
+Get:11 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-date-time1.71-dev amd64 1.71.0-6ubuntu6 [228 kB]
+Get:12 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-program-options1.71.0 amd64 1.71.0-6ubuntu6 [342 kB]
+Get:13 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-program-options1.71-dev amd64 1.71.0-6ubuntu6 [374 kB]
+Get:14 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-program-options-dev amd64 1.71.0.0ubuntu2 [3408 B]
+Get:15 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-system1.71.0 amd64 1.71.0-6ubuntu6 [205 kB]
+Get:16 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-system1.71-dev amd64 1.71.0-6ubuntu6 [205 kB]
+Get:17 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-system-dev amd64 1.71.0.0ubuntu2 [3536 B]
+Get:18 https://repo.huaweicloud.com/ubuntu focal/universe amd64 libboost-test1.71.0 amd64 1.71.0-6ubuntu6 [437 kB]
+Get:19 https://repo.huaweicloud.com/ubuntu focal/universe amd64 libboost-test1.71-dev amd64 1.71.0-6ubuntu6 [513 kB]
+Get:20 https://repo.huaweicloud.com/ubuntu focal/universe amd64 libboost-test-dev amd64 1.71.0.0ubuntu2 [3424 B]
+Get:21 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-thread1.71.0 amd64 1.71.0-6ubuntu6 [249 kB]
+Get:22 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-thread1.71-dev amd64 1.71.0-6ubuntu6 [258 kB]
+Get:23 https://repo.huaweicloud.com/ubuntu focal/main amd64 libboost-thread-dev amd64 1.71.0.0ubuntu2 [3416 B]
+Get:24 https://repo.huaweicloud.com/ubuntu focal/main amd64 libbz2-dev amd64 1.0.8-2 [30.2 kB]
+Get:25 https://repo.huaweicloud.com/ubuntu focal/universe amd64 libeigen3-dev all 3.3.7-2 [815 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 15.0 MB in 2s (6932 kB/s)
+Selecting previously unselected package time.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 45162 files and directories currently installed.)
+Preparing to unpack .../00-time_1.7-25.1build1_amd64.deb ...
+Unpacking time (1.7-25.1build1) ...
+Selecting previously unselected package bzip2-doc.
+Preparing to unpack .../01-bzip2-doc_1.0.8-2_all.deb ...
+Unpacking bzip2-doc (1.0.8-2) ...
+Selecting previously unselected package libboost1.71-dev:amd64.
+Preparing to unpack .../02-libboost1.71-dev_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-atomic1.71.0:amd64.
+Preparing to unpack .../03-libboost-atomic1.71.0_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-atomic1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-atomic1.71-dev:amd64.
+Preparing to unpack .../04-libboost-atomic1.71-dev_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-atomic1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-chrono1.71.0:amd64.
+Preparing to unpack .../05-libboost-chrono1.71.0_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-chrono1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-chrono1.71-dev:amd64.
+Preparing to unpack .../06-libboost-chrono1.71-dev_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-chrono1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-date-time1.71.0:amd64.
+Preparing to unpack .../07-libboost-date-time1.71.0_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-date-time1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-serialization1.71.0:amd64.
+Preparing to unpack .../08-libboost-serialization1.71.0_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-serialization1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-serialization1.71-dev:amd64.
+Preparing to unpack .../09-libboost-serialization1.71-dev_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-serialization1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-date-time1.71-dev:amd64.
+Preparing to unpack .../10-libboost-date-time1.71-dev_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-date-time1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-program-options1.71.0:amd64.
+Preparing to unpack .../11-libboost-program-options1.71.0_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-program-options1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-program-options1.71-dev:amd64.
+Preparing to unpack .../12-libboost-program-options1.71-dev_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-program-options1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-program-options-dev:amd64.
+Preparing to unpack .../13-libboost-program-options-dev_1.71.0.0ubuntu2_amd64.deb ...
+Unpacking libboost-program-options-dev:amd64 (1.71.0.0ubuntu2) ...
+Selecting previously unselected package libboost-system1.71.0:amd64.
+Preparing to unpack .../14-libboost-system1.71.0_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-system1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-system1.71-dev:amd64.
+Preparing to unpack .../15-libboost-system1.71-dev_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-system1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-system-dev:amd64.
+Preparing to unpack .../16-libboost-system-dev_1.71.0.0ubuntu2_amd64.deb ...
+Unpacking libboost-system-dev:amd64 (1.71.0.0ubuntu2) ...
+Selecting previously unselected package libboost-test1.71.0:amd64.
+Preparing to unpack .../17-libboost-test1.71.0_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-test1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-test1.71-dev:amd64.
+Preparing to unpack .../18-libboost-test1.71-dev_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-test1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-test-dev:amd64.
+Preparing to unpack .../19-libboost-test-dev_1.71.0.0ubuntu2_amd64.deb ...
+Unpacking libboost-test-dev:amd64 (1.71.0.0ubuntu2) ...
+Selecting previously unselected package libboost-thread1.71.0:amd64.
+Preparing to unpack .../20-libboost-thread1.71.0_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-thread1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-thread1.71-dev:amd64.
+Preparing to unpack .../21-libboost-thread1.71-dev_1.71.0-6ubuntu6_amd64.deb ...
+Unpacking libboost-thread1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Selecting previously unselected package libboost-thread-dev:amd64.
+Preparing to unpack .../22-libboost-thread-dev_1.71.0.0ubuntu2_amd64.deb ...
+Unpacking libboost-thread-dev:amd64 (1.71.0.0ubuntu2) ...
+Selecting previously unselected package libbz2-dev:amd64.
+Preparing to unpack .../23-libbz2-dev_1.0.8-2_amd64.deb ...
+Unpacking libbz2-dev:amd64 (1.0.8-2) ...
+Selecting previously unselected package libeigen3-dev.
+Preparing to unpack .../24-libeigen3-dev_3.3.7-2_all.deb ...
+Unpacking libeigen3-dev (3.3.7-2) ...
+Setting up bzip2-doc (1.0.8-2) ...
+Setting up time (1.7-25.1build1) ...
+Setting up libboost1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-chrono1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-date-time1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-atomic1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Setting up libeigen3-dev (3.3.7-2) ...
+Setting up libboost-test1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-thread1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-serialization1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-system1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-atomic1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Setting up libbz2-dev:amd64 (1.0.8-2) ...
+Setting up libboost-program-options1.71.0:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-program-options1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-chrono1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-system1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-test1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-program-options-dev:amd64 (1.71.0.0ubuntu2) ...
+Setting up libboost-serialization1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-date-time1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-thread1.71-dev:amd64 (1.71.0-6ubuntu6) ...
+Setting up libboost-system-dev:amd64 (1.71.0.0ubuntu2) ...
+Setting up libboost-test-dev:amd64 (1.71.0.0ubuntu2) ...
+Setting up libboost-thread-dev:amd64 (1.71.0.0ubuntu2) ...
+Processing triggers for libc-bin (2.31-0ubuntu9.9) ...
+=== [2026-12-14 18:16:56] Step 1.2: Clone & build KenLM static libraries ===
+由于学术加速存在安全漏洞，即日起AutoDL停止维护学术加速，建议您可以使用三方资源:
+ - GitHub: https://ghproxy.com/
+ - HuggingFace: https://hf-mirror.com/
+
+Cloning into '/root/kenlm'...
+-- The C compiler identification is GNU 9.4.0
+-- The CXX compiler identification is GNU 9.4.0
+-- Check for working C compiler: /usr/bin/cc
+-- Check for working C compiler: /usr/bin/cc -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Check for working CXX compiler: /usr/bin/c++
+-- Check for working CXX compiler: /usr/bin/c++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.71.0/BoostConfig.cmake (found suitable version "1.71.0", minimum required is "1.41.0") found components: program_options system thread unit_test_framework 
+-- Check if compiler accepts -pthread
+-- Check if compiler accepts -pthread - yes
+-- Found Threads: TRUE  
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.2.11") 
+-- Found BZip2: /usr/lib/x86_64-linux-gnu/libbz2.so (found version "1.0.8") 
+-- Looking for BZ2_bzCompressInit
+-- Looking for BZ2_bzCompressInit - found
+-- Looking for lzma_auto_decoder in /usr/lib/x86_64-linux-gnu/liblzma.so
+-- Looking for lzma_auto_decoder in /usr/lib/x86_64-linux-gnu/liblzma.so - found
+-- Looking for lzma_easy_encoder in /usr/lib/x86_64-linux-gnu/liblzma.so
+-- Looking for lzma_easy_encoder in /usr/lib/x86_64-linux-gnu/liblzma.so - found
+-- Looking for lzma_lzma_preset in /usr/lib/x86_64-linux-gnu/liblzma.so
+-- Looking for lzma_lzma_preset in /usr/lib/x86_64-linux-gnu/liblzma.so - found
+-- Found LibLZMA: /usr/lib/x86_64-linux-gnu/liblzma.so (found version "5.2.4") 
+-- Looking for clock_gettime in rt
+-- Looking for clock_gettime in rt - found
+-- Found OpenMP_C: -fopenmp (found version "4.5") 
+-- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+-- Found OpenMP: TRUE (found version "4.5")  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /root/kenlm/build
+Scanning dependencies of target kenlm_util
+[  1%] Building CXX object util/CMakeFiles/kenlm_util.dir/double-conversion/fast-dtoa.cc.o
+[  3%] Building CXX object util/CMakeFiles/kenlm_util.dir/double-conversion/bignum.cc.o
+[  5%] Building CXX object util/CMakeFiles/kenlm_util.dir/double-conversion/fixed-dtoa.cc.o
+[  9%] Building CXX object util/CMakeFiles/kenlm_util.dir/double-conversion/cached-powers.cc.o
+[  9%] Building CXX object util/CMakeFiles/kenlm_util.dir/double-conversion/bignum-dtoa.cc.o
+[ 13%] Building CXX object util/CMakeFiles/kenlm_util.dir/double-conversion/string-to-double.cc.o
+[ 13%] Building CXX object util/CMakeFiles/kenlm_util.dir/double-conversion/double-to-string.cc.o
+[ 15%] Building CXX object util/CMakeFiles/kenlm_util.dir/double-conversion/strtod.cc.o
+[ 17%] Building CXX object util/CMakeFiles/kenlm_util.dir/stream/chain.cc.o
+[ 19%] Building CXX object util/CMakeFiles/kenlm_util.dir/stream/rewindable_stream.cc.o
+[ 21%] Building CXX object util/CMakeFiles/kenlm_util.dir/exception.cc.o
+[ 23%] Building CXX object util/CMakeFiles/kenlm_util.dir/ersatz_progress.cc.o
+[ 25%] Building CXX object util/CMakeFiles/kenlm_util.dir/stream/line_input.cc.o
+[ 31%] Building CXX object util/CMakeFiles/kenlm_util.dir/stream/count_records.cc.o
+[ 31%] Building CXX object util/CMakeFiles/kenlm_util.dir/stream/io.cc.o
+[ 31%] Building CXX object util/CMakeFiles/kenlm_util.dir/stream/multi_progress.cc.o
+[ 33%] Building CXX object util/CMakeFiles/kenlm_util.dir/bit_packing.cc.o
+[ 35%] Building CXX object util/CMakeFiles/kenlm_util.dir/file.cc.o
+[ 37%] Building CXX object util/CMakeFiles/kenlm_util.dir/float_to_string.cc.o
+[ 39%] Building CXX object util/CMakeFiles/kenlm_util.dir/file_piece.cc.o
+[ 41%] Building CXX object util/CMakeFiles/kenlm_util.dir/integer_to_string.cc.o
+[ 47%] Building CXX object util/CMakeFiles/kenlm_util.dir/usage.cc.o
+[ 47%] Building CXX object util/CMakeFiles/kenlm_util.dir/murmur_hash.cc.o
+[ 47%] Building CXX object util/CMakeFiles/kenlm_util.dir/mmap.cc.o
+[ 50%] Building CXX object util/CMakeFiles/kenlm_util.dir/parallel_read.cc.o
+[ 50%] Building CXX object util/CMakeFiles/kenlm_util.dir/pool.cc.o
+[ 52%] Building CXX object util/CMakeFiles/kenlm_util.dir/read_compressed.cc.o
+[ 54%] Building CXX object util/CMakeFiles/kenlm_util.dir/string_piece.cc.o
+[ 58%] Building CXX object util/CMakeFiles/kenlm_util.dir/spaces.cc.o
+[ 58%] Building CXX object util/CMakeFiles/kenlm_util.dir/scoped.cc.o
+[ 60%] Linking CXX static library ../lib/libkenlm_util.a
+[ 60%] Built target kenlm_util
+Scanning dependencies of target kenlm
+[ 62%] Building CXX object lm/CMakeFiles/kenlm.dir/bhiksha.cc.o
+[ 64%] Building CXX object lm/CMakeFiles/kenlm.dir/read_arpa.cc.o
+[ 68%] Building CXX object lm/CMakeFiles/kenlm.dir/trie.cc.o
+[ 68%] Building CXX object lm/CMakeFiles/kenlm.dir/search_hashed.cc.o
+[ 76%] Building CXX object lm/CMakeFiles/kenlm.dir/binary_format.cc.o
+[ 78%] Building CXX object lm/CMakeFiles/kenlm.dir/vocab.cc.o
+[ 78%] Building CXX object lm/CMakeFiles/kenlm.dir/lm_exception.cc.o
+[ 78%] Building CXX object lm/CMakeFiles/kenlm.dir/model.cc.o
+[ 80%] Building CXX object lm/CMakeFiles/kenlm.dir/config.cc.o
+[ 80%] Building CXX object lm/CMakeFiles/kenlm.dir/common/model_buffer.cc.o
+[ 82%] Building CXX object lm/CMakeFiles/kenlm.dir/trie_sort.cc.o
+[ 84%] Building CXX object lm/CMakeFiles/kenlm.dir/quantize.cc.o
+[ 86%] Building CXX object lm/CMakeFiles/kenlm.dir/sizes.cc.o
+[ 90%] Building CXX object lm/CMakeFiles/kenlm.dir/virtual_interface.cc.o
+[ 90%] Building CXX object lm/CMakeFiles/kenlm.dir/value_build.cc.o
+[ 92%] Building CXX object lm/CMakeFiles/kenlm.dir/common/print.cc.o
+[ 98%] Building CXX object lm/CMakeFiles/kenlm.dir/search_trie.cc.o
+[ 98%] Building CXX object lm/CMakeFiles/kenlm.dir/common/size_option.cc.o
+[ 98%] Building CXX object lm/CMakeFiles/kenlm.dir/common/renumber.cc.o
+[100%] Linking CXX static library ../lib/libkenlm.a
+[100%] Built target kenlm
+[100%] Built target kenlm_util
+[ 58%] Built target kenlm_util
+[ 96%] Built target kenlm
+Scanning dependencies of target build_binary
+[ 98%] Building CXX object lm/CMakeFiles/build_binary.dir/build_binary_main.cc.o
+[100%] Linking CXX executable ../bin/build_binary
+[100%] Built target build_binary
+-rw-r--r-- 1 root root 1.5M Dec 14 18:17 /root/kenlm/build/lib/libkenlm.a
+-rw-r--r-- 1 root root 1.1M Dec 14 18:17 /root/kenlm/build/lib/libkenlm_util.a
+=== [2026-12-14 18:17:09] Step 1.3: Compile shared/tools/ctc_phoneme_kenlm.cc ===
+-rwxr-xr-x 1 root root 665K Dec 14 18:17 /root/bin/ctc_phoneme_kenlm
+Unknown arg: --help
+=== [2026-12-14 18:17:12] Step 1 DONE ===
+
+##### 02_download_kenlm5.log #####
+=== [2026-12-14 18:17:48] Step 2: Download Physics-Lee/bci-125k-5gram-kenlm ===
+
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]You have used a large amount of egress over the last 30 days. To protect our platform health, once you reach your account's max quota, your downloads will be throttled or blocked. If you regularly need more, you may consider upgrading your current user or organization plan to benefit from higher allowances.
+
+Fetching 6 files:  17%|█▋        | 1/6 [00:01<00:05,  1.20s/it]
+Fetching 6 files:  33%|███▎      | 2/6 [00:01<00:03,  1.25it/s]
+Fetching 6 files:  67%|██████▋   | 4/6 [00:02<00:01,  1.81it/s]
+Fetching 6 files:  83%|████████▎ | 5/6 [00:02<00:00,  2.22it/s]
+Fetching 6 files: 100%|██████████| 6/6 [06:02<00:00, 110.46s/it]
+Fetching 6 files: 100%|██████████| 6/6 [06:02<00:00, 60.36s/it] 
+Downloaded to: /root/autodl-tmp/communication-neuroprostheses-reproduction/studies/20240815_card/data/language_models/kenlm_5gram
+total 2.9G
+-rw-r--r-- 1 root root 2.9G Dec 14 18:23 G5.trie.bin
+-rw-r--r-- 1 root root 2.4K Dec 14 18:17 README.md
+-rw-r--r-- 1 root root  240 Dec 14 18:17 SHA256SUMS.txt
+-rw-r--r-- 1 root root 3.2M Dec 14 18:17 lexicon_numbers.txt
+-rw-r--r-- 1 root root 1.8M Dec 14 18:17 words.txt
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          30G  9.6G   21G  32% /
+/dev/md0         50G   29G   22G  57% /root/autodl-tmp
+=== [2026-12-14 18:23:53] Step 2 DONE ===
+
+##### 03_step6a_kenlm5_beam_search.log #####
+=== [2026-12-14 18:24:14] Verify SHA256SUMS of downloaded KenLM 5-gram ===
+G5.trie.bin: OK
+lexicon_numbers.txt: OK
+words.txt: OK
+=== [2026-12-14 18:24:27] Step 6a-1: First-pass 5-gram KenLM on Authors' Pretrained RNN ===
+[pack] 1426 trials packed in 1.03s
+  [ctc_phoneme_kenlm] LM order=5 load=0.323964s trie=0.18681s nodes=236112 words=125074 prons=125074 unigram(THE)=-2.97773 trials=1426 threads=16
+  [ctc_phoneme_kenlm] decoded 1426 trials in 6.73918s wall (73.1429 ms/trial CPU, 0.324147 ms/frame CPU, 91.7721 avg cands, 0 empty)
+  Maximum resident set size (kbytes): 3208892
+[RESULT] WER=8.64% (day=9.10+/-7.82%) | Oracle=4.16% | Exact=68.3% | Cands=91.8 | Empty=0 | Wall=7.6s | CPU=73.1ms/tr | RSS=3.06 GB
+{
+  "n_trials": 1426,
+  "n_days": 41,
+  "total_words": 9445,
+  "total_edits": 816,
+  "pooled_wer": 8.6395,
+  "day_mean_wer": 9.1023,
+  "day_sd_wer": 7.8172,
+  "oracle_wer": 4.1609,
+  "exact_match_pct": 68.3,
+  "exact_match_count": 974,
+  "empty_count": 0,
+  "avg_cands": 91.77,
+  "avg_cpu_ms_per_trial": 73.14,
+  "avg_cpu_ms_per_frame": 0.3241,
+  "wall_sec": 7.61,
+  "peak_rss_kb": 3208892,
+  "peak_rss_gb": 3.06,
+  "params": {
+    "lm": "studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin",
+    "logits": "studies/20240815_card/data/checkpoints/dryad_dncjsxm85/t15_pretrained_rnn_baseline/t15_logits_fixed.hdf5",
+    "ac_scale": 0.36,
+    "blank_penalty": 90.0,
+    "word_bonus": 0.5,
+    "sil_bonus": 0.0,
+    "smear": 1.0,
+    "boundary": "strict",
+    "free_close_penalty": 100.0,
+    "beam": 800,
+    "beam_margin": 22.0,
+    "topk": 12,
+    "phone_margin": 15.0,
+    "max_per_ctx": 12,
+    "nbest": 100,
+    "threads": 16
+  }
+}
+=== [2026-12-14 18:24:37] Step 6a-2: First-pass 5-gram KenLM on Our Full 120k Trained RNN ===
+[pack] 1426 trials packed in 1.00s
+  [ctc_phoneme_kenlm] LM order=5 load=0.180912s trie=0.162093s nodes=236112 words=125074 prons=125074 unigram(THE)=-2.97773 trials=1426 threads=16
+  [ctc_phoneme_kenlm] decoded 1426 trials in 6.86951s wall (74.6268 ms/trial CPU, 0.330723 ms/frame CPU, 92.4727 avg cands, 0 empty)
+  Maximum resident set size (kbytes): 3210136
+[RESULT] WER=8.76% (day=9.29+/-7.89%) | Oracle=4.04% | Exact=68.0% | Cands=92.5 | Empty=0 | Wall=7.7s | CPU=74.6ms/tr | RSS=3.061 GB
+{
+  "n_trials": 1426,
+  "n_days": 41,
+  "total_words": 9445,
+  "total_edits": 827,
+  "pooled_wer": 8.756,
+  "day_mean_wer": 9.2921,
+  "day_sd_wer": 7.8905,
+  "oracle_wer": 4.0445,
+  "exact_match_pct": 68.02,
+  "exact_match_count": 970,
+  "empty_count": 0,
+  "avg_cands": 92.47,
+  "avg_cpu_ms_per_trial": 74.63,
+  "avg_cpu_ms_per_frame": 0.3307,
+  "wall_sec": 7.67,
+  "peak_rss_kb": 3210136,
+  "peak_rss_gb": 3.061,
+  "params": {
+    "lm": "studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin",
+    "logits": "studies/20240815_card/results/20261208_full_120k/runtime/t15_logits_fixed.hdf5",
+    "ac_scale": 0.36,
+    "blank_penalty": 90.0,
+    "word_bonus": 0.5,
+    "sil_bonus": 0.0,
+    "smear": 1.0,
+    "boundary": "strict",
+    "free_close_penalty": 100.0,
+    "beam": 800,
+    "beam_margin": 22.0,
+    "topk": 12,
+    "phone_margin": 15.0,
+    "max_per_ctx": 12,
+    "nbest": 100,
+    "threads": 16
+  }
+}
+=== [2026-12-14 18:24:46] Step 6a DONE ===
+
+##### 04_step6b_opt_rescore.log #####
+=== [2026-12-14 18:27:21] Pre-download facebook/opt-6.7b PyTorch weights (skipping Flax/TF) ===
+
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]You have used a large amount of egress over the last 30 days. To protect our platform health, once you reach your account's max quota, your downloads will be throttled or blocked. If you regularly need more, you may consider upgrading your current user or organization plan to benefit from higher allowances.
+
+Fetching 11 files:   9%|▉         | 1/11 [00:01<00:10,  1.01s/it]
+Fetching 11 files:  18%|█▊        | 2/11 [00:01<00:05,  1.57it/s]
+Fetching 11 files:  45%|████▌     | 5/11 [00:01<00:01,  4.68it/s]
+Fetching 11 files:  64%|██████▎   | 7/11 [00:02<00:01,  3.64it/s]
+Fetching 11 files:  82%|████████▏ | 9/11 [00:03<00:00,  2.53it/s]
+Fetching 11 files:  91%|█████████ | 10/11 [14:27<02:59, 179.59s/it]
+Fetching 11 files: 100%|██████████| 11/11 [32:29<00:00, 386.19s/it]
+Fetching 11 files: 100%|██████████| 11/11 [32:29<00:00, 177.26s/it]
+OPT-6.7B cached at: /root/autodl-tmp/.cache/huggingface/hub/models--facebook--opt-6.7b/snapshots/a45aa65bbeb77c1558bc99bedc6779195462dab0
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          30G  9.6G   21G  32% /
+/dev/md0         50G   41G  9.3G  82% /root/autodl-tmp
+=== [2026-12-14 18:59:53] Step 6b-1: OPT-6.7B Rescoring on Authors' Pretrained RNN ===
+1426 trials
+loading rescoring LM from facebook/opt-6.7b (float16)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/516 [00:00<?, ?it/s]
+Loading weights:   6%|▌         | 30/516 [00:00<00:01, 285.21it/s]
+Loading weights:  11%|█▏        | 59/516 [00:00<00:01, 242.64it/s]
+Loading weights:  16%|█▋        | 84/516 [00:00<00:01, 243.01it/s]
+Loading weights:  21%|██        | 109/516 [00:00<00:01, 214.15it/s]
+Loading weights:  26%|██▌       | 134/516 [00:00<00:01, 215.08it/s]
+Loading weights:  30%|███       | 156/516 [00:00<00:01, 210.00it/s]
+Loading weights:  35%|███▌      | 182/516 [00:00<00:01, 215.61it/s]
+Loading weights:  40%|███▉      | 204/516 [00:00<00:01, 211.72it/s]
+Loading weights:  44%|████▍     | 229/516 [00:01<00:01, 222.63it/s]
+Loading weights:  49%|████▉     | 252/516 [00:01<00:01, 204.56it/s]
+Loading weights:  53%|█████▎    | 275/516 [00:01<00:01, 211.46it/s]
+Loading weights:  58%|█████▊    | 297/516 [00:01<00:01, 199.90it/s]
+Loading weights:  62%|██████▏   | 322/516 [00:01<00:00, 213.18it/s]
+Loading weights:  67%|██████▋   | 344/516 [00:01<00:00, 207.95it/s]
+Loading weights:  72%|███████▏  | 374/516 [00:01<00:00, 223.61it/s]
+Loading weights:  77%|███████▋  | 398/516 [00:01<00:00, 224.73it/s]
+Loading weights:  82%|████████▏ | 422/516 [00:01<00:00, 225.17it/s]
+Loading weights:  86%|████████▌ | 445/516 [00:02<00:00, 225.98it/s]
+Loading weights:  91%|█████████ | 470/516 [00:02<00:00, 222.23it/s]
+Loading weights:  96%|█████████▌| 494/516 [00:02<00:00, 224.82it/s]
+Loading weights: 100%|██████████| 516/516 [00:02<00:00, 221.39it/s]
+model ready
+scoring 204843 candidates with OPT...
+  scored 2400/204843
+  scored 4800/204843
+  scored 7200/204843
+  scored 9600/204843
+  scored 12000/204843
+  scored 14400/204843
+  scored 16800/204843
+  scored 19200/204843
+  scored 21600/204843
+  scored 24000/204843
+  scored 26400/204843
+  scored 28800/204843
+  scored 31200/204843
+  scored 33600/204843
+  scored 36000/204843
+  scored 38400/204843
+  scored 40800/204843
+  scored 43200/204843
+  scored 45600/204843
+  scored 48000/204843
+  scored 50400/204843
+  scored 52800/204843
+  scored 55200/204843
+  scored 57600/204843
+  scored 60000/204843
+  scored 62400/204843
+  scored 64800/204843
+  scored 67200/204843
+  scored 69600/204843
+  scored 72000/204843
+  scored 74400/204843
+  scored 76800/204843
+  scored 79200/204843
+  scored 81600/204843
+  scored 84000/204843
+  scored 86400/204843
+  scored 88800/204843
+  scored 91200/204843
+  scored 93600/204843
+  scored 96000/204843
+  scored 98400/204843
+  scored 100800/204843
+  scored 103200/204843
+  scored 105600/204843
+  scored 108000/204843
+  scored 110400/204843
+  scored 112800/204843
+  scored 115200/204843
+  scored 117600/204843
+  scored 120000/204843
+  scored 122400/204843
+  scored 124800/204843
+  scored 127200/204843
+  scored 129600/204843
+  scored 132000/204843
+  scored 134400/204843
+  scored 136800/204843
+  scored 139200/204843
+  scored 141600/204843
+  scored 144000/204843
+  scored 146400/204843
+  scored 148800/204843
+  scored 151200/204843
+  scored 153600/204843
+  scored 156000/204843
+  scored 158400/204843
+  scored 160800/204843
+  scored 163200/204843
+  scored 165600/204843
+  scored 168000/204843
+  scored 170400/204843
+  scored 172800/204843
+  scored 175200/204843
+  scored 177600/204843
+  scored 180000/204843
+  scored 182400/204843
+  scored 184800/204843
+  scored 187200/204843
+  scored 189600/204843
+  scored 192000/204843
+  scored 194400/204843
+  scored 196800/204843
+  scored 199200/204843
+  scored 201600/204843
+  scored 204000/204843
+  scored 204843/204843
+alpha=0.55: WER = 697/9445 = 7.38% over 1426
+saved studies/20240815_card/results/20261214_pretrained_kenlm5/opt_fixed_a055.tsv
+	Command being timed: "/root/miniconda3/envs/bci-repro/bin/python -u shared/tools/opt_rescore.py studies/20240815_card/results/20261214_pretrained_kenlm5/nbest.tsv studies/20240815_card/results/20261214_pretrained_kenlm5/opt_fixed_a055.tsv --ref-tsv studies/20240815_card/results/20261214_pretrained_kenlm5/final.tsv --model facebook/opt-6.7b --dtype float16 --acs 0.30 --alpha 0.55 --length-penalty 0.0 --augment 20 --batch 48"
+	User time (seconds): 224.13
+	System time (seconds): 6.19
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:48.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13938256
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 354
+	Minor (reclaiming a frame) page faults: 1134037
+	Voluntary context switches: 7134
+	Involuntary context switches: 858
+	Swaps: 0
+	File system inputs: 138168
+	File system outputs: 19416
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== [2026-12-14 19:03:41] Step 6b-2: OPT-6.7B Rescoring on Our Full 120k Trained RNN ===
+1426 trials
+loading rescoring LM from facebook/opt-6.7b (float16)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/516 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 22/516 [00:00<00:02, 181.92it/s]
+Loading weights:   9%|▊         | 45/516 [00:00<00:02, 207.90it/s]
+Loading weights:  14%|█▎        | 70/516 [00:00<00:02, 214.04it/s]
+Loading weights:  18%|█▊        | 92/516 [00:00<00:02, 209.13it/s]
+Loading weights:  23%|██▎       | 118/516 [00:00<00:01, 213.40it/s]
+Loading weights:  27%|██▋       | 140/516 [00:00<00:01, 210.44it/s]
+Loading weights:  32%|███▏      | 166/516 [00:00<00:01, 211.74it/s]
+Loading weights:  36%|███▋      | 188/516 [00:00<00:01, 211.18it/s]
+Loading weights:  41%|████▏     | 214/516 [00:01<00:01, 211.08it/s]
+Loading weights:  46%|████▌     | 236/516 [00:01<00:01, 206.31it/s]
+Loading weights:  50%|█████     | 260/516 [00:01<00:01, 215.62it/s]
+Loading weights:  55%|█████▍    | 282/516 [00:01<00:01, 199.84it/s]
+Loading weights:  60%|██████    | 310/516 [00:01<00:00, 209.06it/s]
+Loading weights:  65%|██████▍   | 334/516 [00:01<00:00, 214.88it/s]
+Loading weights:  70%|██████▉   | 360/516 [00:01<00:00, 213.11it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:  76%|███████▌  | 390/516 [00:01<00:00, 227.31it/s]
+Loading weights:  80%|████████  | 413/516 [00:01<00:00, 227.02it/s]
+Loading weights:  85%|████████▍ | 438/516 [00:02<00:00, 227.55it/s]
+Loading weights:  89%|████████▉ | 461/516 [00:02<00:00, 227.78it/s]
+Loading weights:  94%|█████████▍| 486/516 [00:02<00:00, 222.96it/s]
+Loading weights:  99%|█████████▉| 512/516 [00:02<00:00, 231.61it/s]
+Loading weights: 100%|██████████| 516/516 [00:02<00:00, 218.20it/s]
+model ready
+scoring 204605 candidates with OPT...
+  scored 2400/204605
+  scored 4800/204605
+  scored 7200/204605
+  scored 9600/204605
+  scored 12000/204605
+  scored 14400/204605
+  scored 16800/204605
+  scored 19200/204605
+  scored 21600/204605
+  scored 24000/204605
+  scored 26400/204605
+  scored 28800/204605
+  scored 31200/204605
+  scored 33600/204605
+  scored 36000/204605
+  scored 38400/204605
+  scored 40800/204605
+  scored 43200/204605
+  scored 45600/204605
+  scored 48000/204605
+  scored 50400/204605
+  scored 52800/204605
+  scored 55200/204605
+  scored 57600/204605
+  scored 60000/204605
+  scored 62400/204605
+  scored 64800/204605
+  scored 67200/204605
+  scored 69600/204605
+  scored 72000/204605
+  scored 74400/204605
+  scored 76800/204605
+  scored 79200/204605
+  scored 81600/204605
+  scored 84000/204605
+  scored 86400/204605
+  scored 88800/204605
+  scored 91200/204605
+  scored 93600/204605
+  scored 96000/204605
+  scored 98400/204605
+  scored 100800/204605
+  scored 103200/204605
+  scored 105600/204605
+  scored 108000/204605
+  scored 110400/204605
+  scored 112800/204605
+  scored 115200/204605
+  scored 117600/204605
+  scored 120000/204605
+  scored 122400/204605
+  scored 124800/204605
+  scored 127200/204605
+  scored 129600/204605
+  scored 132000/204605
+  scored 134400/204605
+  scored 136800/204605
+  scored 139200/204605
+  scored 141600/204605
+  scored 144000/204605
+  scored 146400/204605
+  scored 148800/204605
+  scored 151200/204605
+  scored 153600/204605
+  scored 156000/204605
+  scored 158400/204605
+  scored 160800/204605
+  scored 163200/204605
+  scored 165600/204605
+  scored 168000/204605
+  scored 170400/204605
+  scored 172800/204605
+  scored 175200/204605
+  scored 177600/204605
+  scored 180000/204605
+  scored 182400/204605
+  scored 184800/204605
+  scored 187200/204605
+  scored 189600/204605
+  scored 192000/204605
+  scored 194400/204605
+  scored 196800/204605
+  scored 199200/204605
+  scored 201600/204605
+  scored 204000/204605
+  scored 204605/204605
+alpha=0.55: WER = 717/9445 = 7.59% over 1426
+saved studies/20240815_card/results/20261214_full120k_kenlm5/opt_fixed_a055.tsv
+	Command being timed: "/root/miniconda3/envs/bci-repro/bin/python -u shared/tools/opt_rescore.py studies/20240815_card/results/20261214_full120k_kenlm5/nbest.tsv studies/20240815_card/results/20261214_full120k_kenlm5/opt_fixed_a055.tsv --ref-tsv studies/20240815_card/results/20261214_full120k_kenlm5/final.tsv --model facebook/opt-6.7b --dtype float16 --acs 0.30 --alpha 0.55 --length-penalty 0.0 --augment 20 --batch 48"
+	User time (seconds): 223.10
+	System time (seconds): 6.27
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:45.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13936040
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 1102729
+	Voluntary context switches: 5621
+	Involuntary context switches: 711
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 568
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== [2026-12-14 19:07:26] Step 6b ALL DONE ===
+
+##### 05_part2_wer_summary.log #####
+Card 2024 online evaluation dates (14): ['2023.08.13', '2023.08.20', '2023.09.01', '2023.09.03', '2023.09.24', '2023.09.29', '2023.10.01', '2023.10.06', '2023.10.08', '2023.10.13', '2023.10.15', '2023.10.20', '2024.02.25', '2024.03.17']
+
+================ Authors Pretrained RNN (GRU) (20261214_pretrained_kenlm5) ================
+  Greedy PER (no LM)            : 10.18% (4212/41392)
+  Step 6a (5-gram KenLM 1-best) : Pooled WER = 8.64% (816/9445) | 41-day mean = 9.10 +/- 7.82% | 100-best Oracle = 4.16% | Wall = 7.61s | Peak RSS = 3.06 GB
+  Step 6b (OPT-6.7B fixed a=0.55): Pooled WER = 7.38% (697/9445) over 1426 trials | Exact match = 72.44% (1033/1426)
+  Step 6b 41-day equal-day mean  : 7.77 +/- 7.17%
+  Step 6b 14-online-day mean     : 7.61 +/- 6.87%
+
+================ Our Full-120k Trained RNN (GRU) (20261214_full120k_kenlm5) ================
+  Greedy PER (no LM)            : 10.23% (4236/41392)
+  Step 6a (5-gram KenLM 1-best) : Pooled WER = 8.76% (827/9445) | 41-day mean = 9.29 +/- 7.89% | 100-best Oracle = 4.04% | Wall = 7.67s | Peak RSS = 3.061 GB
+  Step 6b (OPT-6.7B fixed a=0.55): Pooled WER = 7.59% (717/9445) over 1426 trials | Exact match = 72.37% (1032/1426)
+  Step 6b 41-day equal-day mean  : 8.01 +/- 7.10%
+  Step 6b 14-online-day mean     : 7.33 +/- 6.92%
+
+================ BiGRU-48k (Bidirectional GRU) (20261215_bigru48k_kenlm5) ================
+  Greedy PER (no LM)            : 10.03% (4152/41392)
+  Step 6a (5-gram KenLM 1-best) : Pooled WER = 7.72% (729/9445) | 41-day mean = 8.22 +/- 7.78% | 100-best Oracle = 3.79% | Wall = 4.04s | Peak RSS = 1.78 GB
+  Step 6b (OPT-6.7B fixed a=0.55): Pooled WER = 6.70% (633/9445) over 1426 trials | Exact match = 74.33% (1060/1426)
+  Step 6b 41-day equal-day mean  : 7.16 +/- 6.99%
+  Step 6b 14-online-day mean     : 7.42 +/- 7.12%
+
+##### 06_step6a_bigru48k_kenlm5.log #####
+=== [2026-12-15 20:46:12] Pre-check: Greedy PER on BiGRU-48k logits (no LM) ===
+greedy PER (no language model): 0.10031
+  pooled over 41 sessions, 4152 edits / 41392 reference tokens
+  t15.2023.08.13   n= 35  PER  0.0738
+  t15.2023.08.18   n= 49  PER  0.0704
+  t15.2023.08.20   n= 48  PER  0.0516
+=== [2026-12-15 20:46:13] Step 6a (BiGRU-48k): First-pass 5-gram KenLM beam search ===
+[pack] 1426 trials packed in 0.45s
+  [ctc_phoneme_kenlm] LM order=5 load=0.103596s trie=0.234254s nodes=236112 words=125074 prons=125074 unigram(THE)=-2.97773 trials=1426 threads=16
+  [ctc_phoneme_kenlm] decoded 1426 trials in 3.4332s wall (36.9924 ms/trial CPU, 0.163939 ms/frame CPU, 66.1038 avg cands, 0 empty)
+  Maximum resident set size (kbytes): 1866456
+[RESULT] WER=7.72% (day=8.22+/-7.78%) | Oracle=3.79% | Exact=70.5% | Cands=66.1 | Empty=0 | Wall=4.0s | CPU=37.0ms/tr | RSS=1.78 GB
+{
+  "n_trials": 1426,
+  "n_days": 41,
+  "total_words": 9445,
+  "total_edits": 729,
+  "pooled_wer": 7.7184,
+  "day_mean_wer": 8.2184,
+  "day_sd_wer": 7.7808,
+  "oracle_wer": 3.7904,
+  "exact_match_pct": 70.55,
+  "exact_match_count": 1006,
+  "empty_count": 0,
+  "avg_cands": 66.1,
+  "avg_cpu_ms_per_trial": 36.99,
+  "avg_cpu_ms_per_frame": 0.1639,
+  "wall_sec": 4.04,
+  "peak_rss_kb": 1866456,
+  "peak_rss_gb": 1.78,
+  "params": {
+    "lm": "studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin",
+    "logits": "studies/20240815_card/results/20261210_dryad_dncjsxm85__hdf5__kenlm_5gram__speech_unified_bigru/bigru_logits_fixed.hdf5",
+    "ac_scale": 0.36,
+    "blank_penalty": 90.0,
+    "word_bonus": 0.5,
+    "sil_bonus": 0.0,
+    "smear": 1.0,
+    "boundary": "strict",
+    "free_close_penalty": 100.0,
+    "beam": 800,
+    "beam_margin": 22.0,
+    "topk": 12,
+    "phone_margin": 15.0,
+    "max_per_ctx": 12,
+    "nbest": 100,
+    "threads": 16
+  }
+}
+=== Compare fresh BiGRU-48k Step 6a outputs vs archived 20261210 baseline ===
+  final.tsv byte-identical to archive: YES
+  nbest.tsv byte-identical to archive: YES
+=== [2026-12-15 20:46:18] Step 6a (BiGRU-48k) DONE ===
+
+##### 07_step6b_bigru48k_opt_rescore.log #####
+=== [2026-12-15 20:46:37] Step 6b (BiGRU-48k): OPT-6.7B FP16 Rescoring (fixed acs=0.30, alpha=0.55) ===
+1426 trials
+loading rescoring LM from facebook/opt-6.7b (float16)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/516 [00:00<?, ?it/s]
+Loading weights:   3%|▎         | 16/516 [00:00<00:03, 155.02it/s]
+Loading weights:   7%|▋         | 38/516 [00:00<00:02, 179.81it/s]
+Loading weights:  11%|█         | 56/516 [00:00<00:02, 179.01it/s]
+Loading weights:  16%|█▌        | 82/516 [00:00<00:02, 207.08it/s]
+Loading weights:  20%|█▉        | 103/516 [00:00<00:02, 203.86it/s]
+Loading weights:  24%|██▍       | 124/516 [00:00<00:01, 197.52it/s]
+Loading weights:  28%|██▊       | 144/516 [00:00<00:01, 196.64it/s]
+Loading weights:  32%|███▏      | 166/516 [00:00<00:01, 197.55it/s]
+Loading weights:  36%|███▌      | 186/516 [00:00<00:01, 193.81it/s]
+Loading weights:  40%|████      | 208/516 [00:01<00:01, 200.05it/s]
+Loading weights:  45%|████▍     | 230/516 [00:01<00:01, 196.31it/s]
+Loading weights:  48%|████▊     | 250/516 [00:01<00:01, 191.97it/s]
+Loading weights:  53%|█████▎    | 272/516 [00:01<00:01, 198.94it/s]
+Loading weights:  57%|█████▋    | 294/516 [00:01<00:01, 196.12it/s]
+Loading weights:  61%|██████    | 314/516 [00:01<00:01, 193.52it/s]
+Loading weights:  66%|██████▌   | 338/516 [00:01<00:00, 203.55it/s]
+Loading weights:  70%|██████▉   | 360/516 [00:01<00:00, 195.37it/s]
+Loading weights:  76%|███████▌  | 390/516 [00:01<00:00, 212.35it/s]
+Loading weights:  80%|███████▉  | 412/516 [00:02<00:00, 210.07it/s]
+Loading weights:  85%|████████▍ | 438/516 [00:02<00:00, 211.46it/s]
+Loading weights:  89%|████████▉ | 460/516 [00:02<00:00, 206.21it/s]
+Loading weights:  93%|█████████▎| 482/516 [00:02<00:00, 208.81it/s]
+Loading weights:  98%|█████████▊| 504/516 [00:02<00:00, 200.91it/s]
+Loading weights: 100%|██████████| 516/516 [00:02<00:00, 202.19it/s]
+model ready
+scoring 159787 candidates with OPT...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  scored 2400/159787
+  scored 4800/159787
+  scored 7200/159787
+  scored 9600/159787
+  scored 12000/159787
+  scored 14400/159787
+  scored 16800/159787
+  scored 19200/159787
+  scored 21600/159787
+  scored 24000/159787
+  scored 26400/159787
+  scored 28800/159787
+  scored 31200/159787
+  scored 33600/159787
+  scored 36000/159787
+  scored 38400/159787
+  scored 40800/159787
+  scored 43200/159787
+  scored 45600/159787
+  scored 48000/159787
+  scored 50400/159787
+  scored 52800/159787
+  scored 55200/159787
+  scored 57600/159787
+  scored 60000/159787
+  scored 62400/159787
+  scored 64800/159787
+  scored 67200/159787
+  scored 69600/159787
+  scored 72000/159787
+  scored 74400/159787
+  scored 76800/159787
+  scored 79200/159787
+  scored 81600/159787
+  scored 84000/159787
+  scored 86400/159787
+  scored 88800/159787
+  scored 91200/159787
+  scored 93600/159787
+  scored 96000/159787
+  scored 98400/159787
+  scored 100800/159787
+  scored 103200/159787
+  scored 105600/159787
+  scored 108000/159787
+  scored 110400/159787
+  scored 112800/159787
+  scored 115200/159787
+  scored 117600/159787
+  scored 120000/159787
+  scored 122400/159787
+  scored 124800/159787
+  scored 127200/159787
+  scored 129600/159787
+  scored 132000/159787
+  scored 134400/159787
+  scored 136800/159787
+  scored 139200/159787
+  scored 141600/159787
+  scored 144000/159787
+  scored 146400/159787
+  scored 148800/159787
+  scored 151200/159787
+  scored 153600/159787
+  scored 156000/159787
+  scored 158400/159787
+  scored 159787/159787
+alpha=0.55: WER = 633/9445 = 6.70% over 1426
+saved studies/20240815_card/results/20261215_bigru48k_kenlm5/opt_fixed_a055.tsv
+	Command being timed: "/root/miniconda3/envs/bci-repro/bin/python -u shared/tools/opt_rescore.py studies/20240815_card/results/20261215_bigru48k_kenlm5/nbest.tsv studies/20240815_card/results/20261215_bigru48k_kenlm5/opt_fixed_a055.tsv --ref-tsv studies/20240815_card/results/20261215_bigru48k_kenlm5/final.tsv --model facebook/opt-6.7b --dtype float16 --acs 0.30 --alpha 0.55 --length-penalty 0.0 --augment 20 --batch 48"
+	User time (seconds): 182.14
+	System time (seconds): 5.97
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:04.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13923840
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 106
+	Minor (reclaiming a frame) page faults: 982946
+	Voluntary context switches: 6305
+	Involuntary context switches: 709
+	Swaps: 0
+	File system inputs: 38448
+	File system outputs: 304
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== Compare fresh BiGRU-48k Step 6b WER vs archived 20261210 baseline ===
+  Archived 20261210 WER: 633/9445 = 6.7020%
+  Fresh    20261215 WER: 633/9445 = 6.7020%
+  Identical 1-best hypotheses (case-normalized): 1426/1426
+=== [2026-12-15 20:49:42] Step 6b (BiGRU-48k) DONE ===

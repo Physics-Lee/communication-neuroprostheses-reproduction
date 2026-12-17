@@ -1,0 +1,19 @@
+{
+  "arm": "card24_t15_pretrained_rnn_baseline",
+  "aggregate_PER": 0.101759,
+  "aggregate_PCT": 10.1759,
+  "equal_day_PER_mean_PCT": 10.5325,
+  "equal_day_PER_sd_PCT": 6.5522,
+  "total_edit_distance": 4212,
+  "total_true_len": 41392,
+  "n_trials": 1426,
+  "n_sessions_with_val": 41,
+  "per_by_corpus_PCT": {
+    "Freq words": 3.9145,
+    "Harvard": 16.4879,
+    "Openwebtext": 14.5407,
+    "Random": 14.5733,
+    "Switchboard": 10.5882
+  },
+  "greedy_spec": "argmax->unique_consecutive->drop blank; agg=sum(ed)/sum(len)"
+}

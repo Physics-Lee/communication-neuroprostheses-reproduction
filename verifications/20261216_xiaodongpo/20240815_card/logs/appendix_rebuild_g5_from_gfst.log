@@ -1,0 +1,234 @@
+##### 01_compile_fst_dump_arcs.log #####
+=== [2026-12-14 19:31:45] Appendix Step 2: Install libfst-dev & compile fst_dump_arcs ===
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libfst8
+The following NEW packages will be installed:
+  libfst-dev libfst8
+0 upgraded, 2 newly installed, 0 to remove and 187 not upgraded.
+Need to get 7452 kB of archives.
+After this operation, 113 MB of additional disk space will be used.
+Get:1 https://repo.huaweicloud.com/ubuntu focal/universe amd64 libfst8 amd64 1.6.3-2ubuntu1 [2767 kB]
+Get:2 https://repo.huaweicloud.com/ubuntu focal/universe amd64 libfst-dev amd64 1.6.3-2ubuntu1 [4685 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 7452 kB in 1s (5345 kB/s)
+Selecting previously unselected package libfst8.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 61085 files and directories currently installed.)
+Preparing to unpack .../libfst8_1.6.3-2ubuntu1_amd64.deb ...
+Unpacking libfst8 (1.6.3-2ubuntu1) ...
+Selecting previously unselected package libfst-dev.
+Preparing to unpack .../libfst-dev_1.6.3-2ubuntu1_amd64.deb ...
+Unpacking libfst-dev (1.6.3-2ubuntu1) ...
+Setting up libfst8 (1.6.3-2ubuntu1) ...
+Setting up libfst-dev (1.6.3-2ubuntu1) ...
+Processing triggers for libc-bin (2.31-0ubuntu9.9) ...
+-rwxr-xr-x 1 root root 166K Dec 14 19:31 /root/bin/fst_dump_arcs
+-rwxr-xr-x 1 root root 629K Dec 14 18:17 /root/kenlm/build/bin/build_binary
+usage: fst_dump_arcs <in.fst> <out.dump>
+=== [2026-12-14 19:31:53] Compile fst_dump_arcs DONE ===
+
+##### 02_appendix_rebuild_g5.log #####
+=== [2026-12-14 19:54:09] Record existing HuggingFace G5.trie.bin size & SHA256 before rebuild ===
+-rw-r--r-- 1 root root 3101629328 Dec 14 18:23 studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin
+-rw-r--r-- 1 root root    1826231 Dec 14 18:17 studies/20240815_card/data/language_models/kenlm_5gram/words.txt
+HuggingFace G5.trie.bin SHA256: b151577869f4486311dfafb618b8a8329cc52e7253a1dd37419b064cfa9e6387
+HuggingFace words.txt   SHA256: 2c898be9d1e5d247d6bd528d786967a61f3ef8d3e5b595ab5c28a36fa57c7109
+=== [2026-12-14 19:54:22] Appendix Step 1 (Option A): Stream-extract official G.fst & words.txt from Dryad ===
+[stream] Total archive size: 38245502441 bytes (35.62 GiB), 72948 chunks x 4 MiB, 160 workers
+[stream]   0.02 / 35.62 GiB (  0.1%) | avg  0.68 MiB/s | elapsed 0.5m | max-ETA 891.9m
+[stream]   0.23 / 35.62 GiB (  0.6%) | avg  3.66 MiB/s | elapsed 1.1m | max-ETA 165.0m
+[stream]   0.43 / 35.62 GiB (  1.2%) | avg  4.62 MiB/s | elapsed 1.6m | max-ETA 130.0m
+[stream]   0.66 / 35.62 GiB (  1.9%) | avg  5.44 MiB/s | elapsed 2.1m | max-ETA 109.7m
+[stream]   0.85 / 35.62 GiB (  2.4%) | avg  5.57 MiB/s | elapsed 2.6m | max-ETA 106.5m
+[stream]   1.08 / 35.62 GiB (  3.0%) | avg  5.79 MiB/s | elapsed 3.2m | max-ETA 101.8m
+[stream]   1.25 / 35.62 GiB (  3.5%) | avg  5.81 MiB/s | elapsed 3.7m | max-ETA 100.9m
+[stream]   1.43 / 35.62 GiB (  4.0%) | avg  5.82 MiB/s | elapsed 4.2m | max-ETA 100.3m
+[stream]   1.64 / 35.62 GiB (  4.6%) | avg  5.94 MiB/s | elapsed 4.7m | max-ETA 97.6m
+[stream]   1.82 / 35.62 GiB (  5.1%) | avg  5.96 MiB/s | elapsed 5.2m | max-ETA 96.8m
+[stream]   2.03 / 35.62 GiB (  5.7%) | avg  5.91 MiB/s | elapsed 5.9m | max-ETA 96.9m
+[stream]   2.20 / 35.62 GiB (  6.2%) | avg  5.39 MiB/s | elapsed 7.0m | max-ETA 105.8m
+[stream]   2.39 / 35.62 GiB (  6.7%) | avg  5.40 MiB/s | elapsed 7.6m | max-ETA 105.1m
+[stream]   2.52 / 35.62 GiB (  7.1%) | avg  5.33 MiB/s | elapsed 8.1m | max-ETA 105.9m
+[stream]   2.61 / 35.62 GiB (  7.3%) | avg  4.91 MiB/s | elapsed 9.1m | max-ETA 114.8m
+[stream]   2.71 / 35.62 GiB (  7.6%) | avg  4.76 MiB/s | elapsed 9.7m | max-ETA 118.0m
+[stream]   2.89 / 35.62 GiB (  8.1%) | avg  4.83 MiB/s | elapsed 10.2m | max-ETA 115.8m
+[stream]   3.01 / 35.62 GiB (  8.5%) | avg  4.79 MiB/s | elapsed 10.7m | max-ETA 116.1m
+[stream]   3.06 / 35.62 GiB (  8.6%) | avg  4.53 MiB/s | elapsed 11.5m | max-ETA 122.8m
+[stream]   3.24 / 35.62 GiB (  9.1%) | avg  4.46 MiB/s | elapsed 12.4m | max-ETA 123.8m
+[stream]   3.28 / 35.62 GiB (  9.2%) | avg  4.29 MiB/s | elapsed 13.1m | max-ETA 128.6m
+[stream]   3.44 / 35.62 GiB (  9.7%) | avg  4.16 MiB/s | elapsed 14.1m | max-ETA 132.0m
+[stream]   3.56 / 35.62 GiB ( 10.0%) | avg  4.15 MiB/s | elapsed 14.7m | max-ETA 131.8m
+[stream]   3.69 / 35.62 GiB ( 10.4%) | avg  4.04 MiB/s | elapsed 15.6m | max-ETA 134.9m
+[stream]   3.87 / 35.62 GiB ( 10.9%) | avg  4.06 MiB/s | elapsed 16.3m | max-ETA 133.4m
+[stream]   3.96 / 35.62 GiB ( 11.1%) | avg  3.99 MiB/s | elapsed 16.9m | max-ETA 135.4m
+[stream]   4.02 / 35.62 GiB ( 11.3%) | avg  3.92 MiB/s | elapsed 17.5m | max-ETA 137.7m
+[stream]   4.21 / 35.62 GiB ( 11.8%) | avg  3.97 MiB/s | elapsed 18.1m | max-ETA 134.9m
+[stream]   4.25 / 35.62 GiB ( 11.9%) | avg  3.87 MiB/s | elapsed 18.8m | max-ETA 138.4m
+[stream]   4.35 / 35.62 GiB ( 12.2%) | avg  3.84 MiB/s | elapsed 19.3m | max-ETA 139.0m
+[stream]   4.49 / 35.62 GiB ( 12.6%) | avg  3.85 MiB/s | elapsed 19.9m | max-ETA 137.9m
+[stream]   4.59 / 35.62 GiB ( 12.9%) | avg  3.74 MiB/s | elapsed 20.9m | max-ETA 141.4m
+[stream]   4.78 / 35.62 GiB ( 13.4%) | avg  3.79 MiB/s | elapsed 21.5m | max-ETA 139.1m
+[stream]   4.91 / 35.62 GiB ( 13.8%) | avg  3.79 MiB/s | elapsed 22.1m | max-ETA 138.1m
+[stream]   4.99 / 35.62 GiB ( 14.0%) | avg  3.74 MiB/s | elapsed 22.8m | max-ETA 139.7m
+[stream]   5.18 / 35.62 GiB ( 14.5%) | avg  3.80 MiB/s | elapsed 23.3m | max-ETA 136.7m
+[stream]   5.19 / 35.62 GiB ( 14.6%) | avg  3.71 MiB/s | elapsed 23.8m | max-ETA 139.9m
+[stream]   5.24 / 35.62 GiB ( 14.7%) | avg  3.65 MiB/s | elapsed 24.5m | max-ETA 142.2m
+[stream]   5.37 / 35.62 GiB ( 15.1%) | avg  3.66 MiB/s | elapsed 25.0m | max-ETA 141.1m
+[stream]   5.47 / 35.62 GiB ( 15.4%) | avg  3.61 MiB/s | elapsed 25.8m | max-ETA 142.5m
+[stream]   5.65 / 35.62 GiB ( 15.9%) | avg  3.66 MiB/s | elapsed 26.3m | max-ETA 139.7m
+[stream]   5.69 / 35.62 GiB ( 16.0%) | avg  3.58 MiB/s | elapsed 27.2m | max-ETA 142.8m
+[stream]   5.82 / 35.62 GiB ( 16.3%) | avg  3.58 MiB/s | elapsed 27.8m | max-ETA 142.1m
+[stream]   5.94 / 35.62 GiB ( 16.7%) | avg  3.56 MiB/s | elapsed 28.5m | max-ETA 142.5m
+[stream]   6.08 / 35.62 GiB ( 17.1%) | avg  3.56 MiB/s | elapsed 29.1m | max-ETA 141.5m
+[stream]   6.15 / 35.62 GiB ( 17.3%) | avg  3.51 MiB/s | elapsed 29.9m | max-ETA 143.1m
+[stream]   6.27 / 35.62 GiB ( 17.6%) | avg  3.50 MiB/s | elapsed 30.5m | max-ETA 142.9m
+[stream]   6.36 / 35.62 GiB ( 17.9%) | avg  3.47 MiB/s | elapsed 31.3m | max-ETA 143.9m
+[stream]   6.47 / 35.62 GiB ( 18.2%) | avg  3.47 MiB/s | elapsed 31.9m | max-ETA 143.5m
+[stream]   6.56 / 35.62 GiB ( 18.4%) | avg  3.44 MiB/s | elapsed 32.6m | max-ETA 144.3m
+[stream]   6.67 / 35.62 GiB ( 18.7%) | avg  3.44 MiB/s | elapsed 33.1m | max-ETA 143.5m
+[stream]   6.79 / 35.62 GiB ( 19.1%) | avg  3.45 MiB/s | elapsed 33.6m | max-ETA 142.7m
+[stream]   6.89 / 35.62 GiB ( 19.3%) | avg  3.40 MiB/s | elapsed 34.6m | max-ETA 144.2m
+[stream]   7.08 / 35.62 GiB ( 19.9%) | avg  3.42 MiB/s | elapsed 35.3m | max-ETA 142.4m
+[stream]   7.10 / 35.62 GiB ( 19.9%) | avg  3.36 MiB/s | elapsed 36.0m | max-ETA 144.7m
+[stream]   7.26 / 35.62 GiB ( 20.4%) | avg  3.37 MiB/s | elapsed 36.7m | max-ETA 143.5m
+[stream]   7.35 / 35.62 GiB ( 20.6%) | avg  3.37 MiB/s | elapsed 37.2m | max-ETA 143.2m
+[stream]   7.45 / 35.62 GiB ( 20.9%) | avg  3.34 MiB/s | elapsed 38.1m | max-ETA 143.9m
+[stream]   7.58 / 35.62 GiB ( 21.3%) | avg  3.33 MiB/s | elapsed 38.8m | max-ETA 143.8m
+[stream]   7.73 / 35.62 GiB ( 21.7%) | avg  3.33 MiB/s | elapsed 39.5m | max-ETA 142.8m
+[stream]   7.77 / 35.62 GiB ( 21.8%) | avg  3.30 MiB/s | elapsed 40.1m | max-ETA 143.8m
+[stream]   7.91 / 35.62 GiB ( 22.2%) | avg  3.31 MiB/s | elapsed 40.8m | max-ETA 143.0m
+[stream]   7.96 / 35.62 GiB ( 22.3%) | avg  3.28 MiB/s | elapsed 41.4m | max-ETA 144.0m
+[stream]   8.11 / 35.62 GiB ( 22.8%) | avg  3.30 MiB/s | elapsed 41.9m | max-ETA 142.3m
+[stream]   8.19 / 35.62 GiB ( 23.0%) | avg  3.26 MiB/s | elapsed 42.9m | max-ETA 143.6m
+[stream]   8.35 / 35.62 GiB ( 23.5%) | avg  3.27 MiB/s | elapsed 43.6m | max-ETA 142.3m
+[stream]   8.42 / 35.62 GiB ( 23.6%) | avg  3.25 MiB/s | elapsed 44.2m | max-ETA 142.9m
+[stream]   8.58 / 35.62 GiB ( 24.1%) | avg  3.26 MiB/s | elapsed 44.9m | max-ETA 141.6m
+[stream]   8.75 / 35.62 GiB ( 24.6%) | avg  3.28 MiB/s | elapsed 45.5m | max-ETA 139.6m
+[stream]   8.80 / 35.62 GiB ( 24.7%) | avg  3.24 MiB/s | elapsed 46.3m | max-ETA 141.1m
+[stream]   8.98 / 35.62 GiB ( 25.2%) | avg  3.24 MiB/s | elapsed 47.3m | max-ETA 140.4m
+[stream]   9.04 / 35.62 GiB ( 25.4%) | avg  3.22 MiB/s | elapsed 47.9m | max-ETA 140.8m
+[stream]   9.19 / 35.62 GiB ( 25.8%) | avg  3.22 MiB/s | elapsed 48.7m | max-ETA 139.9m
+[stream]   9.25 / 35.62 GiB ( 26.0%) | avg  3.20 MiB/s | elapsed 49.4m | max-ETA 140.6m
+[stream]   9.39 / 35.62 GiB ( 26.4%) | avg  3.21 MiB/s | elapsed 49.9m | max-ETA 139.3m
+[stream]   9.43 / 35.62 GiB ( 26.5%) | avg  3.19 MiB/s | elapsed 50.4m | max-ETA 139.9m
+[stream]   9.52 / 35.62 GiB ( 26.7%) | avg  3.18 MiB/s | elapsed 51.1m | max-ETA 139.9m
+[stream]   9.72 / 35.62 GiB ( 27.3%) | avg  3.21 MiB/s | elapsed 51.7m | max-ETA 137.9m
+[stream]   9.72 / 35.62 GiB ( 27.3%) | avg  3.17 MiB/s | elapsed 52.3m | max-ETA 139.2m
+[stream]   9.85 / 35.62 GiB ( 27.6%) | avg  3.18 MiB/s | elapsed 52.8m | max-ETA 138.3m
+[stream]   9.91 / 35.62 GiB ( 27.8%) | avg  3.15 MiB/s | elapsed 53.7m | max-ETA 139.3m
+[stream]  10.05 / 35.62 GiB ( 28.2%) | avg  3.14 MiB/s | elapsed 54.6m | max-ETA 138.9m
+[stream]  10.24 / 35.62 GiB ( 28.7%) | avg  3.17 MiB/s | elapsed 55.2m | max-ETA 136.7m
+[stream]  10.24 / 35.62 GiB ( 28.7%) | avg  3.12 MiB/s | elapsed 56.0m | max-ETA 138.7m
+[stream]  10.40 / 35.62 GiB ( 29.2%) | avg  3.14 MiB/s | elapsed 56.6m | max-ETA 137.1m
+[stream]  10.46 / 35.62 GiB ( 29.4%) | avg  3.11 MiB/s | elapsed 57.4m | max-ETA 138.0m
+[stream]  10.60 / 35.62 GiB ( 29.8%) | avg  3.12 MiB/s | elapsed 57.9m | max-ETA 136.7m
+[stream]  10.70 / 35.62 GiB ( 30.0%) | avg  3.11 MiB/s | elapsed 58.6m | max-ETA 136.5m
+[stream]  10.84 / 35.62 GiB ( 30.4%) | avg  3.12 MiB/s | elapsed 59.4m | max-ETA 135.8m
+[stream]  11.00 / 35.62 GiB ( 30.9%) | avg  3.12 MiB/s | elapsed 60.1m | max-ETA 134.6m
+[stream]  11.07 / 35.62 GiB ( 31.1%) | avg  3.11 MiB/s | elapsed 60.7m | max-ETA 134.6m
+[stream]  11.14 / 35.62 GiB ( 31.3%) | avg  3.11 MiB/s | elapsed 61.2m | max-ETA 134.5m
+[stream]  11.28 / 35.62 GiB ( 31.7%) | avg  3.11 MiB/s | elapsed 61.8m | max-ETA 133.4m
+[stream]  11.33 / 35.62 GiB ( 31.8%) | avg  3.09 MiB/s | elapsed 62.7m | max-ETA 134.3m
+[stream]  11.46 / 35.62 GiB ( 32.2%) | avg  3.09 MiB/s | elapsed 63.2m | max-ETA 133.4m
+[stream]  11.58 / 35.62 GiB ( 32.5%) | avg  3.08 MiB/s | elapsed 64.2m | max-ETA 133.2m
+[stream]  11.70 / 35.62 GiB ( 32.9%) | avg  3.03 MiB/s | elapsed 65.9m | max-ETA 134.6m
+[stream]  11.89 / 35.62 GiB ( 33.4%) | avg  3.05 MiB/s | elapsed 66.6m | max-ETA 132.8m
+[stream]  11.92 / 35.62 GiB ( 33.5%) | avg  3.03 MiB/s | elapsed 67.2m | max-ETA 133.7m
+[stream]  12.01 / 35.62 GiB ( 33.7%) | avg  3.03 MiB/s | elapsed 67.7m | max-ETA 133.2m
+[stream]  12.10 / 35.62 GiB ( 34.0%) | avg  3.03 MiB/s | elapsed 68.2m | max-ETA 132.6m
+[stream]  12.20 / 35.62 GiB ( 34.2%) | avg  3.01 MiB/s | elapsed 69.1m | max-ETA 132.6m
+[stream]  12.30 / 35.62 GiB ( 34.5%) | avg  3.02 MiB/s | elapsed 69.7m | max-ETA 132.0m
+[stream] tar exit code=0, early_done=True
+[stream] SUCCESS! Extracted G.fst (5464795386 bytes) & words.txt (1826231 bytes) in 69.97 min
+total 5.1G
+-rw-rw---- 1 322622 1013302 5.1G Jul 12  2023 G.fst
+-rw-rw---- 1 322622 1013302 1.8M Jul 12  2023 words.txt
+=== [2026-12-14 21:04:23] Appendix Step 3.1: fst_dump_arcs G.fst -> /tmp/g5.dump ===
+loaded: start=0 states=121598358 arcs=250350939
+dumped 250350939 arcs -> /tmp/g5.dump
+-rw------- 1 root root 4.7G Dec 14 21:05 /dev/shm/g5.dump
+=== [2026-12-14 21:05:16] Appendix Step 3.2: fst_to_arpa_20261129.py -> /tmp/G5.arpa ===
+dump: start=0 states=121598358 arcs=250350939
+BFS: unigram_root=1 backoff_ilabel=125075 reached=121598358/121598358 (57s)
+ARPA written: /tmp/G5.arpa | counts={1: 125076, 2: 26127950, 3: 59432644, 4: 36104373, 5: 9853120} (1274s)
+\data\
+ngram 1=125076
+ngram 2=26127950
+ngram 3=59432644
+ngram 4=36104373
+ngram 5=9853120
+
+\1-grams:
+-100.0000000	<s>
+-20.5983734	3D	-0.0000000
+-20.5983734	3-D	-0.0000000
+-3.8522847	A	-3.6857526
+-rw------- 1 root root 5.1G Dec 14 21:26 /dev/shm/G5.arpa
+=== [2026-12-14 21:26:31] Appendix Step 3.3: KenLM build_binary -s trie /tmp/G5.arpa -> G5.trie.bin ===
+Reading /tmp/G5.arpa
+----5---10---15---20---25---30---35---40---45---50---55---60---65---70---75---80---85---90---95--100
+The ARPA file is missing <unk>.  Substituting log10 probability -100.
+****************************************************************************************************
+Identifying n-grams omitted by SRI
+----5---10---15---20---25---30---35---40---45---50---55---60---65---70---75---80---85---90---95--100
+****************************************************************************************************
+Writing trie
+----5---10---15---20---25---30---35---40---45---50---55---60---65---70---75---80---85---90---95--100
+****************************************************************************************************
+SUCCESS
+=== [2026-12-14 21:28:32] Appendix Verification: Size, n-gram total, and SHA-256 match ===
+-rw-r--r-- 1 root root 1753979356 Dec 14 21:28 studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin
+-rw-r--r-- 1 root root    1826231 Dec 14 21:28 studies/20240815_card/data/language_models/kenlm_5gram/words.txt
+Rebuilt     G5.trie.bin SHA256: 475b6a9325311c5ea482b901530f75b8b398bf3456b44a1023b933bcc5563cc6
+HuggingFace G5.trie.bin SHA256: b151577869f4486311dfafb618b8a8329cc52e7253a1dd37419b064cfa9e6387
+Rebuilt     words.txt   SHA256: 2c898be9d1e5d247d6bd528d786967a61f3ef8d3e5b595ab5c28a36fa57c7109
+HuggingFace words.txt   SHA256: 2c898be9d1e5d247d6bd528d786967a61f3ef8d3e5b595ab5c28a36fa57c7109
+G5.trie.bin: FAILED
+lexicon_numbers.txt: OK
+words.txt: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+
+##### 03_verify_trie_equivalence.log #####
+=== [2026-12-14 23:40:29] Appendix Equivalence Audit: 1.75 GB (-s trie) vs 3.10 GB (HF probing) ===
+1) Extracted G.fst size & header match:
+total 5338504
+-rw-rw---- 1 322622 1013302 5464795386 Jul 12  2023 G.fst
+-rw-rw---- 1 322622 1013302    1826231 Jul 12  2023 words.txt
+2) Rebuilt G5.trie.bin (-s trie) size & KenLM magic header:
+-rw-r--r-- 1 root root 1753979356 Dec 14 21:28 studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin
+mmap lm http://kheafield.com/code format version 5
+         
+3) Decoding 1,426 Card validation trials (120k model) with rebuilt 1.75 GB G5.trie.bin:
+[pack] 1426 trials packed in 1.18s
+  [ctc_phoneme_kenlm] LM order=5 load=0.0791243s trie=0.233004s nodes=236112 words=125074 prons=125074 unigram(THE)=-2.97773 trials=1426 threads=16
+  [ctc_phoneme_kenlm] decoded 1426 trials in 7.01761s wall (76.2082 ms/trial CPU, 0.337732 ms/frame CPU, 92.4727 avg cands, 0 empty)
+  Maximum resident set size (kbytes): 1894972
+[RESULT] WER=8.76% (day=9.29+/-7.89%) | Oracle=4.04% | Exact=68.0% | Cands=92.5 | Empty=0 | Wall=7.7s | CPU=76.2ms/tr | RSS=1.807 GB
+4) Byte-for-byte diff of final.tsv & nbest.tsv against HuggingFace 3.10 GB G5.trie.bin decode:
+  final.tsv byte-identical: YES
+  nbest.tsv byte-identical: YES
+  trials.csv WER columns identical: YES
+=== [2026-12-14 23:40:39] Equivalence Audit PASSED ===
