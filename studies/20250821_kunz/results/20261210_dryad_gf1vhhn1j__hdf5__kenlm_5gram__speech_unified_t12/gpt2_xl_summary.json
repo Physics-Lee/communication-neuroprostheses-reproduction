@@ -1,0 +1,57 @@
+{
+  "arm": "kunz25_t12",
+  "model": "D:\\repositories\\20260710_Design_of_Large_Corpus\\LLM\\gpt2-xl",
+  "dtype": "bfloat16",
+  "prefix_token": "<|endoftext|>",
+  "prefix_ids": [
+    50256
+  ],
+  "n_trials": 100,
+  "n_aug_cands": 15130,
+  "elapsed_sec": 7.91,
+  "peak_vram_gb": 3.11,
+  "fixed": {
+    "acs": 0.3,
+    "alpha": 0.55,
+    "word_bonus": 0.0,
+    "pooled_wer": 84.7666,
+    "equal_day_wer_mean": 84.7666,
+    "equal_day_wer_sd": 0.0,
+    "n_days": 1,
+    "n_trials": 100,
+    "exact_match_pct": 3.0,
+    "word_errors": 345,
+    "ref_words": 407,
+    "hyp_words": 233,
+    "per_day": {
+      "2023.11.28": {
+        "edits": 345,
+        "words": 407,
+        "n_trials": 100,
+        "wer": 84.7666
+      }
+    }
+  },
+  "swept_best": {
+    "acs": 0.4,
+    "alpha": 0.5,
+    "word_bonus": 0.5,
+    "pooled_wer": 78.1327,
+    "equal_day_wer_mean": 78.1327,
+    "equal_day_wer_sd": 0.0,
+    "n_days": 1,
+    "n_trials": 100,
+    "exact_match_pct": 3.0,
+    "word_errors": 318,
+    "ref_words": 407,
+    "hyp_words": 288,
+    "per_day": {
+      "2023.11.28": {
+        "edits": 318,
+        "words": 407,
+        "n_trials": 100,
+        "wer": 78.1327
+      }
+    }
+  }
+}
