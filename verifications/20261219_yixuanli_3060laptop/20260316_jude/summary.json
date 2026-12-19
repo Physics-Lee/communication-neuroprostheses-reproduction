@@ -1,0 +1,166 @@
+{
+  "n_trials": 275,
+  "n_sessions": 16,
+  "n_empty": 0,
+  "ref_words": 1588,
+  "ref_chars": 7566,
+  "greedy_wer": 100.0,
+  "greedy_cer": 98.8898,
+  "pooled_wer": 100.0,
+  "pooled_cer": 98.6254,
+  "equal_day_wer_mean": 100.0,
+  "equal_day_wer_sd": 0.0,
+  "exact_match_trials": 0,
+  "exact_match_pct": 0.0,
+  "oracle_nbest_wer": 91.8136,
+  "mean_nbest_cands": 99.83,
+  "word_errors": 1588,
+  "char_errors": 7462,
+  "per_group": {
+    "t17": {
+      "n_sessions": 8,
+      "pooled_wer": 100.0,
+      "equal_day_mean": 100.0,
+      "equal_day_sd": 0.0,
+      "word_errors": 703,
+      "ref_words": 703
+    },
+    "t18": {
+      "n_sessions": 8,
+      "pooled_wer": 100.0,
+      "equal_day_mean": 100.0,
+      "equal_day_sd": 0.0,
+      "word_errors": 885,
+      "ref_words": 885
+    }
+  },
+  "per_session": {
+    "t17.2024.04.25": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 100.0,
+      "we": 88,
+      "nw": 88
+    },
+    "t17.2024.06.03": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 100.0,
+      "we": 87,
+      "nw": 87
+    },
+    "t17.2024.06.04": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 100.0,
+      "we": 84,
+      "nw": 84
+    },
+    "t17.2024.06.05": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 100.0,
+      "we": 101,
+      "nw": 101
+    },
+    "t17.2024.06.13": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 100.0,
+      "we": 63,
+      "nw": 63
+    },
+    "t17.2024.07.09": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 100.0,
+      "we": 122,
+      "nw": 122
+    },
+    "t17.2024.07.10": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 100.0,
+      "we": 30,
+      "nw": 30
+    },
+    "t17.2024.07.22": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 100.0,
+      "we": 128,
+      "nw": 128
+    },
+    "t18.2024.12.04": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 100.0,
+      "we": 7,
+      "nw": 7
+    },
+    "t18.2024.12.05": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 100.0,
+      "we": 116,
+      "nw": 116
+    },
+    "t18.2025.01.14": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 98.2287,
+      "we": 125,
+      "nw": 125
+    },
+    "t18.2025.01.15": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 94.9346,
+      "we": 133,
+      "nw": 133
+    },
+    "t18.2025.01.21": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 99.3311,
+      "we": 121,
+      "nw": 121
+    },
+    "t18.2025.01.22": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 91.7874,
+      "we": 123,
+      "nw": 123
+    },
+    "t18.2025.02.04": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 100.0,
+      "we": 135,
+      "nw": 135
+    },
+    "t18.2025.02.05": {
+      "wer": 100.0,
+      "greedy_wer": 100.0,
+      "cer": 98.8034,
+      "we": 125,
+      "nw": 125
+    }
+  },
+  "study": "jude26a",
+  "lm_path": "studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin",
+  "lm_order": 5,
+  "alpha": 1.0,
+  "beta": 0.5,
+  "beam": 250,
+  "topk": 8,
+  "boundary": "blank",
+  "free_close_penalty": 2.5,
+  "ac_scale": 1.0,
+  "blank_penalty": 0.0,
+  "score_eos": true,
+  "nbest_cap": 100,
+  "runtime_sec": 70.85,
+  "peak_rss_gb": 1.77
+}

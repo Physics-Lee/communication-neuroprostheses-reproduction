@@ -1,0 +1,116 @@
+{
+  "n_trials": 60,
+  "n_sessions": 10,
+  "n_empty": 0,
+  "ref_words": 500,
+  "ref_chars": 2516,
+  "greedy_wer": 49.2,
+  "greedy_cer": 13.593,
+  "pooled_wer": 10.6,
+  "pooled_cer": 4.6502,
+  "equal_day_wer_mean": 11.1206,
+  "equal_day_wer_sd": 10.4452,
+  "exact_match_trials": 33,
+  "exact_match_pct": 55.0,
+  "oracle_nbest_wer": 5.8,
+  "mean_nbest_cands": 76.32,
+  "word_errors": 53,
+  "char_errors": 117,
+  "per_group": {
+    "t5": {
+      "n_sessions": 10,
+      "pooled_wer": 10.6,
+      "equal_day_mean": 11.1206,
+      "equal_day_sd": 10.4452,
+      "word_errors": 53,
+      "ref_words": 500
+    }
+  },
+  "per_session": {
+    "t5.2022.09.29": {
+      "wer": 0.0,
+      "greedy_wer": 20.8333,
+      "cer": 0.0,
+      "we": 0,
+      "nw": 48
+    },
+    "t5.2022.10.06": {
+      "wer": 14.0,
+      "greedy_wer": 40.0,
+      "cer": 5.5118,
+      "we": 7,
+      "nw": 50
+    },
+    "t5.2022.10.18": {
+      "wer": 11.1111,
+      "greedy_wer": 51.8519,
+      "cer": 4.8872,
+      "we": 6,
+      "nw": 54
+    },
+    "t5.2022.10.25": {
+      "wer": 16.3265,
+      "greedy_wer": 57.1429,
+      "cer": 6.746,
+      "we": 8,
+      "nw": 49
+    },
+    "t5.2022.10.27": {
+      "wer": 13.9535,
+      "greedy_wer": 60.4651,
+      "cer": 6.3636,
+      "we": 6,
+      "nw": 43
+    },
+    "t5.2022.11.01": {
+      "wer": 6.8182,
+      "greedy_wer": 61.3636,
+      "cer": 2.9412,
+      "we": 3,
+      "nw": 44
+    },
+    "t5.2022.11.03": {
+      "wer": 7.2727,
+      "greedy_wer": 45.4545,
+      "cer": 2.7888,
+      "we": 4,
+      "nw": 55
+    },
+    "t5.2022.12.08": {
+      "wer": 1.7241,
+      "greedy_wer": 43.1034,
+      "cer": 1.0204,
+      "we": 1,
+      "nw": 58
+    },
+    "t5.2022.12.15": {
+      "wer": 3.6364,
+      "greedy_wer": 45.4545,
+      "cer": 1.6949,
+      "we": 2,
+      "nw": 55
+    },
+    "t5.2023.02.28": {
+      "wer": 36.3636,
+      "greedy_wer": 72.7273,
+      "cer": 16.6667,
+      "we": 16,
+      "nw": 44
+    }
+  },
+  "study": "fan23",
+  "lm_path": "studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin",
+  "lm_order": 5,
+  "alpha": 0.8,
+  "beta": 0.0,
+  "beam": 250,
+  "topk": 8,
+  "boundary": "strict",
+  "free_close_penalty": 2.0,
+  "ac_scale": 1.0,
+  "blank_penalty": 0.0,
+  "score_eos": true,
+  "nbest_cap": 100,
+  "runtime_sec": 11.97,
+  "peak_rss_gb": 1.76
+}

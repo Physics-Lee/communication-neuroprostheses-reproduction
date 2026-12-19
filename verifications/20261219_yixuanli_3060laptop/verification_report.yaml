@@ -1,0 +1,404 @@
+schema_version: '1.0'
+verifier:
+  handle: yixuanli_3060laptop
+  name: physics-lee
+  date_completed: '2026-12-19'
+  repo_commit: e9b8a5c
+  git_branch: verify/yixuanli_3060laptop
+machine:
+  os: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+  execution_mode: wsl2_ubuntu_22.04
+  cpu_model: AMD Ryzen 7 5800H with Radeon Graphics
+  cpu_cores_logical: 8
+  ram_gb: 9.7
+  gpu_model: NVIDIA GeForce RTX 3060 Laptop GPU
+  gpu_vram_gb: 6.0
+  gpu_driver: '621.47'
+  storage_type: NVMe SSD
+software:
+  conda_env: bci-repro
+  python: 3.11.18
+  pytorch: 2.11.0+cu128
+  cuda_runtime: '12.8'
+  tensorflow: 2.14.0
+  transformers: 5.22.1
+  kenlm_source: built_from_source_wsl
+  g5_lm_source: hf_G5_trie_bin
+studies:
+- study_id: 20210512_willett
+  status: completed
+  reproduction_tier: pretrained_eval_only
+  architecture_or_arm: released_kaldi_matrices_HeldOutTrials
+  seed: null
+  train_steps_or_epochs: null
+  n_eval_trials: 63
+  n_eval_days: 10
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: HuggingFaceTB/SmolLM2-1.7B
+    stage2b_dtype: bfloat16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    stage1_greedy_metric_name: CER
+    stage1_greedy_pooled: null
+    stage1_greedy_equal_day_mean: null
+    stage1_greedy_equal_day_sd: null
+    stage2a_kenlm_pooled_wer: 3.6419
+    stage2a_kenlm_equal_day_mean: 4.4335
+    stage2a_kenlm_equal_day_sd: 4.0346
+    stage2b_llm_fixed_pooled_wer: 2.8832
+    stage2b_llm_fixed_equal_day_mean: null
+    stage2b_llm_fixed_equal_day_sd: null
+    per_subgroup:
+      t5:
+        kenlm_wer: 3.6419
+        smollm2_wer: 2.8832
+  resources:
+    stage1_train_wall_min: null
+    stage1_infer_wall_min: null
+    stage1_peak_vram_gb: null
+    stage1_peak_ram_gb: null
+    stage2a_kenlm_wall_min: 0.13
+    stage2a_peak_ram_gb: 2.48
+    stage2b_llm_wall_min: 1.0
+    stage2b_peak_vram_gb: 3.6
+  committed_artifacts:
+  - 20210512_willett/final.tsv
+  - 20210512_willett/nbest.tsv
+  - 20210512_willett/smollm2_fixed_a05.tsv
+  - 20210512_willett/summary.json
+  - 20210512_willett/trials.csv
+  deviations_and_issues: []
+- study_id: 20230831_willett
+  status: completed
+  reproduction_tier: reader_length_train
+  architecture_or_arm: 5layer_gru_1000batch_smoke
+  seed: null
+  train_steps_or_epochs: 1000
+  n_eval_trials: 880
+  n_eval_days: 24
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: HuggingFaceTB/SmolLM2-1.7B
+    stage2b_dtype: bfloat16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    stage1_greedy_metric_name: PER
+    stage1_greedy_pooled: null
+    stage1_greedy_equal_day_mean: null
+    stage1_greedy_equal_day_sd: null
+    stage2a_kenlm_pooled_wer: 71.0182
+    stage2a_kenlm_equal_day_mean: 72.0449
+    stage2a_kenlm_equal_day_sd: 9.1138
+    stage2b_llm_fixed_pooled_wer: 74.2545
+    stage2b_llm_fixed_equal_day_mean: null
+    stage2b_llm_fixed_equal_day_sd: null
+    per_subgroup: {}
+  resources:
+    stage1_train_wall_min: 40.0
+    stage1_infer_wall_min: 1.0
+    stage1_peak_vram_gb: 5.8
+    stage1_peak_ram_gb: null
+    stage2a_kenlm_wall_min: 0.3
+    stage2a_peak_ram_gb: 1.73
+    stage2b_llm_wall_min: 8.35
+    stage2b_peak_vram_gb: 3.6
+  committed_artifacts:
+  - 20230831_willett/final.tsv
+  - 20230831_willett/nbest.tsv
+  - 20230831_willett/smollm2_fixed_a055.tsv
+  - 20230831_willett/summary.json
+  - 20230831_willett/test_partition_greedy_per_trial.csv
+  - 20230831_willett/train_val_trials.json
+  - 20230831_willett/trials.csv
+  deviations_and_issues:
+  - Default batch_size=64 triggered Windows WDDM shared-memory fallback on 6 GB VRAM (slowing 1k-batch smoke train to ~40 min).
+  - Required empty-string candidate guard (maxlen==0) in opt_rescore.py when scoring SmolLM2-1.7B (no auto-BOS).
+- study_id: 20231201_fan
+  status: completed
+  reproduction_tier: full_from_scratch
+  architecture_or_arm: corp_v7_10day_500step_recalibration
+  seed: null
+  train_steps_or_epochs: 500
+  n_eval_trials: 60
+  n_eval_days: 10
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: HuggingFaceTB/SmolLM2-1.7B
+    stage2b_dtype: bfloat16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    stage1_greedy_metric_name: CER
+    stage1_greedy_pooled: null
+    stage1_greedy_equal_day_mean: null
+    stage1_greedy_equal_day_sd: null
+    stage2a_kenlm_pooled_wer: 10.6
+    stage2a_kenlm_equal_day_mean: 11.1206
+    stage2a_kenlm_equal_day_sd: 10.4452
+    stage2b_llm_fixed_pooled_wer: 10.4
+    stage2b_llm_fixed_equal_day_mean: null
+    stage2b_llm_fixed_equal_day_sd: null
+    per_subgroup:
+      t5:
+        kenlm_wer: 10.6
+        smollm2_wer: 10.4
+  resources:
+    stage1_train_wall_min: 15.5
+    stage1_infer_wall_min: null
+    stage1_peak_vram_gb: 3.5
+    stage1_peak_ram_gb: null
+    stage2a_kenlm_wall_min: 0.2
+    stage2a_peak_ram_gb: 1.76
+    stage2b_llm_wall_min: 0.8
+    stage2b_peak_vram_gb: 3.6
+  committed_artifacts:
+  - 20231201_fan/final.tsv
+  - 20231201_fan/logits_manifest.json
+  - 20231201_fan/nbest.tsv
+  - 20231201_fan/run.yaml
+  - 20231201_fan/smollm2_fixed_a05.tsv
+  - 20231201_fan/summary.json
+  - 20231201_fan/trials.csv
+  deviations_and_issues: []
+- study_id: 20240815_card
+  status: completed
+  reproduction_tier: pretrained_eval_only
+  architecture_or_arm: released_t15_pretrained_rnn_baseline
+  seed: null
+  train_steps_or_epochs: null
+  n_eval_trials: 1426
+  n_eval_days: 41
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: HuggingFaceTB/SmolLM2-1.7B
+    stage2b_dtype: bfloat16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    stage1_greedy_metric_name: PER
+    stage1_greedy_pooled: 10.178
+    stage1_greedy_equal_day_mean: null
+    stage1_greedy_equal_day_sd: null
+    stage2a_kenlm_pooled_wer: 8.6395
+    stage2a_kenlm_equal_day_mean: 9.1023
+    stage2a_kenlm_equal_day_sd: 7.8172
+    stage2b_llm_fixed_pooled_wer: 7.7607
+    stage2b_llm_fixed_equal_day_mean: null
+    stage2b_llm_fixed_equal_day_sd: null
+    per_subgroup: {}
+  resources:
+    stage1_train_wall_min: null
+    stage1_infer_wall_min: 1.48
+    stage1_peak_vram_gb: 2.0
+    stage1_peak_ram_gb: null
+    stage2a_kenlm_wall_min: 0.25
+    stage2a_peak_ram_gb: 1.78
+    stage2b_llm_wall_min: 10.3
+    stage2b_peak_vram_gb: 3.6
+  committed_artifacts:
+  - 20240815_card/final.tsv
+  - 20240815_card/smollm2_fixed_a055.tsv
+  - 20240815_card/summary.json
+  - 20240815_card/trials.csv
+  deviations_and_issues:
+  - Copied t15_copyTaskData_description.csv from open_source_code_for_reference/nejm-brain-to-text/data/ to data/extracted/dryad_dncjsxm85/ before running infer.py.
+- study_id: 20250612_wairagkar
+  status: completed
+  reproduction_tier: pretrained_eval_only
+  architecture_or_arm: released_h5_encoders_tier1_and_tier2_lpcnet
+  seed: null
+  train_steps_or_epochs: null
+  n_eval_trials: 40
+  n_eval_days: 2
+  decoding_stack:
+    stage2a_lm: none
+    stage2b_llm: none
+    stage2b_dtype: null
+    stage2b_weights_mode: none
+  metrics:
+    stage1_greedy_metric_name: mel_pearson_r
+    stage1_greedy_pooled: 0.652
+    stage1_greedy_equal_day_mean: 0.652
+    stage1_greedy_equal_day_sd: null
+    stage2a_kenlm_pooled_wer: null
+    stage2a_kenlm_equal_day_mean: null
+    stage2a_kenlm_equal_day_sd: null
+    stage2b_llm_fixed_pooled_wer: null
+    stage2b_llm_fixed_equal_day_mean: null
+    stage2b_llm_fixed_equal_day_sd: null
+    per_subgroup:
+      t15_day195:
+        mel_band_r_mean: 0.688
+        mel_band_r_sd_trials: 0.041
+  resources:
+    stage1_train_wall_min: null
+    stage1_infer_wall_min: 28.05
+    stage1_peak_vram_gb: 0.0
+    stage1_peak_ram_gb: null
+    stage2a_kenlm_wall_min: null
+    stage2a_peak_ram_gb: null
+    stage2b_llm_wall_min: null
+    stage2b_peak_vram_gb: null
+  committed_artifacts:
+  - 20250612_wairagkar/run.yaml
+  - 20250612_wairagkar/tier1_official_model_inference.json
+  - 20250612_wairagkar/tier2_mel_full_trial.json
+  deviations_and_issues:
+  - Built xiph/LPCNet with ./configure --disable-shared on Ubuntu 22.04 to avoid undefined reference to lpc_from_cepstrum.
+- study_id: 20250821_kunz
+  status: completed
+  reproduction_tier: reader_length_train
+  architecture_or_arm: t12_t15_t16_mixed_1000batch_smoke
+  seed: null
+  train_steps_or_epochs: 1000
+  n_eval_trials: 290
+  n_eval_days: 6
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: HuggingFaceTB/SmolLM2-1.7B
+    stage2b_dtype: bfloat16
+    stage2b_weights_mode: validation_selected
+  metrics:
+    stage1_greedy_metric_name: PER
+    stage1_greedy_pooled: null
+    stage1_greedy_equal_day_mean: null
+    stage1_greedy_equal_day_sd: null
+    stage2a_kenlm_pooled_wer: 83.5381
+    stage2a_kenlm_equal_day_mean: null
+    stage2a_kenlm_equal_day_sd: null
+    stage2b_llm_fixed_pooled_wer: 89.8263
+    stage2b_llm_fixed_equal_day_mean: null
+    stage2b_llm_fixed_equal_day_sd: null
+    per_subgroup:
+      t12:
+        n_trials: 100
+        kenlm_wer: 83.5381
+      t15:
+        n_trials: 105
+        val_per: 64.95
+      t16:
+        n_trials: 85
+        smollm2_wer: 89.8263
+  resources:
+    stage1_train_wall_min: 13.9
+    stage1_infer_wall_min: null
+    stage1_peak_vram_gb: 3.5
+    stage1_peak_ram_gb: null
+    stage2a_kenlm_wall_min: 0.2
+    stage2a_peak_ram_gb: 1.7
+    stage2b_llm_wall_min: 1.5
+    stage2b_peak_vram_gb: 3.6
+  committed_artifacts:
+  - 20250821_kunz/t12/final.tsv
+  - 20250821_kunz/t12/smollm2_selected.tsv
+  - 20250821_kunz/t12/summary.json
+  - 20250821_kunz/t12/trials.csv
+  - 20250821_kunz/t15/final.tsv
+  - 20250821_kunz/t15/smollm2_selected.tsv
+  - 20250821_kunz/t15/summary.json
+  - 20250821_kunz/t15/trials.csv
+  - 20250821_kunz/t16/final.tsv
+  - 20250821_kunz/t16/smollm2_selected.tsv
+  - 20250821_kunz/t16/summary.json
+  - 20250821_kunz/t16/trials.csv
+  deviations_and_issues:
+  - Lowered training batch_size from 64 to 16 for T15 and T16 to avoid 6 GB VRAM WDDM shared-memory fallback (13.9 min total for both T15 and T16).
+- study_id: 20260316_jude
+  status: completed
+  reproduction_tier: reader_length_train
+  architecture_or_arm: multisession_t17_t18_1000batch_smoke
+  seed: 1234
+  train_steps_or_epochs: 1000
+  n_eval_trials: 275
+  n_eval_days: 16
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: HuggingFaceTB/SmolLM2-1.7B
+    stage2b_dtype: bfloat16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    stage1_greedy_metric_name: CER
+    stage1_greedy_pooled: 98.63
+    stage1_greedy_equal_day_mean: null
+    stage1_greedy_equal_day_sd: null
+    stage2a_kenlm_pooled_wer: 100.0
+    stage2a_kenlm_equal_day_mean: 100.0
+    stage2a_kenlm_equal_day_sd: 0.0
+    stage2b_llm_fixed_pooled_wer: 100.0
+    stage2b_llm_fixed_equal_day_mean: null
+    stage2b_llm_fixed_equal_day_sd: null
+    per_subgroup:
+      t17:
+        kenlm_wer: 100.0
+      t18:
+        kenlm_wer: 100.0
+  resources:
+    stage1_train_wall_min: 26.2
+    stage1_infer_wall_min: null
+    stage1_peak_vram_gb: 3.5
+    stage1_peak_ram_gb: null
+    stage2a_kenlm_wall_min: 1.18
+    stage2a_peak_ram_gb: 1.77
+    stage2b_llm_wall_min: 2.0
+    stage2b_peak_vram_gb: 3.6
+  committed_artifacts:
+  - 20260316_jude/final.tsv
+  - 20260316_jude/nbest.tsv
+  - 20260316_jude/smollm2_fixed_a05.tsv
+  - 20260316_jude/summary.json
+  - 20260316_jude/trials.csv
+  deviations_and_issues:
+  - Smoke run (1000 joint batches, 0 FT batches, batch_size=16) verifies end-to-end 16-session pipeline; full 10k-batch + FT convergence deferred to Plan B.
+- study_id: 20260428_jude
+  status: completed
+  reproduction_tier: reader_length_train
+  architecture_or_arm: 5layer_gru_1000batch_smoke
+  seed: null
+  train_steps_or_epochs: 1000
+  n_eval_trials: 417
+  n_eval_days: 12
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: HuggingFaceTB/SmolLM2-1.7B
+    stage2b_dtype: bfloat16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    stage1_greedy_metric_name: PER
+    stage1_greedy_pooled: null
+    stage1_greedy_equal_day_mean: null
+    stage1_greedy_equal_day_sd: null
+    stage2a_kenlm_pooled_wer: 97.3264
+    stage2a_kenlm_equal_day_mean: 97.6503
+    stage2a_kenlm_equal_day_sd: 2.1791
+    stage2b_llm_fixed_pooled_wer: 98.7926
+    stage2b_llm_fixed_equal_day_mean: null
+    stage2b_llm_fixed_equal_day_sd: null
+    per_subgroup: {}
+  resources:
+    stage1_train_wall_min: 3.5
+    stage1_infer_wall_min: 0.5
+    stage1_peak_vram_gb: 3.5
+    stage1_peak_ram_gb: null
+    stage2a_kenlm_wall_min: 0.17
+    stage2a_peak_ram_gb: 1.72
+    stage2b_llm_wall_min: 2.8
+    stage2b_peak_vram_gb: 3.6
+  committed_artifacts:
+  - 20260428_jude/final.tsv
+  - 20260428_jude/nbest.tsv
+  - 20260428_jude/smollm2_fixed_a055.tsv
+  - 20260428_jude/summary.json
+  - 20260428_jude/train_val_trials.json
+  - 20260428_jude/trials.csv
+  - 20260428_jude/val_greedy_per_trial.csv
+  deviations_and_issues:
+  - Used batch_size=16 for 1k-batch smoke run (entire train+eval+infer+KenLM+SmolLM2 pipeline finished in 7.1 min).
+readme_feedback:
+  followed_doc: 16GB-RAM-6GB-VRAM-WINDOWS-LAPTOP.md
+  clarity_rating_1_to_5: 5
+  issues_found:
+  - 'shared/tools/opt_rescore.py: SmolLM2-1.7B has no auto-BOS token; an all-empty candidate batch (maxlen==0) raises RuntimeError in Llama attention reshape unless guarded.'
+  - 'studies/20240815_card/code/dump_logits_fixed.py: expects t15_copyTaskData_description.csv under data/extracted/dryad_dncjsxm85/, whereas it resides in open_source_code_for_reference/nejm-brain-to-text/data/.'
+  - 'xiph/LPCNet on Ubuntu 22.04: default shared build fails linking lpcnet_demo with undefined reference to lpc_from_cepstrum; ./configure --disable-shared succeeds.'
+  suggestions:
+  - Add an empty-batch guard (if maxlen == 0: scores[j] = 0.0) in shared/tools/opt_rescore.py for models without auto-BOS like SmolLM2-1.7B.
+  - Expose an optional --batch-size / BCI_BATCH_SIZE override in train scripts so 6 GB VRAM laptops can avoid Windows WDDM shared-memory fallback.
