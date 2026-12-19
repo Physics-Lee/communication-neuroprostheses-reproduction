@@ -1,0 +1,418 @@
+session,vocab,loop,sentence_label,pred_phonemes,edit_distance,true_len
+t17.2024.03.26,50w,CL,They hope I have my nurse.,,20,20
+t17.2024.03.26,50w,CL,"No, my nurse is not going outside.", | ,27,28
+t17.2024.03.26,50w,CL,My hope is my faith.,,17,17
+t17.2024.03.26,50w,CL,How do you do that right?,,20,20
+t17.2024.03.26,50w,CL,I clean my glasses.,,17,17
+t17.2024.03.26,50w,CL,How is it good?,,13,13
+t17.2024.03.26,50w,CL,You hope my family is good.,,24,24
+t17.2024.03.26,50w,CL,I have no need.,,13,13
+t17.2024.03.26,50w,CL,Feel it here.,,11,11
+t17.2024.03.26,50w,CL,I hope I need my faith.,,19,19
+t17.2024.03.26,50w,CL,I hope I have my computer.,,24,24
+t17.2024.03.26,50w,CL,They are not going up.,,18,18
+t17.2024.03.26,50w,CL,What is my need?,,14,14
+t17.2024.03.26,50w,CL,You hope they are here.,,17,17
+t17.2024.03.26,50w,CL,You feel very good.,,16,16
+t17.2024.03.26,50w,CL,Help do it.,,11,11
+t17.2024.03.26,50w,CL,It is that bad.,,14,14
+t17.2024.03.26,50w,CL,Is my music bad?,,17,17
+t17.2024.03.26,50w,CL,Very right.,,9,9
+t17.2024.03.26,50w,CL,"Yes, they do it.",,13,13
+t17.2024.03.26,50w,CL,I like how comfortable my nurse is.,,30,30
+t17.2024.03.26,50w,CL,I bring it closer.,,16,16
+t17.2024.03.26,50w,CL,Hope you are hungry.,,17,17
+t17.2024.03.26,50w,CL,Do not clean it up.,,18,18
+t17.2024.03.26,50w,CL,Are you it?,,9,9
+t17.2024.03.26,50w,CL,How very right.,,12,12
+t17.2024.03.26,50w,CL,Family is okay.,,14,14
+t17.2024.03.26,50w,CL,I have glasses.,,13,13
+t17.2024.03.26,50w,CL,My nurse is not very hungry.,,26,26
+t17.2024.03.26,50w,CL,I am not going outside.,,20,20
+t17.2024.03.26,50w,CL,Do it like that.,,14,14
+t17.2024.03.26,50w,CL,You bring it.,,11,11
+t17.2024.03.26,50w,CL,They have no music.,,17,17
+t17.2024.03.26,50w,CL,What do I tell you?,,16,16
+t17.2024.03.26,50w,CL,My nurse is very good.,,19,19
+t17.2024.03.26,50w,CL,I tell you my family is not thirsty.,,32,32
+t17.2024.03.26,50w,CL,It is that.,,10,10
+t17.2024.03.26,50w,CL,Please do not do that.,,19,19
+t17.2024.03.26,50w,CL,Is my nurse coming?,,16,16
+t17.2024.03.26,50w,CL,I tell you my family is not hungry.,,33,33
+t17.2024.04.02,125k,CL,Forms for things.,,15,15
+t17.2024.04.02,125k,CL,Putting things on the back burner.,,26,26
+t17.2024.04.02,125k,CL,I think it's caused a lot.,,22,22
+t17.2024.04.02,125k,CL,Measurements of about half a million distant galaxies.,L,47,48
+t17.2024.04.02,125k,CL,It already costs society much more because of it., | ,43,44
+t17.2024.04.02,125k,CL,That's what we had.,,16,16
+t17.2024.04.02,125k,CL,Measuring it is not an exact science.,,33,33
+t17.2024.04.02,125k,CL,I hope your baby likes his toy.,,27,27
+t17.2024.04.02,125k,CL,Civil things that clog the courts.,,29,29
+t17.2024.04.02,125k,CL,I live near a Walmart.,,20,20
+t17.2024.04.02,125k,CL,My brother lives.,,14,14
+t17.2024.04.15,125k,OL,I'm a real movie buff.,,18,18
+t17.2024.04.15,125k,OL,An informal kind of situation.,,29,29
+t17.2024.04.15,125k,OL,I mainly leave that up to them., | ,25,26
+t17.2024.04.15,125k,OL,For a rifle there's no waiting.,,26,26
+t17.2024.04.15,125k,OL,Do you watch cartoons a lot?,,24,24
+t17.2024.04.15,125k,OL,It seems like he would develop pride.,,32,32
+t17.2024.04.15,125k,OL,Both the good and the bad.,,22,22
+t17.2024.04.15,125k,OL,We've got two living areas.,,23,23
+t17.2024.04.15,125k,OL,This guy's fixing to do something.,K,27,28
+t17.2024.04.15,125k,OL,I thought about that.,,15,15
+t17.2024.04.15,125k,OL,It was very nice talking to you.,K,27,28
+t17.2024.04.15,125k,OL,I think nursing homes can be good.,,29,29
+t17.2024.04.15,125k,OL,An economic incentive for people to vote.,K,37,38
+t17.2024.04.15,125k,OL,Something looks a little nicer., | ,24,25
+t17.2024.04.15,125k,OL,My parents used to have dogs.,,28,28
+t17.2024.04.15,125k,OL,Camping for you in a motor home.,,28,28
+t17.2024.04.15,125k,OL,He would get the glory.,,20,20
+t17.2024.04.15,125k,OL,In the field that I was in.,,24,24
+t17.2024.04.15,125k,OL,Which I thought was interesting.,,24,24
+t17.2024.04.15,125k,OL,Can you imagine?,,14,14
+t17.2024.04.15,125k,OL,In our little local paper.,,23,23
+t17.2024.04.15,125k,OL,Carlos has big decisions to make.,,31,31
+t17.2024.04.15,125k,OL,I don't know if I'd want one of those now.,,35,35
+t17.2024.04.15,125k,OL,Meet my pleasure.,,13,13
+t17.2024.04.15,125k,OL,I mean the Saturday night special stuff.,,32,32
+t17.2024.04.15,125k,OL,I think they're getting ready to.,,25,25
+t17.2024.04.15,125k,OL,Unless you're playing it.,,19,19
+t17.2024.04.15,125k,OL,Just a natural fact of life.,,26,26
+t17.2024.04.15,125k,OL,The payroll is lower that way.,,23,23
+t17.2024.04.15,125k,OL,It's aking profits.,,17,17
+t17.2024.04.15,125k,OL,No you don't have to put it down.,,29,29
+t17.2024.04.15,125k,OL,I do not like to do that.,,23,23
+t17.2024.04.15,125k,OL,Image copyright.,,13,13
+t17.2024.04.15,125k,OL,My mother was real heavy into crafts.,,33,33
+t17.2024.04.15,125k,OL,And you really begin to develop an interest in it.,,46,46
+t17.2024.04.15,125k,OL,More or less alike.,,16,16
+t17.2024.04.15,125k,OL,Are you recycling?,,16,16
+t17.2024.04.15,125k,OL,You can do it as long as you want.,K,30,31
+t17.2024.04.15,125k,OL,I like ice skating.,,16,16
+t17.2024.04.15,125k,OL,I was surprised at the ending.,,26,26
+t17.2024.04.16,125k,OL,He came to school up here.,,22,22
+t17.2024.04.16,125k,OL,So do you go to college right now?,,28,28
+t17.2024.04.16,125k,OL,If they're above the knee they turn into shorts.,,36,36
+t17.2024.04.16,125k,OL,It helped him to have a close relationship.,,38,38
+t17.2024.04.16,125k,OL,That gives us special time together too.,,33,33
+t17.2024.04.16,125k,OL,And remember how they used poison gas?,,33,33
+t17.2024.04.16,125k,OL,Before they draft you.,,18,18
+t17.2024.04.16,125k,OL,It think it's Jamaica.,,19,19
+t17.2024.04.16,125k,OL,But I've been at companies where people barely work two or three hours a day.,,62,62
+t17.2024.04.16,125k,OL,It's kinds of neat., | ,16,17
+t17.2024.04.16,125k,OL,Some of them are formal two year programs.,,37,37
+t17.2024.04.16,125k,OL,I don't know her politics.,,22,22
+t17.2024.04.16,125k,OL,I absorbed all of that movie in one sitting., | ,37,38
+t17.2024.04.16,125k,OL,It's a casual working space.,,25,25
+t17.2024.04.16,125k,OL,It's got a rounded front on it.,,29,29
+t17.2024.04.16,125k,OL,I think that would be a wonderful way to do it.,,41,41
+t17.2024.04.16,125k,OL,Your tuition reimbursement.,,24,24
+t17.2024.04.16,125k,OL,I can't even remember.,,20,20
+t17.2024.04.16,125k,OL,Interstate driving.,,16,16
+t17.2024.04.16,125k,OL,Humans living on the edge are even more unstable than usual.,,56,56
+t17.2024.04.16,125k,OL,My husband didn't like that.,K,25,26
+t17.2024.04.16,125k,OL,It was fun though.,,14,14
+t17.2024.04.16,125k,OL,The public puts up with it., | ,24,25
+t17.2024.04.16,125k,OL,Which I never knew existed.,,23,23
+t17.2024.04.16,125k,OL,This could be the tipping point for Bolt.,,34,34
+t17.2024.04.16,125k,OL,"With everybody in the group so quiet, you could hear a pin drop.", | ,54,55
+t17.2024.04.16,125k,OL,Austin is so pretty.,,18,18
+t17.2024.04.16,125k,OL,Prince of Persia.,,14,14
+t17.2024.04.16,125k,OL,Survey system.,,12,12
+t17.2024.04.16,125k,OL,I don't know what advice I'd give them.,,31,31
+t17.2024.04.16,125k,OL,He doesn't really enjoy doing it.,,28,28
+t17.2024.04.16,125k,OL,Now we start in May.,,18,18
+t17.2024.04.16,125k,OL,Probably millions of dollars.,,26,26
+t17.2024.04.16,125k,OL,Security measures.,,16,16
+t17.2024.04.16,125k,OL,Because the criminals know that.,,26,26
+t17.2024.04.16,125k,OL,"Drawing, painting and the visual arts.", | ,32,33
+t17.2024.04.16,125k,OL,"Again, our choices are not made in a vacuum.",,37,37
+t17.2024.04.16,125k,OL,We're not quite up to that sort of thing.,,35,35
+t17.2024.04.16,125k,OL,This guy's beating you up.,,20,20
+t17.2024.04.16,125k,OL,His daddy owned a boat shop., | ,22,23
+t17.2024.04.17,125k,CL,Somebody was telling me.,,21,21
+t17.2024.04.17,125k,CL,If someone is ill.,,16,16
+t17.2024.04.17,125k,CL,Also swims in college.,,20,20
+t17.2024.04.17,125k,CL,It's still pretty rural.,,21,21
+t17.2024.04.17,125k,CL,We're a long way away.,K,17,17
+t17.2024.04.17,125k,CL,Some of them are formal two year programs.,,37,37
+t17.2024.05.06,125k,OL,It's like shrimp on the Gulf.,,25,25
+t17.2024.05.06,125k,OL,The test is a booger.,,18,18
+t17.2024.05.06,125k,OL,Just way in the back.,,18,18
+t17.2024.05.06,125k,OL,Particularly commercial productivity., | ,33,34
+t17.2024.05.06,125k,OL,The parents are saying to skip it.,,30,30
+t17.2024.05.06,125k,OL,That's why I don't do as much as I'd like.,,35,35
+t17.2024.05.06,125k,OL,Exercise is not supposed to do that to you.,,38,38
+t17.2024.05.06,125k,OL,It depends on whether one is physical or mental.,,44,44
+t17.2024.05.06,125k,OL,You know what I would love.,,20,20
+t17.2024.05.06,125k,OL,My husband went over and painted it.,,34,34
+t17.2024.05.06,125k,OL,Regime Change.,,11,11
+t17.2024.05.06,125k,OL,It was paid for.,,15,15
+t17.2024.05.06,125k,OL,It's over on the other end.,,22,22
+t17.2024.05.06,125k,OL,They keep calling back.,,17,17
+t17.2024.05.06,125k,OL,I've seen all of this.,,17,17
+t17.2024.05.06,125k,OL,They hold it up to the sun God.,,28,28
+t17.2024.05.06,125k,OL,"After that season, Alex had a decision to make.",,42,42
+t17.2024.05.06,125k,OL,I can remember when our children were small.,,37,37
+t17.2024.05.06,125k,OL,I think it's probably more true.,,28,28
+t17.2024.05.06,125k,OL,There is no real counter measurement.,,29,29
+t17.2024.05.06,125k,OL,Pets can be a lot of trouble.,,28,28
+t17.2024.05.06,125k,OL,Then his voice started to get raspy.,,33,33
+t17.2024.05.06,125k,OL,I'll do something with the piano.,,26,26
+t17.2024.05.06,125k,OL,I took a leave.,,12,12
+t17.2024.05.06,125k,OL,The other thing to do.,,17,17
+t17.2024.05.06,125k,OL,He kind of has free run of the place.,,34,34
+t17.2024.05.06,125k,OL,We didn't really have one.,,23,23
+t17.2024.05.06,125k,OL,You learn more about the characters and stuff.,,37,37
+t17.2024.05.06,125k,OL,They're affectionate.,,14,14
+t17.2024.05.06,125k,OL,It's the reason I get annoyed.,,24,24
+t17.2024.05.06,125k,OL,You know meatless meals.,,18,18
+t17.2024.05.06,125k,OL,It seems like we pay the state.,,26,26
+t17.2024.05.06,125k,OL,We've enjoyed it.,,13,13
+t17.2024.05.06,125k,OL,Why they don't go with fourteen one.,,29,29
+t17.2024.05.06,125k,OL,Studying electronic technology.,,29,29
+t17.2024.05.06,125k,OL,I don't know if it's that serious.,,28,28
+t17.2024.05.06,125k,OL,As much as I enjoy them.,,21,21
+t17.2024.05.06,125k,OL,Do you go by the ads when you look at them?,,37,37
+t17.2024.05.06,125k,OL,Now it doesn't bother me at all.,,27,27
+t17.2024.05.06,125k,OL,She's the little girl.,,17,17
+t17.2024.05.07,125k,CL,It's been a few years.,,19,19
+t17.2024.05.07,125k,CL,He said he's been saying one more., | ,27,28
+t17.2024.05.07,125k,CL,In legislation or in work.,,24,24
+t17.2024.05.07,125k,CL,What have you done., | ,14,15
+t17.2024.05.07,125k,CL,You would like it.,L,13,14
+t17.2024.05.07,125k,CL,I don't know why it's so hard to find.,,33,33
+t17.2024.05.07,125k,CL,All of us could use one electric car right now.,L,40,41
+t17.2024.05.07,125k,CL,They have been touring.,,17,17
+t17.2024.05.07,125k,CL,Take a seat and enjoy the ride!,K,25,26
+t17.2024.05.07,125k,CL,Garlic is the only thing you're supposed to put in there.,,47,47
+t17.2024.05.07,125k,CL,I haven't really priced it out.,,26,26
+t17.2024.05.07,125k,CL,It was not Puerto Rican.,,24,24
+t17.2024.05.07,125k,CL,What would you buy?,,14,14
+t17.2024.05.07,125k,CL,I was reading something in the paper.,,30,30
+t17.2024.05.07,125k,CL,They're so young.,NG,10,11
+t17.2024.05.07,125k,CL,I'll probably have to sell the prize I get.,,37,37
+t17.2024.05.07,125k,CL,Outside or inside?,,15,15
+t17.2024.05.07,125k,CL,And I guess maybe that's the way it is.,,32,32
+t17.2024.05.07,125k,CL,It's nice to have another person there.,,31,31
+t17.2024.05.07,125k,CL,She acts like she wants to chew their leg off.,,38,38
+t17.2024.05.07,125k,CL,It was really enjoyable.,,21,21
+t17.2024.05.07,125k,CL,The term was going around.,,21,21
+t17.2024.05.07,125k,CL,Vision is one of the foundational blocks for any entrepreneur.,L,54,55
+t17.2024.05.07,125k,CL,Fortunately I never have had to go in.,L,34,35
+t17.2024.05.07,125k,CL,Do you have any others?,,19,19
+t17.2024.05.07,125k,CL,Don't let them see violence at home.,L L,29,31
+t17.2024.05.07,125k,CL,I've never actually seen her in concert.,K,33,34
+t17.2024.05.07,125k,CL,Raise my children.,,15,15
+t17.2024.05.07,125k,CL,She stilled at the sound of her partner's voice.,,38,38
+t17.2024.05.07,125k,CL,I don't really care what it takes to qualify.,L,38,39
+t17.2024.05.07,125k,CL,The boy's name has not been released.,,30,30
+t17.2024.05.07,125k,CL,To ask automakers for more jobs won't work.,,38,38
+t17.2024.05.07,125k,CL,Oil prices appear to be spiking on the news., |  K NG,35,38
+t17.2024.05.07,125k,CL,It's easy to say.,,14,14
+t17.2024.05.07,125k,CL,I had heard a couple of people., | ,26,27
+t17.2024.05.07,125k,CL,Look like jungles.,,16,16
+t17.2024.05.07,125k,CL,It's not anything elaborate.,,23,23
+t17.2024.05.07,125k,CL,Give people insight and help them make better decisions.,K,46,47
+t17.2024.05.07,125k,CL,I just got the new issue.,DH,20,21
+t17.2024.05.07,125k,CL,Gathered for the occasion.,,20,20
+t17.2024.05.13,125k,OL,It's amazing that people actually believe him.,,40,40
+t17.2024.05.13,125k,OL,I'm sort of glad Strawberry went away.,,34,34
+t17.2024.05.13,125k,OL,It's just me in the house.,,22,22
+t17.2024.05.13,125k,OL,Any latest version of Linux., |  L,25,27
+t17.2024.05.13,125k,OL,The measures already passed a Senate committee., | ,35,36
+t17.2024.05.13,125k,OL,We had another cat about two years ago.,K,33,34
+t17.2024.05.13,125k,OL,Well I'm definitely for it.,L,23,24
+t17.2024.05.13,125k,OL,If you ever go in a restaurant.,,27,27
+t17.2024.05.13,125k,OL,I see her only once or twice a year., |   |  UW Y,29,32
+t17.2024.05.13,125k,OL,"Stay safe, and enjoy your time out there.", | ,31,32
+t17.2024.05.13,125k,OL,I just thought of something we have to return.,,37,37
+t17.2024.05.13,125k,OL,For the relatives., | ,15,16
+t17.2024.05.13,125k,OL,Because you're not.,,14,14
+t17.2024.05.13,125k,OL,Do you know if Virginia has it?,,27,27
+t17.2024.05.13,125k,OL,With the car pollution.,,19,19
+t17.2024.05.13,125k,OL,I just see him as trying to squish as much space.,,44,44
+t17.2024.05.13,125k,OL,I'll agree with that., |  R,14,16
+t17.2024.05.13,125k,OL,Everything else.,IH,11,12
+t17.2024.05.13,125k,OL,I think not normal setting.,K,23,24
+t17.2024.05.13,125k,OL,It's kind of a depressing topic.,,29,29
+t17.2024.05.13,125k,OL,It's good preparation.,,18,18
+t17.2024.05.13,125k,OL,Especially in the theater it was contagious.,,36,36
+t17.2024.05.13,125k,OL,The door bell rang.,,15,15
+t17.2024.05.13,125k,OL,In the rice steamer.,,16,16
+t17.2024.05.13,125k,OL,Ten gallon buckets of water.,,25,25
+t17.2024.05.13,125k,OL,It's had that orientation for quite some time.,,40,40
+t17.2024.05.13,125k,OL,It would depend upon which one you want., |  UW,33,35
+t17.2024.05.13,125k,OL,Some old church magazines on the table., | ,32,33
+t17.2024.05.13,125k,OL,Putting things on the back burner.,K,25,26
+t17.2024.05.13,125k,OL,We find something we like.,,22,22
+t17.2024.05.13,125k,OL,What are you going to do?, | ,20,21
+t17.2024.05.13,125k,OL,Realistically it is.,,18,18
+t17.2024.05.13,125k,OL,I really didn't have to.,,21,21
+t17.2024.05.13,125k,OL,Proponent of liberal arts education.,UW,34,34
+t17.2024.05.13,125k,OL,I haven't been to a baseball game in years.,,37,37
+t17.2024.05.13,125k,OL,Did you actually use drugs at all?,K,31,32
+t17.2024.05.13,125k,OL,Then you remove it.,,16,16
+t17.2024.05.13,125k,OL,"An invoice, email, or quotation.",,26,26
+t17.2024.05.13,125k,OL,We went through it.,,15,15
+t17.2024.05.13,125k,OL,I don't buy the newspaper.,,21,21
+t17.2024.05.14,125k,CL,It seems quite important to you.,,29,29
+t17.2024.05.14,125k,CL,I have changed my mind.,,20,20
+t17.2024.05.14,125k,CL,He's turning away from us., | ,21,22
+t17.2024.05.14,125k,CL,I hope this will look good.,,22,22
+t17.2024.05.14,125k,CL,I cannot deal with it right now.,,26,26
+t17.2024.05.14,125k,CL,It is never too late for education.,,31,31
+t17.2024.05.14,125k,CL,This movie was made on a small budget., |   | ,31,33
+t17.2024.05.14,125k,CL,This is really a lot for me.,,25,25
+t17.2024.05.14,125k,CL,The story of my life.,,19,19
+t17.2024.05.14,125k,CL,She sold me this book and I paid for it.,,36,36
+t17.2024.05.14,125k,CL,This can be a fun place for kids.,K,30,31
+t17.2024.05.14,125k,CL,I'll be right back.,,14,14
+t17.2024.05.14,125k,CL,The joy of the weekend with family is something else., | ,43,44
+t17.2024.05.14,125k,CL,People will be here on time.,,24,24
+t17.2024.05.14,125k,CL,Call me after a couple of days.,,27,27
+t17.2024.05.14,125k,CL,PLEASE SAY ANYTHING YOU WANT,,23,23
+t17.2024.05.14,125k,CL,At the end everything was nice.,,26,26
+t17.2024.05.14,125k,CL,It might take a long time.,L,20,21
+t17.2024.05.14,125k,CL,I don't have time to finish all the work.,,34,34
+t17.2024.05.14,125k,CL,She calls him to tell him she can't come.,,35,35
+t17.2024.05.14,125k,CL,I really enjoy my work here.,,23,23
+t17.2024.05.14,125k,CL,It's quite hard work to get this done.,,33,33
+t17.2024.05.14,125k,CL,QUESTION: Have you read anything interesting lately?,,42,42
+t17.2024.05.14,125k,CL,Listen to this music.,,20,20
+t17.2024.05.14,125k,CL,This company went through some changes.,,32,32
+t17.2024.05.14,125k,CL,I will code it up soon.,,20,20
+t17.2024.05.14,125k,CL,I want to get some early morning sun.,,33,33
+t17.2024.05.14,125k,CL,This is my first day at my new job.,,31,31
+t17.2024.05.14,125k,CL,Nothing goes past my mother.,,23,23
+t17.2024.05.14,125k,CL,What brings you to our company?,,27,27
+t17.2024.05.14,125k,CL,Will you use any of this stuff?,,27,27
+t17.2024.05.14,125k,CL,I cannot go without reading every day.,,31,31
+t17.2024.05.14,125k,CL,"Basically, what will you do for the employees?",,37,37
+t17.2024.05.14,125k,CL,Would you like to come to see our new house?,,34,34
+t17.2024.05.14,125k,CL,How often do you see your friends?,,28,28
+t17.2024.05.14,125k,CL,I plan to visit my parents soon.,,31,31
+t17.2024.05.14,125k,CL,This is our work.,,14,14
+t17.2024.05.14,125k,CL,This is far from it.,,19,19
+t17.2024.05.14,125k,CL,I paid with my usual credit card.,,33,33
+t17.2024.05.14,125k,CL,Catch it in your visual field.,,27,27
+t17.2024.05.28,125k,CL,Factors that affect earnings of an employee., |   | ,34,36
+t17.2024.05.28,125k,CL,The same patterns of behavior., | ,24,25
+t17.2024.05.28,125k,CL,I think it's gotten just care.,,26,26
+t17.2024.05.28,125k,CL,We are seasoned minds.,,19,19
+t17.2024.05.28,125k,CL,They're being somewhat protectionist., | ,28,29
+t17.2024.05.28,125k,CL,It's just so versatile.,,20,20
+t17.2024.05.28,125k,CL,A Mexican dinner.,,16,16
+t17.2024.05.28,125k,CL,I always get those.,,16,16
+t17.2024.05.28,125k,CL,I can hardly wait.,,17,17
+t17.2024.05.28,125k,CL,They would let you use it maybe once a year.,,37,37
+t17.2024.05.28,125k,CL,I love this country too much.,,24,24
+t17.2024.05.28,125k,CL,Our sleeping bags I guess.,,21,21
+t17.2024.05.28,125k,CL,The trial is expected to reach a conclusion soon., |   | ,43,45
+t17.2024.05.28,125k,CL,One is thirteen and one is eleven.,,31,31
+t17.2024.05.28,125k,CL,Twelve different major ski resorts., | ,30,31
+t17.2024.05.28,125k,CL,The lenses for cameras., | ,20,21
+t17.2024.05.28,125k,CL,I'd be real concerned.,,18,18
+t17.2024.05.28,125k,CL,The most obvious occasion is the celebration of a new home., | ,50,51
+t17.2024.05.28,125k,CL,The other place is called the Vienna Inn., | ,31,32
+t17.2024.05.28,125k,CL,Stay there till eight o'clock.,,21,21
+t17.2024.05.28,125k,CL,So he's a fan of history., | ,22,23
+t17.2024.05.28,125k,CL,At the higher echelons.,,18,18
+t17.2024.05.28,125k,CL,The beep in the background.,,22,22
+t17.2024.05.28,125k,CL,A wide variety.,,13,13
+t17.2024.05.28,125k,CL,Now it doesn't bother me at all.,,27,27
+t17.2024.05.28,125k,CL,The way the law reads.,,17,17
+t17.2024.05.28,125k,CL,Had this dog appear on its front doorstep.,K  | ,37,38
+t17.2024.05.28,125k,CL,In those situations I don't know how to behave.,,39,39
+t17.2024.05.28,125k,CL,That's a lot of people.,,20,20
+t17.2024.05.28,125k,CL,It is not something that needs to be avoided.,,39,39
+t17.2024.05.28,125k,CL,It can swim away fast enough and go hide.,,37,37
+t17.2024.05.28,125k,CL,He's an indoor cat.,,17,17
+t17.2024.05.28,125k,CL,I guess I'll get over it.,,20,20
+t17.2024.05.28,125k,CL,To know what to expect really.,K,25,26
+t17.2024.05.28,125k,CL,The best teachers and the best students.,,35,35
+t17.2024.05.28,125k,CL,She enjoys her thought.,,16,16
+t17.2024.05.28,125k,CL,They watch a couple of shows like that.,,30,30
+t17.2024.05.28,125k,CL,My husband also likes golf.,,26,26
+t17.2024.05.28,125k,CL,It's an older home.,,16,16
+t17.2024.05.28,125k,CL,My family is in Kentucky.,K,23,24
+t17.2024.08.12,50w,CL,"Not you, please.",,12,12
+t17.2024.08.12,50w,CL,I hope you have it.,,16,16
+t17.2024.08.12,50w,CL,My family is coming here.,,23,23
+t17.2024.08.12,50w,CL,Is that clean?,,12,12
+t17.2024.08.12,50w,CL,Tell my family I am not comfortable.,,34,34
+t17.2024.08.12,50w,CL,Do you feel that?,,14,14
+t17.2024.08.12,50w,CL,What is not?,,11,11
+t17.2024.08.12,50w,CL,I do not hope it is goodbye.,,25,25
+t17.2024.08.12,50w,CL,What is it you need?,,17,17
+t17.2024.08.12,50w,CL,"Yes, okay.",,8,8
+t17.2024.08.12,50w,CL,I have no nurse.,,13,13
+t17.2024.08.12,50w,CL,I am going.,,10,10
+t17.2024.08.12,50w,CL,"Yes, they do that.",,14,14
+t17.2024.08.12,50w,CL,They are not outside.,,16,16
+t17.2024.08.12,50w,CL,"Yes, do it.",,10,10
+t17.2024.08.12,50w,CL,You do it like that.,,17,17
+t17.2024.08.12,50w,CL,I have it coming.,,15,15
+t17.2024.08.12,50w,CL,Please do it.,,11,11
+t17.2024.08.12,50w,CL,They are outside.,,12,12
+t17.2024.08.12,50w,CL,You need it.,,10,10
+t17.2024.08.12,50w,CL,Are you closer?,,12,12
+t17.2024.08.12,50w,CL,Are you my family?,,16,16
+t17.2024.08.12,50w,CL,You do not like my computer.,K,25,26
+t17.2024.08.12,50w,CL,That is here.,,11,11
+t17.2024.08.12,50w,CL,How is that right?,,14,14
+t17.2024.08.12,50w,CL,Clean up it.,,11,11
+t17.2024.08.12,50w,CL,It is going outside.,,17,17
+t17.2024.08.12,50w,CL,What do they tell you?,,17,17
+t17.2024.08.12,50w,CL,I need my nurse right here.,,21,21
+t17.2024.08.12,50w,CL,They are thirsty.,,12,12
+t17.2024.08.12,50w,CL,Like what?,,8,8
+t17.2024.08.12,50w,CL,I do it like that.,,16,16
+t17.2024.08.12,50w,CL,Do they have my computer?,,22,22
+t17.2024.08.12,50w,CL,I hope I do not need my faith.,,26,26
+t17.2024.08.12,50w,CL,They have it right.,,14,14
+t17.2024.08.12,50w,CL,I hope I do not need my family.,,29,29
+t17.2024.08.12,50w,CL,They are not good.,,14,14
+t17.2024.08.12,50w,CL,My nurse is outside.,,16,16
+t17.2024.08.12,50w,CL,My family is not right.,,21,21
+t17.2024.08.12,50w,CL,You need glasses.,,14,14
+t17.2024.08.13,50w,CL,Coming up is very good.,,21,21
+t17.2024.08.13,50w,CL,I like going outside.,,17,17
+t17.2024.08.13,50w,CL,"What, where?",,8,8
+t17.2024.08.13,50w,CL,Need help where?,,13,13
+t17.2024.08.13,50w,CL,No help please.,,13,13
+t17.2024.08.13,50w,CL,They hope my nurse is going.,,22,22
+t17.2024.08.13,50w,CL,Have faith.,,8,8
+t17.2024.08.13,50w,CL,"Yes, I have.",,10,10
+t17.2024.08.13,50w,CL,Computer is good.,,16,16
+t17.2024.08.13,50w,CL,You do it right here.,,17,17
+t17.2024.08.13,50w,CL,You do you.,,9,9
+t17.2024.08.13,50w,CL,"Yes, it is that.",,14,14
+t17.2024.08.13,50w,CL,"No, I do not feel hungry.",,23,23
+t17.2024.08.13,50w,CL,You hope they are coming.,,19,19
+t17.2024.08.13,50w,CL,Please do not feel bad.,,20,20
+t17.2024.08.13,50w,CL,They hope my family is here.,,24,24
+t17.2024.08.13,50w,CL,They are right outside.,,16,16
+t17.2024.08.13,50w,CL,Do you like that?,,14,14
+t17.2024.08.13,50w,CL,What is what?,,11,11
+t17.2024.08.13,50w,CL,Am I coming up?,,14,14
+t17.2024.08.13,50w,CL,Do it here.,,10,10
+t17.2024.08.13,50w,CL,Do you feel?,,10,10
+t17.2024.08.13,50w,CL,Here it is.,,10,10
+t17.2024.08.13,50w,CL,I bring it right up.,,17,17
+t17.2024.08.13,50w,CL,I have no glasses.,,16,16
+t17.2024.08.13,50w,CL,They need it right here.,,18,18
+t17.2024.08.13,50w,CL,"No, I am not very good.",,21,21
+t17.2024.08.13,50w,CL,I have my music.,,16,16
+t17.2024.08.13,50w,CL,You need hope.,,11,11
+t17.2024.08.13,50w,CL,What do you like here?,,18,18
+t17.2024.08.13,50w,CL,Not like you.,,11,11
+t17.2024.08.13,50w,CL,Do not do it.,,13,13
+t17.2024.08.13,50w,CL,I need faith.,,10,10
+t17.2024.08.13,50w,CL,I help you.,,10,10
+t17.2024.08.13,50w,CL,I hope you do.,,12,12
+t17.2024.08.13,50w,CL,That you like.,,11,11
+t17.2024.08.13,50w,CL,"Yes, it is right.",,14,14
+t17.2024.08.13,50w,CL,They clean my glasses.,,18,18
+t17.2024.08.13,50w,CL,Outside help.,,11,11
+t17.2024.08.13,50w,CL,Have not.,,8,8
