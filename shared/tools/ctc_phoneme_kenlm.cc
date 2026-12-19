@@ -2,7 +2,7 @@
 //
 // Features:
 //   - Direct link against libkenlm.a (zero Kaldi/OpenFST/Flashlight dependency)
-//   - Single shared read-only KenLM binary (e.g. 3.1 GB G5.trie.bin) across OpenMP threads
+//   - Single shared read-only KenLM binary (e.g. 1.75 GB G5.trie.bin) across OpenMP threads
 //   - Pronunciation trie with bottom-up MAX unigram LM smearing (lookahead)
 //   - Exact CTC prefix log-sum-exp merging keyed by full word-sequence ID + trie node
 //   - Optional per-(lm_state, node) beam cap for wide search + diverse true top-N n-best

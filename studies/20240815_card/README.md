@@ -7,7 +7,7 @@ All commands run from the repository root. Verified 2026-12-07 on a 16 GB laptop
 | Steps 0–3 (score the released RNN, no training) | ≈ 5 min |
 | Steps 0–5 (train 1,000 batches yourself) | ≈ 20 min |
 | Full official training (120,000 batches) | ≈ 17–21 h (21 h measured on the archived RTX 5060 Ti desktop run; ≈17 h extrapolated for a 16 GB laptop from today's measured batch rate — the laptop's own Nov full run summed higher under disk contention) |
-| Step 6 (Phoneme → Word: unified 3.10 GB 5-gram KenLM + OPT-6.7B) | ≈ 25 s CPU (16T, 3.06 GB RAM; 27.7 ms/trial 1T) + ≈ 13 min GPU (FP16 OPT-6.7B, 13.0 GB VRAM) |
+| Step 6 (Phoneme → Word: unified 1.75 GB 5-gram KenLM + OPT-6.7B) | ≈ 19–25 s CPU (16T, 1.81 GB RAM; 27.7 ms/trial 1T) + ≈ 13 min GPU (FP16 OPT-6.7B, 13.0 GB VRAM) |
 
 ## Step 0 — Environment (once)
 
@@ -81,9 +81,9 @@ python studies/20240815_card/code/score_logits_per.py $run
 
 Expected: pooled greedy PER within ~0.5% relative of the trainer's printed val PER (single-trial vs batched bf16 rounding).
 
-## Step 6 — Phoneme → Word (unified 3.10 GB 5-gram KenLM + OPT-6.7B)
+## Step 6 — Phoneme → Word (unified 1.75 GB 5-gram KenLM + OPT-6.7B)
 
-Our unified word-decoding stack replaces the legacy 19.6–44 GB Kaldi/OpenFST `TLG.fst` graph with a zero-dependency native C++17 OpenMP CTC beam searcher ([`shared/tools/ctc_phoneme_kenlm.cc`](../../shared/tools/ctc_phoneme_kenlm.cc)) linked directly to `libkenlm.a` and sharing one **3.10 GB 125k-word 5-gram KenLM (`G5.trie.bin`)** across all seven brain-to-text studies.
+Our unified word-decoding stack replaces the legacy 19.6–44 GB Kaldi/OpenFST `TLG.fst` graph with a zero-dependency native C++17 OpenMP CTC beam searcher ([`shared/tools/ctc_phoneme_kenlm.cc`](../../shared/tools/ctc_phoneme_kenlm.cc)) linked directly to `libkenlm.a` and sharing one **1.75 GB 125k-word 5-gram KenLM (`G5.trie.bin`)** across all seven brain-to-text studies.
 
 **Prerequisites (once in WSL2 / Linux):**
 - Build KenLM once (skip if `$HOME/kenlm/build/lib/libkenlm.a` already exists):
@@ -105,7 +105,7 @@ g++ -O3 -std=c++17 -fopenmp -DKENLM_MAX_ORDER=6 -I$HOME/kenlm \
   -lz -lbz2 -llzma -lpthread -o ~/bin/ctc_phoneme_kenlm
 ```
 
-- Download the shared 3.10 GB `G5.trie.bin` + 125k `lexicon_numbers.txt` + `words.txt` from Hugging Face ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm), CC0 derivative of Willett et al., 2023 Dryad) in one command:
+- Download the shared 1.75 GB `G5.trie.bin` + 125k `lexicon_numbers.txt` + `words.txt` from Hugging Face ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm), CC0 derivative of Willett et al., 2023 Dryad) in one command:
 
 ```powershell
 # Optional mirror for fast download in mainland China:
@@ -115,7 +115,7 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download(repo
 
 *(Prefer not to download the prebuilt binary? See the **Optional Appendix** at the end of this document to rebuild `G5.trie.bin` from the official Willett 2023 Dryad `G.fst` yourself.)*
 
-**Step 6a — First-pass 5-gram KenLM beam search (WSL, 3.06 GB RAM):**
+**Step 6a — First-pass 5-gram KenLM beam search (WSL, 1.81 GB RAM):**
 
 Use `t15_logits_fixed.hdf5` produced in Step 3 (released RNN) or Step 5 (your own run):
 
@@ -130,7 +130,7 @@ python3 shared/tools/decode_phonemes_kenlm.py \
   --beam 800 --beam-margin 22.0 --max-per-ctx 12 --nbest 100 --threads 16
 ```
 
-Expected (41 validation sessions, 1,426 trials; ≈ 25 s wall on 16 threads, or **27.7 ms/trial** single-thread; peak host RSS **3.06 GB**):
+Expected (41 validation sessions, 1,426 trials; ≈ 19–25 s wall on 16 threads, or **27.7 ms/trial** single-thread; peak host RSS **1.81 GB**):
 
 ```text
 1-best pooled WER: 8.76% (P4 GRU) / 7.72% (BiGRU-48k)
@@ -176,7 +176,7 @@ written   t15.2023.08.13: 383 trials, 381.1 MiB -> ...dryad_dncjsxm85_2023-08-13
 
 - PER is computed on the released **validation split** (41 sessions, 1,426 trials) — the only scoreable held-out data; the released `data_test.hdf5` carries no labels.
 - Authors' online records, one command: `python shared/tools/pkl_online_metrics.py` → greedy-PER **9.82%** / WER **4.50%** on the 1,628 online trials (different trial cohort — see the protocol page before comparing).
-- Word-level WER defaults to the unified 3.10 GB 5-gram KenLM + OPT-6.7B stack in Step 6 (`3.06 GB` RAM, no Kaldi/OpenFST/Flashlight-Text required). For the legacy 19.6 GB mmap WFST anchor, see the [reader guide](../../docs/20261124_repository_migration/reader_workflow.md).
+- Word-level WER defaults to the unified 1.75 GB 5-gram KenLM + OPT-6.7B stack in Step 6 (`1.81 GB` RAM, no Kaldi/OpenFST/Flashlight-Text required). For the legacy 19.6 GB mmap WFST anchor, see the [reader guide](../../docs/20261124_repository_migration/reader_workflow.md).
 
 ## Optional Appendix — Build `G5.trie.bin` yourself from the official `G.fst`
 
@@ -195,7 +195,7 @@ cp studies/20240815_card/code/tools/fst_dump_arcs.cc.txt /tmp/fst_dump_arcs.cc
 g++ -O2 -std=c++17 -I/usr/local/include /tmp/fst_dump_arcs.cc \
   -o ~/bin/fst_dump_arcs -L/usr/local/lib -lfst
 
-# 3. Dump arcs -> reconstruct 5-gram ARPA -> compile 3.10 GB G5.trie.bin
+# 3. Dump arcs -> reconstruct 5-gram ARPA -> compile 1.75 GB G5.trie.bin (bit-packed trie)
 ~/bin/fst_dump_arcs \
   studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_test/G.fst \
   /tmp/g5.dump
@@ -211,4 +211,4 @@ cp studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_te
   studies/20240815_card/data/language_models/kenlm_5gram/words.txt
 ```
 
-Expected: `G5.arpa` with **131,643,163** n-gram entries → `G5.trie.bin` (**3.10 GB**, `3,101,629,328` bytes). Clean up `/tmp/g5.dump` and `/tmp/G5.arpa` afterwards to reclaim scratch disk space.
+Expected: `G5.arpa` with **131,643,163** n-gram entries → `G5.trie.bin` (**1.75 GB**, `1,753,979,356` bytes, SHA-256 `475b6a93...cc6`; peak decode RSS **1.81 GB**). Clean up `/tmp/g5.dump` and `/tmp/G5.arpa` afterwards to reclaim scratch disk space.

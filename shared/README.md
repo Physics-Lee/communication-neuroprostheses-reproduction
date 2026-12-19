@@ -2,8 +2,8 @@
 
 Shared infrastructure used across the speech and handwriting reproduction pipelines:
 
-- **`tools/ctc_phoneme_kenlm.cc` & `tools/decode_phonemes_kenlm.py`**: Native C++17 OpenMP phoneme-level CTC beam searcher (linked directly against `libkenlm.a`) with bottom-up `MAX` unigram trie smearing, CTC blank penalty, and full-word-sequence n-best deduplication. Decodes all 4 speech studies with the single **3.10 GB `G5.trie.bin`** at **2.97–3.06 GB** peak RSS and **27.7 ms/trial** single-thread latency.
-- **`tools/decode_chars_kenlm.py`**: Unified character-level CTC prefix-trie KenLM decoder sharing the exact same **3.10 GB `G5.trie.bin`** (or 0.61 GB `G3.trie.bin`) across all 3 typing/handwriting studies (`jude26a`, `fan23`, `willett21`) at **3.01–3.02 GB** peak RSS.
+- **`tools/ctc_phoneme_kenlm.cc` & `tools/decode_phonemes_kenlm.py`**: Native C++17 OpenMP phoneme-level CTC beam searcher (linked directly against `libkenlm.a`) with bottom-up `MAX` unigram trie smearing, CTC blank penalty, and full-word-sequence n-best deduplication. Decodes all 4 speech studies with the single **1.75 GB `G5.trie.bin`** at **~1.8 GB** (≤ 1.81 GB) peak RSS and **27.7 ms/trial** single-thread latency.
+- **`tools/decode_chars_kenlm.py`**: Unified character-level CTC prefix-trie KenLM decoder sharing the exact same **1.75 GB `G5.trie.bin`** (or 0.61 GB `G3.trie.bin`) across all 3 typing/handwriting studies (`jude26a`, `fan23`, `willett21`) at **~1.8 GB** peak RSS.
 - **`tools/tlg_viterbi.cc` & `tools/wenet_lattice.cc`**: Memory-mapped (`mmap` + `.idx`) C++ Kaldi OpenFST 5-gram WFST beam-search decoders (19.6 GB host RAM anchor runs, kept read-only for comparability).
 - **`tools/opt_rescore.py` & `tools/qwen_rank_probe.py`**: Second-pass N-best lattice rescorers supporting Facebook OPT-6.7B (FP16, 12.9–13.1 GB VRAM) and bfloat16 Qwen3.5-4B / Qwen3-4B / Qwen3-1.7B on a single 16 GB GPU.
 - **`tools/wer_from_tsv.py` & `tools/compare_rescorers.py`**: Case-insensitive, punctuation-normalized word error rate (WER) evaluators matching the official Brain-to-Text sidecar convention.

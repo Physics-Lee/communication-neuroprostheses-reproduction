@@ -10,7 +10,7 @@
 |---|---|
 | 第 0–3 步（下载 `sentenceData.zip`、解压并统一转为 20 ms HDF5） | ≈ 5 分钟 |
 | 第 4 步（按被试训练 `mixed` 条件下五层 GRU，10,000 batch） | 每位被试 ≈ 15–30 分钟（RTX 5060 Ti） |
-| 第 6 步（音素 → 词：统一 3.10 GB 五元 KenLM + OPT-6.7B） | 每位被试 ≈ 17 秒 CPU（16 线程，内存 2.97 GB）+ ≈ 1 分钟 GPU（FP16 OPT-6.7B，显存 13.0 GB） |
+| 第 6 步（音素 → 词：统一 1.75 GB 五元 KenLM + OPT-6.7B） | 每位被试 ≈ 17 秒 CPU（16 线程，内存 1.81 GB）+ ≈ 1 分钟 GPU（FP16 OPT-6.7B，显存 13.0 GB） |
 
 ## 第 0 步 —— 环境配置（一次性）
 
@@ -86,7 +86,7 @@ python studies/20250821_kunz/code/infer.py studies/20250821_kunz/results/reader_
 python studies/20250821_kunz/code/infer.py studies/20250821_kunz/results/reader_t16_mixed
 ```
 
-## 第 6 步 —— 音素 → 词解码（统一 3.10 GB 五元 KenLM + OPT-6.7B）
+## 第 6 步 —— 音素 → 词解码（统一 1.75 GB 五元 KenLM + OPT-6.7B）
 
 与 [Card 2024 第 6 步](../20240815_card/README_cn.md#第-6-步--音素--词统一-310-gb-五元-kenlm--opt-67b) 共用同一个 `~/bin/ctc_phoneme_kenlm` 和 Hugging Face 5-gram KenLM 包（[`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)）。
 
@@ -98,7 +98,7 @@ python studies/20250821_kunz/code/infer.py studies/20250821_kunz/results/reader_
 python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Physics-Lee/bci-125k-5gram-kenlm', repo_type='dataset', local_dir='studies/20240815_card/data/language_models/kenlm_5gram')"
 ```
 
-**第 6a 步 —— 一遍五元 KenLM 束搜索（WSL，峰值内存 2.97 GB）：**
+**第 6a 步 —— 一遍五元 KenLM 束搜索（WSL，峰值内存 1.81 GB）：**
 
 因从零训练的内言语原始 PER ≈ 60%（远高于约 25% 的语言模型相变交叉点），此处需设 `--blank-penalty 1.0 --word-bonus 0.0` 以抑制无效插入：
 
@@ -115,7 +115,7 @@ for P in t12 t15 t16; do
 done
 ```
 
-预期（每位被试 16 线程耗时 ≈ 15–18 秒；主机峰值 RSS **2.97 GB**）：
+预期（每位被试 16 线程耗时 ≈ 15–18 秒；主机峰值 RSS **1.81 GB**）：
 - **T12**（100 句）：一遍合并 WER **85.26%**（Oracle `53.56%`）
 - **T15**（3 天 105 句）：一遍合并 WER **76.02%**（Oracle `56.88%`）
 - **T16**（2 天 85 句）：一遍合并 WER **75.68%**（Oracle `58.31%`）

@@ -11,7 +11,7 @@
 | 第 0–3 步（下载 `Data.zip`、解压并转换 12 天句子数据至 20 ms HDF5） | ≈ 15 分钟 |
 | 第 4 步冒烟训练（1,000 batch） | ≈ 8 分钟 |
 | 完整训练（`run_25k`，25,000 batch，12 天） | ≈ 2–3 小时（RTX 5060 Ti 16 GB） |
-| 第 6 步（音素 → 词：统一 3.10 GB 五元 KenLM + OPT-6.7B） | ≈ 20 秒 CPU（16 线程，内存 3.00 GB）+ ≈ 3.8 分钟 GPU（FP16 OPT-6.7B，显存 13.0 GB） |
+| 第 6 步（音素 → 词：统一 1.75 GB 五元 KenLM + OPT-6.7B） | ≈ 20 秒 CPU（16 线程，内存 1.81 GB）+ ≈ 3.8 分钟 GPU（FP16 OPT-6.7B，显存 13.0 GB） |
 
 ## 第 0 步 —— 环境配置（一次性）
 
@@ -78,7 +78,7 @@ python studies/20260428_jude/code/evaluate.py studies/20260428_jude/results/read
 python studies/20260428_jude/code/infer.py studies/20260428_jude/results/reader_run_25k studies/20260428_jude/results/reader_run_25k/jude_logits.hdf5
 ```
 
-## 第 6 步 —— 音素 → 词解码（统一 3.10 GB 五元 KenLM + OPT-6.7B）
+## 第 6 步 —— 音素 → 词解码（统一 1.75 GB 五元 KenLM + OPT-6.7B）
 
 与 [Card 2024 第 6 步](../20240815_card/README_cn.md#第-6-步--音素--词统一-310-gb-五元-kenlm--opt-67b) 共用同一个 `~/bin/ctc_phoneme_kenlm` 和 Hugging Face 5-gram KenLM 包（[`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)）。
 
@@ -90,7 +90,7 @@ python studies/20260428_jude/code/infer.py studies/20260428_jude/results/reader_
 python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Physics-Lee/bci-125k-5gram-kenlm', repo_type='dataset', local_dir='studies/20240815_card/data/language_models/kenlm_5gram')"
 ```
 
-**第 6a 步 —— 一遍五元 KenLM 束搜索（WSL，峰值内存 3.00 GB）：**
+**第 6a 步 —— 一遍五元 KenLM 束搜索（WSL，峰值内存 1.81 GB）：**
 
 ```bash
 python3 shared/tools/decode_phonemes_kenlm.py \
@@ -103,7 +103,7 @@ python3 shared/tools/decode_phonemes_kenlm.py \
   --beam 800 --beam-margin 22.0 --max-per-ctx 12 --nbest 100 --threads 16
 ```
 
-预期（12 天 417 句、2,319 词；16 线程耗时 ≈ 20 秒；主机峰值 RSS **3.00 GB**）：
+预期（12 天 417 句、2,319 词；16 线程耗时 ≈ 20 秒；主机峰值 RSS **1.81 GB**）：
 
 ```text
 一遍 1-best 合并 WER：47.99%（等日均值 49.26 ± 15.45%，100-best Oracle 31.26%）

@@ -11,7 +11,7 @@ All commands run from the repository root. [中文版](README_cn.md) · Interact
 | Steps 0–2 (download & extract `CORP_data_release.zip`, 3.57 GB) | ≈ 5 min |
 | Step 3 (frozen seed baseline across 10 follow-up days, 403 days) | ≈ 3 min |
 | Step 4 (strictly held-out CORP adaptation v7 + logit export, 10 days, `--backend torch-cuda`) | ≈ 10–15 min on RTX 5060 Ti (4.0 GB VRAM) |
-| Step 5 (Character → Word: unified 3.10 GB 5-gram KenLM + OPT-6.7B) | ≈ 8 s CPU (16 workers, 3.01 GB RAM) + ≈ 37 s GPU (FP16 OPT-6.7B, 13.0 GB VRAM) |
+| Step 5 (Character → Word: unified 1.75 GB 5-gram KenLM + OPT-6.7B) | ≈ 8 s CPU (16 workers, 1.81 GB RAM) + ≈ 37 s GPU (FP16 OPT-6.7B, 13.0 GB VRAM) |
 
 ## Step 0 — Environment (once)
 
@@ -70,9 +70,9 @@ Expected (60 strictly held-out trials across 10 days):
 - Greedy raw CER: **12.39 ± 3.33%** (pooled `12.20%`) vs. paper p.8 online CORP raw CER **6.35 ± 1.75%**.
 - Outputs `logits_manifest.json` and per-trial `.npz` logits inside `results/reader_paired_v7/`.
 
-## Step 5 — Character → Word decoding (unified 3.10 GB 5-gram KenLM + OPT-6.7B)
+## Step 5 — Character → Word decoding (unified 1.75 GB 5-gram KenLM + OPT-6.7B)
 
-*Substituted LM disclosure:* Fan et al. (2023) did not release their online 130k-word Kaldi 3-gram + GPT-2 XL language model. A seed-trained character 5-gram collapses on held-out trials (`43.8%` WER), and substituting the Willett 2021 50k bigram gives `34.80%` (5 failed trials). Decoding the **exact same frozen v7 logits** with our unified **3.10 GB 125k-word 5-gram KenLM (`G5.trie.bin`)** eliminates all failures and recovers paper-grade accuracy.
+*Substituted LM disclosure:* Fan et al. (2023) did not release their online 130k-word Kaldi 3-gram + GPT-2 XL language model. A seed-trained character 5-gram collapses on held-out trials (`43.8%` WER), and substituting the Willett 2021 50k bigram gives `34.80%` (5 failed trials). Decoding the **exact same frozen v7 logits** with our unified **1.75 GB 125k-word 5-gram KenLM (`G5.trie.bin`)** eliminates all failures and recovers paper-grade accuracy.
 
 **One-time download from Hugging Face ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)):**
 
@@ -82,7 +82,7 @@ Expected (60 strictly held-out trials across 10 days):
 python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Physics-Lee/bci-125k-5gram-kenlm', repo_type='dataset', local_dir='studies/20240815_card/data/language_models/kenlm_5gram')"
 ```
 
-**Step 5a — First-pass 5-gram KenLM beam search (WSL, 3.01 GB RAM; requires `pip install kenlm`):**
+**Step 5a — First-pass 5-gram KenLM beam search (WSL, 1.81 GB RAM; requires `pip install kenlm`):**
 
 ```bash
 python3 shared/tools/decode_chars_kenlm.py \
@@ -95,7 +95,7 @@ python3 shared/tools/decode_chars_kenlm.py \
   --boundary strict --nbest 100 --workers 16
 ```
 
-Expected (10 days, 60 trials, 500 words; ≈ 8 s on 16 workers; peak host RSS **3.01 GB**; 0 empty):
+Expected (10 days, 60 trials, 500 words; ≈ 8 s on 16 workers; peak host RSS **1.81 GB**; 0 empty):
 
 ```text
 First-pass 1-best pooled WER : 6.40%  (equal-day 6.49 ± 3.94%, 100-best Oracle 2.80%, 0 failures)

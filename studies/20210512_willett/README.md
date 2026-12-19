@@ -10,7 +10,7 @@ All commands run from the repository root. [中文版](README_cn.md) · Interact
 |---|---|
 | Steps 0–3 (download, extract, decode authors' released RNN matrices directly) | ≈ 5 min |
 | Step 4 (PyTorch CharSeqRNN retrain from scratch on `HeldOutTrials`) | ≈ 1–2 h on RTX 5060 Ti 16 GB |
-| Step 6 (Character → Word: unified 3.10 GB 5-gram KenLM + OPT-6.7B) | ≈ 10 s CPU (16 workers, 3.01 GB RAM) + ≈ 1–2 min GPU (FP16 OPT-6.7B, 13.1 GB VRAM) |
+| Step 6 (Character → Word: unified 1.75 GB 5-gram KenLM + OPT-6.7B) | ≈ 10 s CPU (16 workers, 1.81 GB RAM) + ≈ 1–2 min GPU (FP16 OPT-6.7B, 13.1 GB VRAM) |
 
 ## Step 0 — Environment (once)
 
@@ -77,11 +77,11 @@ python studies/20210512_willett/code/step6_make_kaldimat.py `
 
 Expected: `step6_kaldimat/HeldOutTrials/<session>/kaldiMat_<i>.txt` for all held-out sentences.
 
-## Step 6 — Character → Word decoding (unified 3.10 GB 5-gram KenLM + OPT-6.7B)
+## Step 6 — Character → Word decoding (unified 1.75 GB 5-gram KenLM + OPT-6.7B)
 
-Instead of compiling the legacy Kaldi 50k bigram WFST + GPT-2 XL stack (26.9 GB peak RAM), our unified character decoder ([`shared/tools/decode_chars_kenlm.py`](../../shared/tools/decode_chars_kenlm.py)) reuses the **exact same 3.10 GB 125k-word 5-gram KenLM (`G5.trie.bin`)** shared across all seven brain-to-text studies.
+Instead of compiling the legacy Kaldi 50k bigram WFST + GPT-2 XL stack (26.9 GB peak RAM), our unified character decoder ([`shared/tools/decode_chars_kenlm.py`](../../shared/tools/decode_chars_kenlm.py)) reuses the **exact same 1.75 GB 125k-word 5-gram KenLM (`G5.trie.bin`)** shared across all seven brain-to-text studies.
 
-**One-time setup — download the shared 3.10 GB KenLM bundle from Hugging Face ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)):**
+**One-time setup — download the shared 1.75 GB KenLM bundle from Hugging Face ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)):**
 
 ```powershell
 # Optional mirror for mainland China:
@@ -91,7 +91,7 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download(repo
 
 *(Prefer to rebuild `G5.trie.bin` from the official Dryad `G.fst` yourself? See the [Card 2024 Optional Appendix](../20240815_card/README.md#optional-appendix--build-g5triebin-yourself-from-the-official-gfst).)*
 
-**Step 6a — First-pass 5-gram KenLM beam search (WSL, 3.01 GB RAM; requires `pip install kenlm`):**
+**Step 6a — First-pass 5-gram KenLM beam search (WSL, 1.81 GB RAM; requires `pip install kenlm`):**
 
 `--input` accepts either `studies/20210512_willett/data/extracted/dryad_wh70rxwmv/handwritingBCIData` (to score the authors' released Step 6 KaldiMatrices directly) or a `manifest.json` pointing to your self-trained `step6_kaldimat/` directory:
 
@@ -109,7 +109,7 @@ python3 shared/tools/decode_chars_kenlm.py \
 
 *(Swap `--cv-part HeldOutBlocks` to decode the 7-day, 228-trial strictly block-disjoint split.)*
 
-Expected (≈ 10 s on 16 workers; peak host RSS **3.01 GB**; 0 empty):
+Expected (≈ 10 s on 16 workers; peak host RSS **1.81 GB**; 0 empty):
 - **Self-trained PyTorch RNN (`HeldOutTrials`, 63 trials / 10 days)**: first-pass pooled WER **3.79%** (`4.92 ± 5.08%`, Oracle `2.12%`).
 - **Authors' released matrices (`HeldOutTrials`, 63 trials)**: first-pass pooled WER **3.34%** (`4.23 ± 4.11%`, Oracle `1.82%`).
 - **Authors' released matrices (`HeldOutBlocks`, 228 trials / 7 days)**: first-pass pooled WER **2.20%** (`2.25 ± 1.62%`, Oracle `1.15%`).

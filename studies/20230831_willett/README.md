@@ -11,7 +11,7 @@ All commands run from the repository root. [中文版](README_cn.md) · Interact
 | Steps 0–3 (download, extract, convert all 24 days to HDF5) | ≈ 10 min |
 | Step 4 smoke run (1,000 batches) | ≈ 10 min |
 | Full training (`run_60k`, 60,000 batches, 24 days, 3.5 GB VRAM) | ≈ 4–5 h on RTX 5060 Ti 16 GB |
-| Step 6 (Phoneme → Word: unified 3.10 GB 5-gram KenLM + OPT-6.7B) | ≈ 19 s CPU (16T, 3.02 GB RAM) + ≈ 8.6 min GPU (FP16 OPT-6.7B, 13.0 GB VRAM) |
+| Step 6 (Phoneme → Word: unified 1.75 GB 5-gram KenLM + OPT-6.7B) | ≈ 19 s CPU (16T, 1.81 GB RAM) + ≈ 8.6 min GPU (FP16 OPT-6.7B, 13.0 GB VRAM) |
 
 ## Step 0 — Environment (once)
 
@@ -28,7 +28,7 @@ python shared/tools/setup_upstream.py --study 20240815_card
 
 ## Step 1 — Download → save as
 
-You only need `competitionData.tar.gz` (~3.7 GB). Do **not** download the 38 GB `languageModel_5gram.tar.gz` or 14 GB `languageModel.tar.gz` — Step 6 uses our shared 3.10 GB 5-gram KenLM binary from Hugging Face instead.
+You only need `competitionData.tar.gz` (~3.7 GB). Do **not** download the 38 GB `languageModel_5gram.tar.gz` or 14 GB `languageModel.tar.gz` — Step 6 uses our shared 1.75 GB 5-gram KenLM binary from Hugging Face instead.
 
 | From [Dryad](https://doi.org/10.5061/dryad.x69p8czpq) | Save as | Size |
 |---|---|---|
@@ -85,13 +85,13 @@ Export per-trial CTC log-probabilities (`test_logits.hdf5`) for word-level decod
 python studies/20230831_willett/code/infer.py studies/20230831_willett/results/reader_run_60k studies/20230831_willett/results/reader_run_60k/test_logits.hdf5
 ```
 
-## Step 6 — Phoneme → Word decoding (unified 3.10 GB 5-gram KenLM + OPT-6.7B)
+## Step 6 — Phoneme → Word decoding (unified 1.75 GB 5-gram KenLM + OPT-6.7B)
 
-All four speech studies share the same native C++ KenLM beam decoder (`~/bin/ctc_phoneme_kenlm`) and the same 3.10 GB 5-gram KenLM package from Hugging Face ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)).
+All four speech studies share the same native C++ KenLM beam decoder (`~/bin/ctc_phoneme_kenlm`) and the same 1.75 GB 5-gram KenLM package from Hugging Face ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)).
 
 **One-time setup (skip if already done for Card 2024):**
 - Build KenLM and compile `~/bin/ctc_phoneme_kenlm` in WSL — see [Card 2024 Step 6](../20240815_card/README.md#step-6--phoneme--word-unified-310-gb-5-gram-kenlm--opt-67b) (or rebuild `G5.trie.bin` from scratch via the [Card 2024 Optional Appendix](../20240815_card/README.md#optional-appendix--build-g5triebin-yourself-from-the-official-gfst)).
-- Download the shared 3.10 GB `G5.trie.bin` + `lexicon_numbers.txt` + `words.txt`:
+- Download the shared 1.75 GB `G5.trie.bin` + `lexicon_numbers.txt` + `words.txt`:
 
 ```powershell
 # Optional mirror for fast download in mainland China:
@@ -99,7 +99,7 @@ All four speech studies share the same native C++ KenLM beam decoder (`~/bin/ctc
 python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Physics-Lee/bci-125k-5gram-kenlm', repo_type='dataset', local_dir='studies/20240815_card/data/language_models/kenlm_5gram')"
 ```
 
-**Step 6a — First-pass 5-gram KenLM beam search (WSL, 3.02 GB RAM):**
+**Step 6a — First-pass 5-gram KenLM beam search (WSL, 1.81 GB RAM):**
 
 ```bash
 python3 shared/tools/decode_phonemes_kenlm.py \
@@ -112,7 +112,7 @@ python3 shared/tools/decode_phonemes_kenlm.py \
   --beam 800 --beam-margin 22.0 --max-per-ctx 12 --nbest 100 --threads 16
 ```
 
-Expected (24 days, 880 trials, 5,500 words; ≈ 19 s wall on 16 threads; peak host RSS **3.02 GB**):
+Expected (24 days, 880 trials, 5,500 words; ≈ 19 s wall on 16 threads; peak host RSS **1.81 GB**):
 
 ```text
 First-pass 1-best pooled WER : 24.47%  (equal-day 25.76 ± 11.42%, 100-best Oracle 14.11%, 0 empty)
@@ -135,7 +135,7 @@ python shared/tools/opt_rescore.py `
 Expected (RTX 5060 Ti 16 GB ≈ 8.6 min, peak VRAM **12.98 GB**):
 - **All 24 days (880 trials, 5,500 words)**: pooled WER **23.07%** fixed (`22.78%` swept; equal-day **24.44 ± 11.83%**) vs. 19.6 GB WFST anchor `23.22%` vs. paper 125k online **23.8%**.
 - **5 canonical online evaluation dates (200 trials, Table 2)**: equal-day mean **19.26 ± 4.43%** (improving on the 19.6 GB WFST anchor `19.46 ± 3.82%`).
-- *(Independent blind verification on EvalAI Brain-to-Text '24 `competitionHoldOut`, 1,200 unlabeled trials: **~17% WER** with this exact unidirectional `run_60k` + 3.10 GB KenLM + fixed OPT-6.7B stack.)*
+- *(Independent blind verification on EvalAI Brain-to-Text '24 `competitionHoldOut`, 1,200 unlabeled trials: **~17% WER** with this exact unidirectional `run_60k` + 1.75 GB KenLM + fixed OPT-6.7B stack.)*
 
 ## Step 7 — (Optional) Unified session format (HDF5) + validation
 

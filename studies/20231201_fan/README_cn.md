@@ -11,7 +11,7 @@
 | 第 0–2 步（下载并解压 `CORP_data_release.zip`，3.57 GB） | ≈ 5 分钟 |
 | 第 3 步（冻结种子模型基线，10 个随访日跨 403 天） | ≈ 3 分钟 |
 | 第 4 步（严格留出 CORP 自适应 v7 + 导出 logits，10 天，`--backend torch-cuda`） | ≈ 10–15 分钟（RTX 5060 Ti，显存 4.0 GB） |
-| 第 5 步（字符 → 词：统一 3.10 GB 五元 KenLM + OPT-6.7B） | ≈ 8 秒 CPU（16 进程，内存 3.01 GB）+ ≈ 37 秒 GPU（FP16 OPT-6.7B，显存 13.0 GB） |
+| 第 5 步（字符 → 词：统一 1.75 GB 五元 KenLM + OPT-6.7B） | ≈ 8 秒 CPU（16 进程，内存 1.81 GB）+ ≈ 37 秒 GPU（FP16 OPT-6.7B，显存 13.0 GB） |
 
 ## 第 0 步 —— 环境配置（一次性）
 
@@ -70,11 +70,11 @@ python studies/20231201_fan/code/evaluate.py `
 - 无语言模型贪心 CER：**12.39 ± 3.33%**（合并 `12.20%`），对照论文第 8 页在线 CORP 原始 CER **6.35 ± 1.75%**。
 - 在 `results/reader_paired_v7/` 下写出 `logits_manifest.json` 与逐句 `.npz` logits。
 
-## 第 5 步 —— 字符 → 词解码（统一 3.10 GB 五元 KenLM + OPT-6.7B）
+## 第 5 步 —— 字符 → 词解码（统一 1.75 GB 五元 KenLM + OPT-6.7B）
 
-*替代语言模型口径说明：*Fan 等（2023）未公开发布其在线使用的 13 万词 Kaldi 3-gram + GPT-2 XL。用种子句训出的小字符 5-gram 在留出集上会崩至 `43.8%` WER，借用 Willett 2021 的 50k 二元模型也为 `34.80%`（且 5 句解码失败）。对**同一份冻结的 v7 留出 logits** 换用我们统一的 **3.10 GB 125k 词五元 KenLM（`G5.trie.bin`）** 后，失败归零并直接恢复论文级精度。
+*替代语言模型口径说明：*Fan 等（2023）未公开发布其在线使用的 13 万词 Kaldi 3-gram + GPT-2 XL。用种子句训出的小字符 5-gram 在留出集上会崩至 `43.8%` WER，借用 Willett 2021 的 50k 二元模型也为 `34.80%`（且 5 句解码失败）。对**同一份冻结的 v7 留出 logits** 换用我们统一的 **1.75 GB 125k 词五元 KenLM（`G5.trie.bin`）** 后，失败归零并直接恢复论文级精度。
 
-**一次性下载共用 3.10 GB KenLM 包（[`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)）：**
+**一次性下载共用 1.75 GB KenLM 包（[`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)）：**
 
 ```powershell
 # 中国大陆用户建议先设国内镜像加速：
@@ -82,7 +82,7 @@ python studies/20231201_fan/code/evaluate.py `
 python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Physics-Lee/bci-125k-5gram-kenlm', repo_type='dataset', local_dir='studies/20240815_card/data/language_models/kenlm_5gram')"
 ```
 
-**第 5a 步 —— 一遍五元 KenLM 束搜索（WSL，峰值内存 3.01 GB；需先 `pip install kenlm`）：**
+**第 5a 步 —— 一遍五元 KenLM 束搜索（WSL，峰值内存 1.81 GB；需先 `pip install kenlm`）：**
 
 ```bash
 python3 shared/tools/decode_chars_kenlm.py \
@@ -95,7 +95,7 @@ python3 shared/tools/decode_chars_kenlm.py \
   --boundary strict --nbest 100 --workers 16
 ```
 
-预期（10 天 60 句、500 词；16 进程耗时 ≈ 8 秒；主机峰值 RSS **3.01 GB**；0 失败）：
+预期（10 天 60 句、500 词；16 进程耗时 ≈ 8 秒；主机峰值 RSS **1.81 GB**；0 失败）：
 
 ```text
 一遍 1-best 合并 WER：6.40%（等日均值 6.49 ± 3.94%，100-best Oracle 2.80%，0 失败）

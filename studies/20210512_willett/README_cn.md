@@ -10,7 +10,7 @@
 |---|---|
 | 第 0–3 步（下载、解压，直接解码作者发布的概率矩阵） | ≈ 5 分钟 |
 | 第 4 步（PyTorch CharSeqRNN 在 `HeldOutTrials` 上从零重训） | ≈ 1–2 小时（RTX 5060 Ti 16 GB） |
-| 第 6 步（字符 → 词：统一 3.10 GB 五元 KenLM + OPT-6.7B） | ≈ 10 秒 CPU（16 进程，内存 3.01 GB）+ ≈ 1–2 分钟 GPU（FP16 OPT-6.7B，显存 13.1 GB） |
+| 第 6 步（字符 → 词：统一 1.75 GB 五元 KenLM + OPT-6.7B） | ≈ 10 秒 CPU（16 进程，内存 1.81 GB）+ ≈ 1–2 分钟 GPU（FP16 OPT-6.7B，显存 13.1 GB） |
 
 ## 第 0 步 —— 环境配置（一次性）
 
@@ -77,11 +77,11 @@ python studies/20210512_willett/code/step6_make_kaldimat.py `
 
 预期：生成 `step6_kaldimat/HeldOutTrials/<session>/kaldiMat_<i>.txt`。
 
-## 第 6 步 —— 字符 → 词解码（统一 3.10 GB 五元 KenLM + OPT-6.7B）
+## 第 6 步 —— 字符 → 词解码（统一 1.75 GB 五元 KenLM + OPT-6.7B）
 
-无需编译原版 Kaldi 50k 二元 WFST + GPT-2 XL（峰值内存 26.9 GB），我们的统一字符解码器（[`shared/tools/decode_chars_kenlm.py`](../../shared/tools/decode_chars_kenlm.py)）直接复用全部七篇脑转文字研究共用的 **3.10 GB 125k 词五元 KenLM（`G5.trie.bin`）**。
+无需编译原版 Kaldi 50k 二元 WFST + GPT-2 XL（峰值内存 26.9 GB），我们的统一字符解码器（[`shared/tools/decode_chars_kenlm.py`](../../shared/tools/decode_chars_kenlm.py)）直接复用全部七篇脑转文字研究共用的 **1.75 GB 125k 词五元 KenLM（`G5.trie.bin`）**。
 
-**一次性下载共用 3.10 GB KenLM 包（[`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)）：**
+**一次性下载共用 1.75 GB KenLM 包（[`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)）：**
 
 ```powershell
 # 中国大陆用户建议先设国内镜像加速：
@@ -91,7 +91,7 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download(repo
 
 *（如需从官方 Dryad `G.fst` 自行构建 `G5.trie.bin`，见 [Card 2024 文末可选附录](../20240815_card/README_cn.md#可选附录--从官方-gfst-自行构建-g5triebin)。）*
 
-**第 6a 步 —— 一遍五元 KenLM 束搜索（WSL，峰值内存 3.01 GB；需先 `pip install kenlm`）：**
+**第 6a 步 —— 一遍五元 KenLM 束搜索（WSL，峰值内存 1.81 GB；需先 `pip install kenlm`）：**
 
 `--input` 可直接填 `studies/20210512_willett/data/extracted/dryad_wh70rxwmv/handwritingBCIData`（解码作者发布的 Step 6 KaldiMatrices），或填指向第 5 步自训 `step6_kaldimat/` 的 `manifest.json`：
 
@@ -109,7 +109,7 @@ python3 shared/tools/decode_chars_kenlm.py \
 
 *（换成 `--cv-part HeldOutBlocks` 即可解码严格区块留出的 7 天 228 句。）*
 
-预期（16 进程耗时 ≈ 10 秒；主机峰值 RSS **3.01 GB**；0 空句）：
+预期（16 进程耗时 ≈ 10 秒；主机峰值 RSS **1.81 GB**；0 空句）：
 - **自训 PyTorch RNN（`HeldOutTrials`，10 天 63 句）**：一遍合并 WER **3.79%**（等日均值 `4.92 ± 5.08%`，Oracle `2.12%`）。
 - **作者发布矩阵（`HeldOutTrials`，63 句）**：一遍合并 WER **3.34%**（等日均值 `4.23 ± 4.11%`，Oracle `1.82%`）。
 - **作者发布矩阵（`HeldOutBlocks`，7 天 228 句）**：一遍合并 WER **2.20%**（等日均值 `2.25 ± 1.62%`，Oracle `1.15%`）。

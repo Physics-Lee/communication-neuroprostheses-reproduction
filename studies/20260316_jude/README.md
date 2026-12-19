@@ -6,7 +6,7 @@ All commands run from the repository root. Verified 2026-12-07 on a 16 GB laptop
 |---|---|
 | Steps 0–5 (one session, 1,000 batches) | ≈ 15 min |
 | All 16 sessions, multisession joint + warm-start (Step 6 — the archived numbers) | ≈ 2 h (T17) / 5–10 h (T18) of training, plus one-time conversion of all 16 sessions |
-| Step 7 (Character → Word: unified 3.10 GB 5-gram KenLM + OPT-6.7B) | ≈ 36 s CPU (16P, 3.02 GB RAM) + ≈ 2 min GPU (FP16 OPT-6.7B, 12.9 GB VRAM) |
+| Step 7 (Character → Word: unified 1.75 GB 5-gram KenLM + OPT-6.7B) | ≈ 36 s CPU (16P, 1.81 GB RAM) + ≈ 2 min GPU (FP16 OPT-6.7B, 12.9 GB VRAM) |
 
 ## Step 0 — Environment (once)
 
@@ -20,7 +20,7 @@ python shared/tools/setup_upstream.py --study 20260316_jude
 
 ## Step 1 — Download → save as
 
-`Data.zip` from [Dryad](https://doi.org/10.5061/dryad.cz8w9gjjk) → `studies/20260316_jude/data/raw/dryad_cz8w9gjjk/dryad_cz8w9gjjk__Data.zip` (19.5 GB). Skip `LanguageModels.zip` for both CER and our unified 3.10 GB KenLM WER path (Step 7) — it is only needed if you want to re-run the legacy 16 GB WFST anchor.
+`Data.zip` from [Dryad](https://doi.org/10.5061/dryad.cz8w9gjjk) → `studies/20260316_jude/data/raw/dryad_cz8w9gjjk/dryad_cz8w9gjjk__Data.zip` (19.5 GB). Skip `LanguageModels.zip` for both CER and our unified 1.75 GB KenLM WER path (Step 7) — it is only needed if you want to re-run the legacy 16 GB WFST anchor.
 
 ## Step 2 — Extract
 
@@ -75,11 +75,11 @@ python studies/20260316_jude/code/pytorch_port/train_multisession.py --participa
 
 Expected: per-session `final_report.json` under `<run-root>/<arm>/<session>/`; this session reports `best_cer 0.2031 @ joint+1075` (archived comparator: [multisession summary](results/20261124_import_multisession/t17/multisession_summary.json)).
 
-## Step 7 — Character → Word (unified 3.10 GB 5-gram KenLM + OPT-6.7B)
+## Step 7 — Character → Word (unified 1.75 GB 5-gram KenLM + OPT-6.7B)
 
-Instead of downloading the 16 GB `LanguageModels.zip` WFST (`Typing5gramPunc`), our unified character decoder ([`shared/tools/decode_chars_kenlm.py`](../../shared/tools/decode_chars_kenlm.py)) shares the exact same **3.10 GB 125k-word 5-gram KenLM (`G5.trie.bin`)** and 125k `words.txt` used by the speech studies, swapping only the lexicon prefix tree from phonemes to characters.
+Instead of downloading the 16 GB `LanguageModels.zip` WFST (`Typing5gramPunc`), our unified character decoder ([`shared/tools/decode_chars_kenlm.py`](../../shared/tools/decode_chars_kenlm.py)) shares the exact same **1.75 GB 125k-word 5-gram KenLM (`G5.trie.bin`)** and 125k `words.txt` used by the speech studies, swapping only the lexicon prefix tree from phonemes to characters.
 
-**Prerequisite (once) — Download the shared 3.10 GB KenLM bundle from Hugging Face ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)):**
+**Prerequisite (once) — Download the shared 1.75 GB KenLM bundle from Hugging Face ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)):**
 
 ```powershell
 # Optional mirror for fast download in mainland China:
@@ -87,7 +87,7 @@ Instead of downloading the 16 GB `LanguageModels.zip` WFST (`Typing5gramPunc`), 
 python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Physics-Lee/bci-125k-5gram-kenlm', repo_type='dataset', local_dir='studies/20240815_card/data/language_models/kenlm_5gram')"
 ```
 
-**Step 7a — First-pass 5-gram KenLM beam search (WSL, 3.02 GB RAM; requires `pip install kenlm`):**
+**Step 7a — First-pass 5-gram KenLM beam search (WSL, 1.81 GB RAM; requires `pip install kenlm`):**
 
 `--input` points to a root folder containing `<participant>/<session>/test_logits.npz` (for example the multisession run root from Step 6, or a directory wrapping your single-session Step 5 `test_logits.npz` under `t17/<session>/`). T17 and T18 are scored strictly separately (pass `--participant t17` or `--participant t18` to decode one participant at a time):
 
@@ -102,7 +102,7 @@ python3 shared/tools/decode_chars_kenlm.py \
   --boundary blank --free-close-penalty 2.5 --nbest 100 --workers 16
 ```
 
-Expected (all 16 sessions, 275 trials; ≈ 36 s wall on 16 processes; peak host RSS **3.02 GB**):
+Expected (all 16 sessions, 275 trials; ≈ 36 s wall on 16 processes; peak host RSS **1.81 GB**):
 
 ```text
 T17 (8 days, 134 trials): 1-best pooled WER 13.09% (Oracle 9.39%)
@@ -148,4 +148,4 @@ written   t17.2024.04.25: 80 trials, 518.6 MiB -> ...dryad_cz8w9gjjk_2024-04-25.
 
 - The released test split doubles as checkpoint selection (`best_cer` = best *test* CER) — protocol-matched to the archived runs and the paper's per-session best values; treat numbers as comparators, not untouched tests.
 - Conversion is deterministic, so a fresh run's test trials are trial-identical to the archived runs — that is what makes the committed cross-machine check (+0.24 / −0.02 pp) meaningful.
-- Word-level WER defaults to the unified 3.10 GB 5-gram KenLM + OPT-6.7B stack in Step 7 (`3.02 GB` RAM, no `LanguageModels.zip` or `py310lm` required). For the legacy 16 GB `Typing5gramPunc` WFST anchor (`py310lm`), see the [reader guide](../../docs/20261124_repository_migration/reader_workflow.md).
+- Word-level WER defaults to the unified 1.75 GB 5-gram KenLM + OPT-6.7B stack in Step 7 (`1.81 GB` RAM, no `LanguageModels.zip` or `py310lm` required). For the legacy 16 GB `Typing5gramPunc` WFST anchor (`py310lm`), see the [reader guide](../../docs/20261124_repository_migration/reader_workflow.md).

@@ -11,7 +11,7 @@ All commands run from the repository root. [中文版](README_cn.md) · Interact
 | Steps 0–3 (download `Data.zip`, extract, convert 12 sentence days to 20 ms HDF5) | ≈ 15 min |
 | Step 4 smoke run (1,000 batches) | ≈ 8 min |
 | Full training (`run_25k`, 25,000 batches, 12 days) | ≈ 2–3 h on RTX 5060 Ti 16 GB |
-| Step 6 (Phoneme → Word: unified 3.10 GB 5-gram KenLM + OPT-6.7B) | ≈ 20 s CPU (16T, 3.00 GB RAM) + ≈ 3.8 min GPU (FP16 OPT-6.7B, 13.0 GB VRAM) |
+| Step 6 (Phoneme → Word: unified 1.75 GB 5-gram KenLM + OPT-6.7B) | ≈ 20 s CPU (16T, 1.81 GB RAM) + ≈ 3.8 min GPU (FP16 OPT-6.7B, 13.0 GB VRAM) |
 
 ## Step 0 — Environment (once)
 
@@ -78,7 +78,7 @@ Export per-trial CTC log-probabilities (`jude_logits.hdf5`):
 python studies/20260428_jude/code/infer.py studies/20260428_jude/results/reader_run_25k studies/20260428_jude/results/reader_run_25k/jude_logits.hdf5
 ```
 
-## Step 6 — Phoneme → Word decoding (unified 3.10 GB 5-gram KenLM + OPT-6.7B)
+## Step 6 — Phoneme → Word decoding (unified 1.75 GB 5-gram KenLM + OPT-6.7B)
 
 Uses the same native C++ binary (`~/bin/ctc_phoneme_kenlm`) and Hugging Face 5-gram KenLM bundle ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)) as [Card 2024 Step 6](../20240815_card/README.md#step-6--phoneme--word-unified-310-gb-5-gram-kenlm--opt-67b).
 
@@ -90,7 +90,7 @@ Uses the same native C++ binary (`~/bin/ctc_phoneme_kenlm`) and Hugging Face 5-g
 python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Physics-Lee/bci-125k-5gram-kenlm', repo_type='dataset', local_dir='studies/20240815_card/data/language_models/kenlm_5gram')"
 ```
 
-**Step 6a — First-pass 5-gram KenLM beam search (WSL, 3.00 GB RAM):**
+**Step 6a — First-pass 5-gram KenLM beam search (WSL, 1.81 GB RAM):**
 
 ```bash
 python3 shared/tools/decode_phonemes_kenlm.py \
@@ -103,7 +103,7 @@ python3 shared/tools/decode_phonemes_kenlm.py \
   --beam 800 --beam-margin 22.0 --max-per-ctx 12 --nbest 100 --threads 16
 ```
 
-Expected (12 days, 417 trials, 2,319 words; ≈ 20 s wall on 16 threads; peak host RSS **3.00 GB**):
+Expected (12 days, 417 trials, 2,319 words; ≈ 20 s wall on 16 threads; peak host RSS **1.81 GB**):
 
 ```text
 First-pass 1-best pooled WER : 47.99%  (equal-day 49.26 ± 15.45%, 100-best Oracle 31.26%)

@@ -7,7 +7,7 @@
 | 第 0–3 步（给作者发布的 RNN 打分，不训练） | ≈ 5 分钟 |
 | 第 0–5 步（自己训 1,000 批） | ≈ 20 分钟 |
 | 完整官方训练（120,000 批） | ≈ 17–21 小时（归档 RTX 5060 Ti 台式实测 21 h；笔记本 ≈17 h 为按今日实测批速率的外推——笔记本 11 月那次完整训练因磁盘争用加总更高） |
-| 第 6 步（音素 → 词：统一 3.10 GB 5-gram KenLM + OPT-6.7B） | CPU ≈ 25 秒（16 线程，3.06 GB 内存；单线程 27.7 ms/句）+ GPU ≈ 13 分钟（FP16 OPT-6.7B，13.0 GB 显存） |
+| 第 6 步（音素 → 词：统一 1.75 GB 5-gram KenLM + OPT-6.7B） | CPU ≈ 19–25 秒（16 线程，1.81 GB 内存；单线程 27.7 ms/句）+ GPU ≈ 13 分钟（FP16 OPT-6.7B，13.0 GB 显存） |
 
 ## 第 0 步 —— 环境（一次性）
 
@@ -81,9 +81,9 @@ python studies/20240815_card/code/score_logits_per.py $run
 
 预期：合并贪心 PER 与训练器打印的 val PER 相对偏差约 0.5% 以内（单 trial 与批量 bf16 推理的舍入差异）。
 
-## 第 6 步 —— 音素 → 词（统一 3.10 GB 五元 KenLM + OPT-6.7B）
+## 第 6 步 —— 音素 → 词（统一 1.75 GB 五元 KenLM + OPT-6.7B）
 
-我们用零外部依赖的原生 C++17 OpenMP CTC 束搜索解码器（[`shared/tools/ctc_phoneme_kenlm.cc`](../../shared/tools/ctc_phoneme_kenlm.cc)，直接静态链接 `libkenlm.a`）取代了传统的 19.6–44 GB Kaldi/OpenFST `TLG.fst` 大图，全部七项脑转文字研究共用同一份 **3.10 GB 12.5 万词五元 KenLM（`G5.trie.bin`）**。
+我们用零外部依赖的原生 C++17 OpenMP CTC 束搜索解码器（[`shared/tools/ctc_phoneme_kenlm.cc`](../../shared/tools/ctc_phoneme_kenlm.cc)，直接静态链接 `libkenlm.a`）取代了传统的 19.6–44 GB Kaldi/OpenFST `TLG.fst` 大图，全部七项脑转文字研究共用同一份 **1.75 GB 12.5 万词五元 KenLM（`G5.trie.bin`）**。
 
 **一次性前置准备（在 WSL2 / Linux 中）：**
 - 首次在 WSL 中编译 KenLM（若 `$HOME/kenlm/build/lib/libkenlm.a` 已存在可跳过）：
@@ -105,7 +105,7 @@ g++ -O3 -std=c++17 -fopenmp -DKENLM_MAX_ORDER=6 -I$HOME/kenlm \
   -lz -lbz2 -llzma -lpthread -o ~/bin/ctc_phoneme_kenlm
 ```
 
-- 一条命令从 Hugging Face（[`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)，衍生自 Willett 等 2023 Dryad CC0 公开包）下载共用的 3.10 GB `G5.trie.bin` + 125k `lexicon_numbers.txt` + `words.txt`：
+- 一条命令从 Hugging Face（[`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)，衍生自 Willett 等 2023 Dryad CC0 公开包）下载共用的 1.75 GB `G5.trie.bin` + 125k `lexicon_numbers.txt` + `words.txt`：
 
 ```powershell
 # 中国大陆用户建议先设国内镜像加速（同样适用于下方 OPT-6.7B 下载）：
@@ -115,7 +115,7 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download(repo
 
 *（不想直接下预编译文件？见文末 **可选附录**，可直接复制命令从 Willett 2023 Dryad 官方 `G.fst` 自行构建 `G5.trie.bin`。）*
 
-**第 6a 步 —— 一遍五元 KenLM 束搜索（WSL，峰值内存 3.06 GB）：**
+**第 6a 步 —— 一遍五元 KenLM 束搜索（WSL，峰值内存 1.81 GB）：**
 
 直接读取第 3 步（作者发布权重）或第 5 步（自训模型）导出的 `t15_logits_fixed.hdf5`：
 
@@ -130,7 +130,7 @@ python3 shared/tools/decode_phonemes_kenlm.py \
   --beam 800 --beam-margin 22.0 --max-per-ctx 12 --nbest 100 --threads 16
 ```
 
-预期（41 个验证会话、1,426 句；16 线程耗时 ≈ 25 秒，单线程延迟 **27.7 ms/句**；主机峰值 RSS **3.06 GB**）：
+预期（41 个验证会话、1,426 句；16 线程耗时 ≈ 19–25 秒，单线程延迟 **27.7 ms/句**；主机峰值 RSS **1.81 GB**）：
 
 ```text
 一遍 1-best 合并 WER：8.76%（P4 GRU）/ 7.72%（BiGRU-48k）
@@ -176,7 +176,7 @@ written   t15.2023.08.13: 383 trials, 381.1 MiB -> ...dryad_dncjsxm85_2023-08-13
 
 - PER 算在**发布验证 split**（41 sessions、1,426 trials）上——唯一可打分的留出数据；发布的 `data_test.hdf5` 不带标签。
 - 作者在线记录一条命令：`python shared/tools/pkl_online_metrics.py` → 贪心 PER **9.82%** / WER **4.50%**（1,628 个在线 trial；trial 队列不同——比较前先看协议页）。
-- 词级 WER 默认采用第 6 步的统一 3.10 GB 五元 KenLM + OPT-6.7B 流程（主机内存仅 `3.06 GB`，无需 Kaldi / OpenFST / Flashlight-Text）。如需复核传统的 19.6 GB `mmap` WFST 锚点，见[读者指南](../../docs/20261124_repository_migration/reader_workflow.md)。
+- 词级 WER 默认采用第 6 步的统一 1.75 GB 五元 KenLM + OPT-6.7B 流程（主机内存仅 `1.81 GB`，无需 Kaldi / OpenFST / Flashlight-Text）。如需复核传统的 19.6 GB `mmap` WFST 锚点，见[读者指南](../../docs/20261124_repository_migration/reader_workflow.md)。
 
 ## 可选附录 —— 从官方 `G.fst` 自行构建 `G5.trie.bin`
 
@@ -195,7 +195,7 @@ cp studies/20240815_card/code/tools/fst_dump_arcs.cc.txt /tmp/fst_dump_arcs.cc
 g++ -O2 -std=c++17 -I/usr/local/include /tmp/fst_dump_arcs.cc \
   -o ~/bin/fst_dump_arcs -L/usr/local/lib -lfst
 
-# 3. 导出 G.fst 边表 -> 无损还原 5-gram ARPA -> 编译 3.10 GB G5.trie.bin
+# 3. 导出 G.fst 边表 -> 无损还原 5-gram ARPA -> 编译 1.75 GB G5.trie.bin（位压缩 trie）
 ~/bin/fst_dump_arcs \
   studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_test/G.fst \
   /tmp/g5.dump
@@ -211,4 +211,4 @@ cp studies/20230831_willett/data/language_models/wfst_5gram/speech_5gram/lang_te
   studies/20240815_card/data/language_models/kenlm_5gram/words.txt
 ```
 
-预期：`G5.arpa` 共 **131,643,163** 条 n-gram → 编译产出 `G5.trie.bin`（**3.10 GB**，`3,101,629,328` 字节）。完成后可删去 `/tmp/g5.dump` 与 `/tmp/G5.arpa` 释放临时磁盘空间。
+预期：`G5.arpa` 共 **131,643,163** 条 n-gram → 编译产出 `G5.trie.bin`（**1.75 GB**，`1,753,979,356` 字节，SHA-256 `475b6a93...cc6`；解码峰值 RSS **1.81 GB**）。完成后可删去 `/tmp/g5.dump` 与 `/tmp/G5.arpa` 释放临时磁盘空间。

@@ -5,7 +5,7 @@
 > **为什么 6 GB 显存可以零量化直跑？**  
 > 本仓库将传统 300 GB 5-gram WFST + 12.4 GB `OPT-6.7B` 压缩为三阶段轻量流水线：  
 > 1. **Step 1（Brain → Phoneme / Char，GRU）**：推理仅占 **~0.1–0.2 GB 显存**；  
-> 2. **Step 2（Phoneme / Char → n-best，5-gram KenLM）**：纯 CPU 运行，**0 GB 显存**，常驻 **3.06 GB 内存**；  
+> 2. **Step 2（Phoneme / Char → n-best，5-gram KenLM）**：纯 CPU 运行，**0 GB 显存**，常驻 **1.81 GB 内存**；  
 > 3. **Step 3（n-best 二遍重打分，推荐 `SmolLM2-1.7B` BF16 零量化）**：纯标准 Transformer 架构，权重 **3.20 GB**，长句压力峰值（batch 8, 128 tokens）仅 **3.60 GB 显存**。  
 > 三步全常驻总显存约 **~4.0–4.5 GB / 6 GB**，无需 INT8/INT4 量化，也无需安装 `flash-attn` / `bitsandbytes` 等第三方编译库；在全部 7 篇公开数据集上平均排名紧追 `OPT-6.7B`（相对中位数仅差 **`+0.20 pp`**，且在 `Willett 2023`、`Fan 2023`、`Kunz T12` 上直接反超 `OPT-6.7B`）。
 
@@ -15,7 +15,7 @@
 
 | 资源项 | 本机总量 | 建议划分 / 实际占用 | 关键说明 |
 | --- | ---: | --- | --- |
-| **系统内存（RAM）** | 16 GB | **WSL2 上限设 `10 GB` + `4 GB` swap** | WSL2 默认只分 50%（8 GB），KenLM（3.1 GB）+ PyTorch 容易触顶；手动调至 10 GB 后，跑实验时关掉占内存的浏览器即可稳跑 |
+| **系统内存（RAM）** | 16 GB | **WSL2 上限设 `10 GB` + `4 GB` swap** | WSL2 默认只分 50%（8 GB），KenLM（1.75 GB）+ PyTorch 容易触顶；手动调至 10 GB 后，跑实验时关掉占内存的浏览器即可稳跑 |
 | **独立显存（VRAM）** | 6 GB | **无需手动划分**（WSL2 直通整张独显） | 推理全链路约占 `4.0–4.5 GB`；**务必开启“混合模式”**（核显输出屏幕），避免 Windows 桌面吃掉独显 0.5–0.8 GB |
 | **硬盘空间（SSD）** | 建议空余 ≥ 130 GB（全 8 篇） | 环境 `~15 GB` + KenLM `~4 GB` + SmolLM2-1.7B `~3.4 GB` + 数据（见下表） | 空间哪个盘大放哪个盘（C 盘大可直接放 WSL2 `~/`，D 盘大可放 `/mnt/d/...`） |
 
@@ -37,23 +37,32 @@
 
 ## 1. Windows 侧准备：驱动与显卡模式
 
-1. **更新 NVIDIA 显卡驱动**：安装支持 CUDA 12.x 的最新版驱动（版本号建议 ≥ 550）。打开 Windows PowerShell 运行：
+1. **检查并更新 Windows NVIDIA 显卡驱动（易踩坑！）**：打开 Windows PowerShell 运行：
    ```powershell
    nvidia-smi
    ```
-   确认能看到你的 6 GB 显卡（如 `NVIDIA GeForce RTX 3060 Laptop GPU` / `RTX 4050`）与 `CUDA Version: 12.x`。
+   看右上角的 **`CUDA Version`**（向下兼容）：
+   - 如果低于 **`12.8`**（例如旧驱动 `546.xx` 仅显示 `CUDA Version: 12.3`），直接装下文 `cu128` 版 PyTorch 会报驱动过旧。
+   - **推荐**：到 [NVIDIA 驱动官网](https://www.nvidia.cn/drivers/)（产品系列选带 **Notebooks** 的笔记本版，Game Ready 或 Studio 驱动均可）或在 **NVIDIA App** 中更新 Windows 驱动至最新版（≥ 570，`CUDA Version ≥ 12.8`），装完重启电脑。**切勿在 WSL2 内单独安装 Linux NVIDIA 驱动**。
+   - **备选（不更新驱动）**：若 `CUDA Version` 在 `12.1–12.7`，第 3 步装 PyTorch 时把 `--index-url` 里的 `cu128` 改成 `cu121` 即可。
 2. **开启“混合模式”（关键！）**：在联想 Legion Zone / 拯救者控制台（或其他品牌控制中心）中，将显卡模式从“独显直连”切换为**混合模式**（核显驱动显示器，独显专用于 CUDA 计算），可直接省出 **0.4–0.8 GB** 独显显存，让 `SmolLM2-1.7B` 运行更宽裕。
 
 ---
 
 ## 2. 从零安装与配置 WSL2（Ubuntu 22.04）
 
-### 2.1 一键安装 WSL2
-以**管理员身份**打开 Windows PowerShell，执行：
+### 2.1 一键安装 WSL2（先选好装在哪个盘）
+以**管理员身份**打开 Windows PowerShell，根据自己哪个盘空闲空间更大二选一：
 
 ```powershell
+# 情况 A：C 盘空间大（默认装在 C 盘）
 wsl --install -d Ubuntu-22.04
+
+# 情况 B：D 盘空间大（直接装到 D 盘，避免占 C 盘）
+wsl --install -d Ubuntu-22.04 --location D:\WSL\Ubuntu-22.04
 ```
+
+> 若旧版 WSL 提示不支持 `--location`，可先按情况 A 装完，再用 `wsl --shutdown` 后执行 `wsl --manage Ubuntu-22.04 --move D:\WSL\Ubuntu-22.04` 迁到 D 盘。
 
 安装完成后**重启电脑**。重启后会自动弹出 Ubuntu 终端，按提示设置 Linux 用户名和密码（输入密码时屏幕无回显，输完直接回车）。
 
@@ -81,8 +90,9 @@ processors=8
 wsl --shutdown
 ```
 
-### 2.3 硬盘空间规划（防爆 C 盘）
-WSL2 内可通过 `/mnt/d/...` 直接访问 Windows D 盘。**强烈建议把本仓库、数据集和模型权重统一放在 D 盘**（例如 `D:\repositories\communication-neuroprostheses-reproduction`），仅把 Conda 环境和 KenLM 可执行文件放在 WSL2 内部（`< 12 GB`），C 盘几乎零负担。
+### 2.3 仓库与数据集存放位置
+- **哪个盘空间大就放哪个盘**：如果第 2.1 步已把 WSL2 装在空间大的那个盘（C 盘大装在 C、D 盘大装在 D），**直接把仓库、数据集和模型克隆/存放在 WSL2 内部的 `~/` 目录**（如 `~/communication-neuroprostheses-reproduction`），Linux 原生磁盘读写速度最快；
+- 如果 WSL2 装在 C 盘、但只有 D 盘空间大，也可以把仓库和数据放在 `/mnt/d/...`（即 Windows D 盘）。
 
 ---
 
@@ -112,13 +122,13 @@ conda init bash
 source ~/.bashrc
 ```
 
-进入 D 盘仓库目录并安装依赖：
+克隆并进入仓库目录并安装依赖（若已克隆可跳过 `git clone`）：
 
 ```bash
-mkdir -p /mnt/d/repositories && cd /mnt/d/repositories
+mkdir -p ~/repositories && cd ~/repositories
 # 如尚未克隆仓库：
 # git clone https://github.com/Physics-Lee/communication-neuroprostheses-reproduction.git
-cd /mnt/d/repositories/communication-neuroprostheses-reproduction
+cd ~/repositories/communication-neuroprostheses-reproduction
 
 # 创建并激活 Python 3.11 + CUDA 12.8 环境
 conda create -n bci-repro python=3.11 -y
@@ -138,9 +148,9 @@ python -c "import torch; print(torch.__version__, 'CUDA:', torch.cuda.is_availab
 
 ---
 
-## 4. 一次性编译 KenLM + 下载共用 3.10 GB 5-gram 语言模型
+## 4. 一次性编译 KenLM + 下载共用 1.75 GB 5-gram 语言模型
 
-全部 7 篇脑转文本研究共用同一套 **C++17 OpenMP 束搜索解码器** 与 **3.10 GB 5-gram KenLM**（一次性配好，7 篇通用）：
+全部 7 篇脑转文本研究共用同一套 **C++17 OpenMP 束搜索解码器** 与 **1.75 GB 5-gram KenLM**（一次性配好，7 篇通用）：
 
 ### 4.1 编译 KenLM 与 `ctc_phoneme_kenlm`
 ```bash
@@ -148,7 +158,7 @@ git clone https://github.com/kpu/kenlm.git $HOME/kenlm
 mkdir -p $HOME/kenlm/build && cd $HOME/kenlm/build
 cmake .. && make -j$(nproc)
 
-cd /mnt/d/repositories/communication-neuroprostheses-reproduction
+cd ~/repositories/communication-neuroprostheses-reproduction
 mkdir -p $HOME/bin
 g++ -O3 -std=c++17 -fopenmp -DKENLM_MAX_ORDER=6 -I$HOME/kenlm \
   shared/tools/ctc_phoneme_kenlm.cc \
@@ -156,7 +166,7 @@ g++ -O3 -std=c++17 -fopenmp -DKENLM_MAX_ORDER=6 -I$HOME/kenlm \
   -lz -lbz2 -llzma -lpthread -o $HOME/bin/ctc_phoneme_kenlm
 ```
 
-### 4.2 下载 3.10 GB 5-gram KenLM（`G5.trie.bin` + 125k 词表）
+### 4.2 下载 1.75 GB 5-gram KenLM（`G5.trie.bin` + 125k 词表）
 ```bash
 # 中国大陆用户建议先启用国内镜像加速：
 export HF_ENDPOINT="https://hf-mirror.com"
@@ -173,13 +183,13 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download(repo
 ### 5.1 下载权重到本地目录
 ```bash
 export HF_ENDPOINT="https://hf-mirror.com"   # 可选：国内镜像加速
-python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='HuggingFaceTB/SmolLM2-1.7B', local_dir='/mnt/d/repositories/models/SmolLM2-1.7B', ignore_patterns=['*.msgpack', '*.h5', 'original/*'])"
+python -c "import os; from huggingface_hub import snapshot_download; snapshot_download(repo_id='HuggingFaceTB/SmolLM2-1.7B', local_dir=os.path.expanduser('~/repositories/models/SmolLM2-1.7B'), ignore_patterns=['*.msgpack', '*.h5', 'original/*'])"
 ```
 
 ### 5.2 如何替换各篇 README 中的重打分命令（含重要前缀说明）
 各篇论文 README 的 **“第 6b 步：二遍 `OPT-6.7B` 重打分”** 默认命令使用 `--model facebook/opt-6.7b --dtype float16 --batch 48`。在 6 GB 显存笔记本上，只需做 **3 处替换**：
 
-1. `--model` 改为 `/mnt/d/repositories/models/SmolLM2-1.7B`；
+1. `--model` 改为 `~/repositories/models/SmolLM2-1.7B`；
 2. `--dtype` 改为 `bfloat16`（RTX 3060 / 4050 原生满速）；
 3. `--batch` 调小为 `8`（或 `16`，防长句 OOM）。
 
@@ -190,7 +200,7 @@ python shared/tools/opt_rescore.py \
   studies/20240815_card/results/reader_kenlm5/nbest.tsv \
   studies/20240815_card/results/reader_kenlm5/smollm2_fixed_a055.tsv \
   --ref-tsv studies/20240815_card/results/reader_kenlm5/final.tsv \
-  --model /mnt/d/repositories/models/SmolLM2-1.7B --dtype bfloat16 \
+  --model ~/repositories/models/SmolLM2-1.7B --dtype bfloat16 \
   --acs 0.30 --alpha 0.55 --length-penalty 0.0 --augment 20 --batch 8
 ```
 

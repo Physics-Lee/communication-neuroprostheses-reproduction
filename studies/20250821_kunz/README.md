@@ -10,7 +10,7 @@ All commands run from the repository root. [中文版](README_cn.md) · Interact
 |---|---|
 | Steps 0–3 (download `sentenceData.zip`, extract, convert to 20 ms HDF5) | ≈ 5 min |
 | Step 4 (train `mixed` GRU per participant, e.g. 5,000–10,000 batches) | ≈ 15–30 min per participant on RTX 5060 Ti |
-| Step 6 (Phoneme → Word: unified 3.10 GB 5-gram KenLM + OPT-6.7B) | ≈ 17 s CPU per participant (16T, 2.97 GB RAM) + ≈ 1 min GPU (FP16 OPT-6.7B, 13.0 GB VRAM) |
+| Step 6 (Phoneme → Word: unified 1.75 GB 5-gram KenLM + OPT-6.7B) | ≈ 17 s CPU per participant (16T, 1.81 GB RAM) + ≈ 1 min GPU (FP16 OPT-6.7B, 13.0 GB VRAM) |
 
 ## Step 0 — Environment (once)
 
@@ -86,7 +86,7 @@ python studies/20250821_kunz/code/infer.py studies/20250821_kunz/results/reader_
 python studies/20250821_kunz/code/infer.py studies/20250821_kunz/results/reader_t16_mixed
 ```
 
-## Step 6 — Phoneme → Word decoding (unified 3.10 GB 5-gram KenLM + OPT-6.7B)
+## Step 6 — Phoneme → Word decoding (unified 1.75 GB 5-gram KenLM + OPT-6.7B)
 
 Uses the same C++ binary (`~/bin/ctc_phoneme_kenlm`) and Hugging Face 5-gram KenLM bundle ([`Physics-Lee/bci-125k-5gram-kenlm`](https://huggingface.co/datasets/Physics-Lee/bci-125k-5gram-kenlm)) as [Card 2024 Step 6](../20240815_card/README.md#step-6--phoneme--word-unified-310-gb-5-gram-kenlm--opt-67b).
 
@@ -98,7 +98,7 @@ Uses the same C++ binary (`~/bin/ctc_phoneme_kenlm`) and Hugging Face 5-gram Ken
 python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Physics-Lee/bci-125k-5gram-kenlm', repo_type='dataset', local_dir='studies/20240815_card/data/language_models/kenlm_5gram')"
 ```
 
-**Step 6a — First-pass 5-gram KenLM beam search (WSL, 2.97 GB RAM):**
+**Step 6a — First-pass 5-gram KenLM beam search (WSL, 1.81 GB RAM):**
 
 Because from-scratch inner-speech PER is ≈ 60% (well above the ≈ 25% LM phase-transition crossover), set `--blank-penalty 1.0 --word-bonus 0.0` to avoid runaway word insertions (repeat for `t12`, `t15`, `t16`):
 
@@ -115,7 +115,7 @@ for P in t12 t15 t16; do
 done
 ```
 
-Expected (≈ 15–18 s wall per participant on 16 threads; peak host RSS **2.97 GB**):
+Expected (≈ 15–18 s wall per participant on 16 threads; peak host RSS **1.81 GB**):
 - **T12** (100 trials): first-pass pooled WER **85.26%** (Oracle `53.56%`)
 - **T15** (105 trials, 3 days): first-pass pooled WER **76.02%** (Oracle `56.88%`)
 - **T16** (85 trials, 2 days): first-pass pooled WER **75.68%** (Oracle `58.31%`)
