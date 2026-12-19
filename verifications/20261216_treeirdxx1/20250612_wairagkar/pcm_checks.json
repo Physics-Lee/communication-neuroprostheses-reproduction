@@ -1,0 +1,37 @@
+{
+  "controls": [
+    {
+      "name": "t15_day179_full_pred_48",
+      "direct_frames": 552,
+      "official_frames": 995,
+      "zero_tail_pcm_identical": true,
+      "misaligned_pcm_identical": true
+    },
+    {
+      "name": "t15_day179_full_tgt_48",
+      "direct_frames": 552,
+      "official_frames": 995,
+      "zero_tail_pcm_identical": true,
+      "misaligned_pcm_identical": true
+    },
+    {
+      "name": "t15_day195_full_pred_146",
+      "direct_frames": 597,
+      "official_frames": 1076,
+      "zero_tail_pcm_identical": true,
+      "misaligned_pcm_identical": true
+    },
+    {
+      "name": "t15_day195_full_tgt_146",
+      "direct_frames": 597,
+      "official_frames": 1076,
+      "zero_tail_pcm_identical": true,
+      "misaligned_pcm_identical": true
+    }
+  ],
+  "verified_pairs": 40,
+  "means": {
+    "repo_r": 0.658826615428062,
+    "full36_r": 0.6142663138913446
+  }
+}

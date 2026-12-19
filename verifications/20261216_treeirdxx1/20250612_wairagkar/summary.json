@@ -1,0 +1,64 @@
+{
+  "tier1": {
+    "days": {
+      "t15_day179": {
+        "model": "brain2voice_t15_day174.h5",
+        "n_trials_total": 296,
+        "n_eval_trials_scored": 139,
+        "pearson_r_mean_per_trial": 0.4583,
+        "pearson_r_sd_across_trials": 0.073
+      },
+      "t15_day195": {
+        "model": "brain2voice_t15_day193.h5",
+        "n_trials_total": 305,
+        "n_eval_trials_scored": 147,
+        "pearson_r_mean_per_trial": 0.4881,
+        "pearson_r_sd_across_trials": 0.0733
+      }
+    },
+    "protocol": "Official h5 decoder, channel reorder, sliding window of 60 bins. Pearson r on 20 decoder features within word intervals.",
+    "grand_mean_r": 0.4732,
+    "grand_sd_across_days": 0.0211
+  },
+  "tier2_direct": {
+    "days": {
+      "t15_day179": {
+        "model": "brain2voice_t15_day174.h5",
+        "n_scored": 20,
+        "mel_band_r_mean": 0.617,
+        "mel_band_r_sd_trials": 0.059
+      },
+      "t15_day195": {
+        "model": "brain2voice_t15_day193.h5",
+        "n_scored": 20,
+        "mel_band_r_mean": 0.7,
+        "mel_band_r_sd_trials": 0.037
+      }
+    },
+    "protocol": {
+      "v2": "whole-trial synthesis, silence removed at the mel-frame layer (paper-faithful), vs tier-2's feature-chunk concatenation",
+      "n_trials_per_day": 20
+    },
+    "grand_mean": 0.658,
+    "tier2_concat_ref": {
+      "day179": 0.532,
+      "day195": 0.646
+    }
+  },
+  "tier2_aligned": {
+    "t15_day179": {
+      "n": 20,
+      "mean": 0.5389535653654037,
+      "sd": 0.08958622181772014,
+      "frames": 32463,
+      "direct_frames": 18028
+    },
+    "t15_day195": {
+      "n": 20,
+      "mean": 0.6895790624172855,
+      "sd": 0.042960720039875964,
+      "frames": 24578,
+      "direct_frames": 13645
+    }
+  }
+}
