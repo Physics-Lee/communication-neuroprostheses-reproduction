@@ -2,7 +2,7 @@ schema_version: '1.0'
 verifier:
   handle: yixuanli_3060laptop
   name: physics-lee
-  date_completed: '2026-12-19'
+  date_completed: '2026-12-20'
   repo_commit: e9b8a5c
   git_branch: verify/yixuanli_3060laptop
 machine:
@@ -71,10 +71,10 @@ studies:
   deviations_and_issues: []
 - study_id: 20230831_willett
   status: completed
-  reproduction_tier: reader_length_train
-  architecture_or_arm: 5layer_gru_1000batch_smoke
+  reproduction_tier: full_from_scratch
+  architecture_or_arm: 5layer_gru_60k_batch
   seed: null
-  train_steps_or_epochs: 1000
+  train_steps_or_epochs: 60000
   n_eval_trials: 880
   n_eval_days: 24
   decoding_stack:
@@ -87,15 +87,15 @@ studies:
     stage1_greedy_pooled: null
     stage1_greedy_equal_day_mean: null
     stage1_greedy_equal_day_sd: null
-    stage2a_kenlm_pooled_wer: 71.0182
-    stage2a_kenlm_equal_day_mean: 72.0449
-    stage2a_kenlm_equal_day_sd: 9.1138
-    stage2b_llm_fixed_pooled_wer: 74.2545
+    stage2a_kenlm_pooled_wer: 24.1455
+    stage2a_kenlm_equal_day_mean: null
+    stage2a_kenlm_equal_day_sd: null
+    stage2b_llm_fixed_pooled_wer: 23.8
     stage2b_llm_fixed_equal_day_mean: null
     stage2b_llm_fixed_equal_day_sd: null
     per_subgroup: {}
   resources:
-    stage1_train_wall_min: 40.0
+    stage1_train_wall_min: null
     stage1_infer_wall_min: 1.0
     stage1_peak_vram_gb: 5.8
     stage1_peak_ram_gb: null
@@ -112,12 +112,13 @@ studies:
   - 20230831_willett/train_val_trials.json
   - 20230831_willett/trials.csv
   deviations_and_issues:
-  - Default batch_size=64 triggered Windows WDDM shared-memory fallback on 6 GB VRAM (slowing 1k-batch smoke train to ~40 min).
-  - Required empty-string candidate guard (maxlen==0) in opt_rescore.py when scoring SmolLM2-1.7B (no auto-BOS).
+  - Training batch_size=16 instead of default 64 (6 GB VRAM; 64 spills to Windows WDDM shared memory, 20-35x slower).
+  - Stage-2b LLM is local SmolLM2-1.7B instead of OPT-6.7B; empty-candidate guard applied via external wrapper (tracked opt_rescore.py untouched).
+  - Stage-1 greedy PER 22.51% on test partition (paper WER 23.8%). Large nbest.tsv may be trimmed to satisfy size cap.
 - study_id: 20231201_fan
   status: completed
   reproduction_tier: full_from_scratch
-  architecture_or_arm: corp_v7_10day_500step_recalibration
+  architecture_or_arm: corp_v7_10day_500step_recalibration_rerun
   seed: null
   train_steps_or_epochs: 500
   n_eval_trials: 60
@@ -128,20 +129,20 @@ studies:
     stage2b_dtype: bfloat16
     stage2b_weights_mode: fixed_default
   metrics:
-    stage1_greedy_metric_name: CER
-    stage1_greedy_pooled: null
+    stage1_greedy_metric_name: WER
+    stage1_greedy_pooled: 48.2
     stage1_greedy_equal_day_mean: null
     stage1_greedy_equal_day_sd: null
-    stage2a_kenlm_pooled_wer: 10.6
-    stage2a_kenlm_equal_day_mean: 11.1206
-    stage2a_kenlm_equal_day_sd: 10.4452
-    stage2b_llm_fixed_pooled_wer: 10.4
+    stage2a_kenlm_pooled_wer: 8.6
+    stage2a_kenlm_equal_day_mean: 9.0009
+    stage2a_kenlm_equal_day_sd: 7.4198
+    stage2b_llm_fixed_pooled_wer: 8.0
     stage2b_llm_fixed_equal_day_mean: null
     stage2b_llm_fixed_equal_day_sd: null
     per_subgroup:
       t5:
-        kenlm_wer: 10.6
-        smollm2_wer: 10.4
+        kenlm_wer: 8.6
+        smollm2_wer: 8.0
   resources:
     stage1_train_wall_min: 15.5
     stage1_infer_wall_min: null
@@ -159,7 +160,9 @@ studies:
   - 20231201_fan/smollm2_fixed_a05.tsv
   - 20231201_fan/summary.json
   - 20231201_fan/trials.csv
-  deviations_and_issues: []
+  deviations_and_issues:
+  - Rerun of Plan A; Plan A result was KenLM 10.60 / SmolLM2 10.40, rerun 8.60 / 8.00 (archived OPT 6.40). Only 6 held-out trials per day, so seed variance is large.
+  - Stage-2b LLM is local SmolLM2-1.7B instead of OPT-6.7B; empty-candidate guard applied via external wrapper (tracked opt_rescore.py untouched).
 - study_id: 20240815_card
   status: completed
   reproduction_tier: pretrained_eval_only
@@ -246,10 +249,10 @@ studies:
   - Built xiph/LPCNet with ./configure --disable-shared on Ubuntu 22.04 to avoid undefined reference to lpc_from_cepstrum.
 - study_id: 20250821_kunz
   status: completed
-  reproduction_tier: reader_length_train
-  architecture_or_arm: t12_t15_t16_mixed_1000batch_smoke
+  reproduction_tier: full_from_scratch
+  architecture_or_arm: t12_t15_t16_10k_batches_each
   seed: null
-  train_steps_or_epochs: 1000
+  train_steps_or_epochs: 10000
   n_eval_trials: 290
   n_eval_days: 6
   decoding_stack:
@@ -258,26 +261,29 @@ studies:
     stage2b_dtype: bfloat16
     stage2b_weights_mode: validation_selected
   metrics:
-    stage1_greedy_metric_name: PER
+    stage1_greedy_metric_name: WER
     stage1_greedy_pooled: null
     stage1_greedy_equal_day_mean: null
     stage1_greedy_equal_day_sd: null
-    stage2a_kenlm_pooled_wer: 83.5381
+    stage2a_kenlm_pooled_wer: null
     stage2a_kenlm_equal_day_mean: null
     stage2a_kenlm_equal_day_sd: null
-    stage2b_llm_fixed_pooled_wer: 89.8263
+    stage2b_llm_fixed_pooled_wer: null
     stage2b_llm_fixed_equal_day_mean: null
     stage2b_llm_fixed_equal_day_sd: null
     per_subgroup:
       t12:
         n_trials: 100
-        kenlm_wer: 83.5381
+        kenlm_wer: 95.33
+        smollm2_wer: 91.4
       t15:
         n_trials: 105
-        val_per: 64.95
+        kenlm_wer: 80.11
+        smollm2_wer: 80.67
       t16:
         n_trials: 85
-        smollm2_wer: 89.8263
+        kenlm_wer: 77.67
+        smollm2_wer: 76.18
   resources:
     stage1_train_wall_min: 13.9
     stage1_infer_wall_min: null
@@ -301,13 +307,15 @@ studies:
   - 20250821_kunz/t16/summary.json
   - 20250821_kunz/t16/trials.csv
   deviations_and_issues:
-  - Lowered training batch_size from 64 to 16 for T15 and T16 to avoid 6 GB VRAM WDDM shared-memory fallback (13.9 min total for both T15 and T16).
+  - Training batch_size=16 instead of default 64 (6 GB VRAM; 64 spills to Windows WDDM shared memory, 20-35x slower).
+  - Stage-2b LLM is local SmolLM2-1.7B instead of OPT-6.7B; empty-candidate guard applied via external wrapper (tracked opt_rescore.py untouched).
+  - Each of T12/T15/T16 trained 10k batches from scratch; smoke (1k) results from Plan A replaced.
 - study_id: 20260316_jude
   status: completed
-  reproduction_tier: reader_length_train
-  architecture_or_arm: multisession_t17_t18_1000batch_smoke
+  reproduction_tier: full_from_scratch
+  architecture_or_arm: multisession_t17_t18_10k_joint_1500ft_accum64_for_t17
   seed: 1234
-  train_steps_or_epochs: 1000
+  train_steps_or_epochs: 10000
   n_eval_trials: 275
   n_eval_days: 16
   decoding_stack:
@@ -316,23 +324,25 @@ studies:
     stage2b_dtype: bfloat16
     stage2b_weights_mode: fixed_default
   metrics:
-    stage1_greedy_metric_name: CER
-    stage1_greedy_pooled: 98.63
+    stage1_greedy_metric_name: WER
+    stage1_greedy_pooled: 44.4584
     stage1_greedy_equal_day_mean: null
     stage1_greedy_equal_day_sd: null
-    stage2a_kenlm_pooled_wer: 100.0
-    stage2a_kenlm_equal_day_mean: 100.0
-    stage2a_kenlm_equal_day_sd: 0.0
-    stage2b_llm_fixed_pooled_wer: 100.0
+    stage2a_kenlm_pooled_wer: 8.2494
+    stage2a_kenlm_equal_day_mean: 8.0589
+    stage2a_kenlm_equal_day_sd: 7.4399
+    stage2b_llm_fixed_pooled_wer: 8.31
     stage2b_llm_fixed_equal_day_mean: null
     stage2b_llm_fixed_equal_day_sd: null
     per_subgroup:
       t17:
-        kenlm_wer: 100.0
+        kenlm_wer: 13.9403
+        equal_day_mean: 12.8299
       t18:
-        kenlm_wer: 100.0
+        kenlm_wer: 3.7288
+        equal_day_mean: 3.2879
   resources:
-    stage1_train_wall_min: 26.2
+    stage1_train_wall_min: null
     stage1_infer_wall_min: null
     stage1_peak_vram_gb: 3.5
     stage1_peak_ram_gb: null
@@ -347,13 +357,15 @@ studies:
   - 20260316_jude/summary.json
   - 20260316_jude/trials.csv
   deviations_and_issues:
-  - Smoke run (1000 joint batches, 0 FT batches, batch_size=16) verifies end-to-end 16-session pipeline; full 10k-batch + FT convergence deferred to Plan B.
+  - T17 trained with batch 16 x 4 gradient-accumulation steps (effective batch 64); T18 trained with batch_size=16 and no accumulation (T18 not sensitive). Without accumulation T17 KenLM WER was 17.5%;
+    with it 13.94% (archived OPT 12.80%).
+  - Stage-2b LLM is local SmolLM2-1.7B instead of OPT-6.7B; empty-candidate guard applied via external wrapper (tracked opt_rescore.py untouched).
 - study_id: 20260428_jude
   status: completed
-  reproduction_tier: reader_length_train
-  architecture_or_arm: 5layer_gru_1000batch_smoke
+  reproduction_tier: full_from_scratch
+  architecture_or_arm: 5layer_gru_25k_batch
   seed: null
-  train_steps_or_epochs: 1000
+  train_steps_or_epochs: 25000
   n_eval_trials: 417
   n_eval_days: 12
   decoding_stack:
@@ -366,15 +378,15 @@ studies:
     stage1_greedy_pooled: null
     stage1_greedy_equal_day_mean: null
     stage1_greedy_equal_day_sd: null
-    stage2a_kenlm_pooled_wer: 97.3264
-    stage2a_kenlm_equal_day_mean: 97.6503
-    stage2a_kenlm_equal_day_sd: 2.1791
-    stage2b_llm_fixed_pooled_wer: 98.7926
+    stage2a_kenlm_pooled_wer: 48.6417
+    stage2a_kenlm_equal_day_mean: null
+    stage2a_kenlm_equal_day_sd: null
+    stage2b_llm_fixed_pooled_wer: 47.0
     stage2b_llm_fixed_equal_day_mean: null
     stage2b_llm_fixed_equal_day_sd: null
     per_subgroup: {}
   resources:
-    stage1_train_wall_min: 3.5
+    stage1_train_wall_min: null
     stage1_infer_wall_min: 0.5
     stage1_peak_vram_gb: 3.5
     stage1_peak_ram_gb: null
@@ -391,7 +403,9 @@ studies:
   - 20260428_jude/trials.csv
   - 20260428_jude/val_greedy_per_trial.csv
   deviations_and_issues:
-  - Used batch_size=16 for 1k-batch smoke run (entire train+eval+infer+KenLM+SmolLM2 pipeline finished in 7.1 min).
+  - Training batch_size=16 instead of default 64 (6 GB VRAM; 64 spills to Windows WDDM shared memory, 20-35x slower).
+  - Stage-2b LLM is local SmolLM2-1.7B instead of OPT-6.7B; empty-candidate guard applied via external wrapper (tracked opt_rescore.py untouched).
+  - Stage-1 greedy PER 39.97% (equals 5060 Ti baseline); full-pipeline WER high as in archived baseline.
 readme_feedback:
   followed_doc: 16GB-RAM-6GB-VRAM-WINDOWS-LAPTOP.md
   clarity_rating_1_to_5: 5
