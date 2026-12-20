@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-20",
+  "repo_commit": "e9b8a5cfcf5c2e9fc4151c1c64b08a9cfe4c22c4",
+  "typingBCI": "e822bf75f8a36a229889bf1cab952ef2deb070b0",
+  "split_seed": 9,
+  "train_seed": 1234,
+  "joint_steps": 10000,
+  "max_finetune_steps_per_session": 1500,
+  "session_best_cer_unit": "fraction",
+  "rates_in_csv": "percent",
+  "controls": {
+    "README": "augmentation scale 0.4, default tokenizer",
+    "scale1": "scale 1, default tokenizer",
+    "scale1_prefix": "scale 1, explicit prefix 50256",
+    "archive_replay": "archived candidates, scale 1, explicit prefix 50256",
+    "matched_archive": "number of identical top sentences ignoring case"
+  },
+  "participants": {
+    "t17": {
+      "batch": 16,
+      "wall_seconds": {
+        "train": 7183.421,
+        "kenlm": 46.617,
+        "gpt2": 59.376
+      },
+      "exit_codes": {
+        "train": 0,
+        "kenlm": 0,
+        "gpt2": 0
+      },
+      "peak_train_allocated_mib": 2386.36,
+      "peak_train_reserved_mib": 3910.0,
+      "metrics": {
+        "session_mean_best_cer_pct": 21.16404,
+        "normalized_pooled_greedy_cer_pct": 23.1633,
+        "kenlm_pooled_wer_pct": 12.9445,
+        "gpt2_pooled_wer_pct": 12.66003,
+        "gpt2_online_date_mean_wer_pct": 11.75576
+      },
+      "sessions": {
+        "t17.2024.04.25": {
+          "session": "t17.2024.04.25",
+          "best_cer": 0.23393316195372751,
+          "step": "joint+1225",
+          "n_train": 60,
+          "n_test": 20
+        },
+        "t17.2024.06.03": {
+          "session": "t17.2024.06.03",
+          "best_cer": 0.21148825065274152,
+          "step": "joint+525",
+          "n_train": 120,
+          "n_test": 20
+        },
+        "t17.2024.06.04": {
+          "session": "t17.2024.06.04",
+          "best_cer": 0.21465968586387435,
+          "step": 8750,
+          "n_train": 65,
+          "n_test": 20
+        },
+        "t17.2024.06.05": {
+          "session": "t17.2024.06.05",
+          "best_cer": 0.24081632653061225,
+          "step": "joint+725",
+          "n_train": 40,
+          "n_test": 20
+        },
+        "t17.2024.06.13": {
+          "session": "t17.2024.06.13",
+          "best_cer": 0.23841059602649006,
+          "step": "joint+750",
+          "n_train": 27,
+          "n_test": 10
+        },
+        "t17.2024.07.09": {
+          "session": "t17.2024.07.09",
+          "best_cer": 0.19801980198019803,
+          "step": "joint+75",
+          "n_train": 45,
+          "n_test": 20
+        },
+        "t17.2024.07.10": {
+          "session": "t17.2024.07.10",
+          "best_cer": 0.08227848101265822,
+          "step": 8700,
+          "n_train": 16,
+          "n_test": 4
+        },
+        "t17.2024.07.22": {
+          "session": "t17.2024.07.22",
+          "best_cer": 0.2735166425470333,
+          "step": "joint+300",
+          "n_train": 39,
+          "n_test": 20
+        }
+      }
+    },
+    "t18": {
+      "batch": 4,
+      "wall_seconds": {
+        "train": 4472.606,
+        "kenlm": 46.616,
+        "gpt2": 60.835
+      },
+      "exit_codes": {
+        "train": 0,
+        "kenlm": 0,
+        "gpt2": 0
+      },
+      "peak_train_allocated_mib": 1946.73,
+      "peak_train_reserved_mib": 2710.0,
+      "metrics": {
+        "session_mean_best_cer_pct": 9.65206,
+        "normalized_pooled_greedy_cer_pct": 10.9082,
+        "kenlm_pooled_wer_pct": 4.2938,
+        "gpt2_pooled_wer_pct": 4.29379,
+        "gpt2_online_date_mean_wer_pct": 4.33363
+      },
+      "sessions": {
+        "t18.2024.12.04": {
+          "session": "t18.2024.12.04",
+          "best_cer": 0.05263157894736842,
+          "step": 6950,
+          "n_train": 56,
+          "n_test": 1
+        },
+        "t18.2024.12.05": {
+          "session": "t18.2024.12.05",
+          "best_cer": 0.09904153354632587,
+          "step": 8250,
+          "n_train": 53,
+          "n_test": 20
+        },
+        "t18.2025.01.14": {
+          "session": "t18.2025.01.14",
+          "best_cer": 0.12933753943217666,
+          "step": "joint+400",
+          "n_train": 60,
+          "n_test": 20
+        },
+        "t18.2025.01.15": {
+          "session": "t18.2025.01.15",
+          "best_cer": 0.0944,
+          "step": 7500,
+          "n_train": 78,
+          "n_test": 20
+        },
+        "t18.2025.01.21": {
+          "session": "t18.2025.01.21",
+          "best_cer": 0.08688524590163935,
+          "step": 9200,
+          "n_train": 90,
+          "n_test": 20
+        },
+        "t18.2025.01.22": {
+          "session": "t18.2025.01.22",
+          "best_cer": 0.08962264150943396,
+          "step": 9950,
+          "n_train": 88,
+          "n_test": 20
+        },
+        "t18.2025.02.04": {
+          "session": "t18.2025.02.04",
+          "best_cer": 0.08305647840531562,
+          "step": "joint+950",
+          "n_train": 106,
+          "n_test": 20
+        },
+        "t18.2025.02.05": {
+          "session": "t18.2025.02.05",
+          "best_cer": 0.1371900826446281,
+          "step": 7400,
+          "n_train": 128,
+          "n_test": 20
+        }
+      }
+    }
+  }
+}
