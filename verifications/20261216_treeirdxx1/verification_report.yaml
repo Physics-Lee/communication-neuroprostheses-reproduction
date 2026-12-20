@@ -26,6 +26,7 @@ software:
   g5_lm_source: hf_G5_trie_bin
 studies:
 - study_id: 20230831_willett
+  run_dates_utc8: "2026-12-15"
   status: completed
   reproduction_tier: full_from_scratch
   architecture_or_arm: unidirectional_5_layer_gru
@@ -77,6 +78,7 @@ studies:
   - The speechBCI reference checkout was verified after training due to a network
     interruption. The Card trainer was verified before training.
 - study_id: 20240815_card
+  run_dates_utc8: "2026-12-13 – 2026-12-15"
   status: completed
   reproduction_tier: full_from_scratch
   architecture_or_arm: unidirectional_5_layer_gru
@@ -131,6 +133,7 @@ studies:
   - Stage 1 uses the trial audit of fresh inference. The audit columns edits and tokens
     are phoneme edit distance and reference length.
 - study_id: 20260428_jude
+  run_dates_utc8: "2026-12-15 – 2026-12-16"
   status: completed
   reproduction_tier: full_from_scratch
   architecture_or_arm: unidirectional_5_layer_gru
@@ -179,6 +182,77 @@ studies:
     from fixed-weight TSVs joined by key to trials.csv. Daily SD uses ddof=1.
   - Run commit af392fe. The 1000-batch smoke test is excluded. Inference time covers
     logits export. Peak RAM is training process RSS in GiB.
+- study_id: 20231201_fan
+  date_completed: '2026-12-19'
+  repo_commit: e9b8a5c
+  run_profile: laptop_20261219
+  status: completed
+  reproduction_tier: reader_length_train
+  architecture_or_arm: T5 paired v7 torch-cuda
+  seed: 9
+  train_steps_or_epochs: 500
+  n_eval_trials: 60
+  n_eval_days: 10
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: gpt2-medium
+    stage2b_dtype: float16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    stage1_greedy_metric_name: CER
+    stage1_greedy_pooled: 12.2814
+    stage1_greedy_equal_day_mean: 12.31135
+    stage1_greedy_equal_day_sd: 3.85141
+    stage2a_kenlm_pooled_wer: 9.2
+    stage2a_kenlm_equal_day_mean: 9.41598
+    stage2a_kenlm_equal_day_sd: 6.0773
+    stage2b_llm_fixed_pooled_wer: 8.6
+    stage2b_llm_fixed_equal_day_mean: 8.72524
+    stage2b_llm_fixed_equal_day_sd: 6.18601
+  resources:
+    adaptation_and_inference_wall_s: 805
+    stage2a_kenlm_wall_s: 23
+    stage2b_llm_wall_s: 36
+  committed_artifacts:
+  - daily.csv
+  - metrics.json
+  - rescore.csv
+  - search.csv
+  - trials.csv
+  deviations_and_issues:
+  - 500 updates per session. TensorFlow seed reference on CPU to avoid a GPU GRU conflict.
+    Separate TensorFlow control and archive replay in README.
+- study_id: 20250612_wairagkar
+  date_completed: '2026-12-19'
+  repo_commit: e9b8a5c
+  run_profile: laptop_20261219
+  status: completed
+  reproduction_tier: pretrained_eval_only
+  architecture_or_arm: T15 official h5
+  n_eval_trials: 286
+  n_eval_days: 2
+  n_tier2_trials: 40
+  metrics:
+    tier1_feature_r_equal_day_mean: 0.4732
+    tier2_direct_mel_r_script: 0.658
+    tier2_aligned_mel_r: 0.6142663138913446
+  resources:
+    tier1_wall_s: 677
+    tier2_direct_wall_s: 203
+  committed_artifacts:
+  - paired_trials.csv
+  - pcm_checks.json
+  - summary.json
+  deviations_and_issues:
+  - Process-local XLA paths and per-trial garbage collection. Tier 2 uses 20 eligible
+    trials per day. LPCNet 7dc9942 expects 36 floats per frame.
+laptop_20261219:
+  os: Windows / WSL2 Ubuntu 26.04.1
+  gpu: RTX 3050 Ti Laptop
+  vram_mib: 4096
+  wsl_ram_gib_approx: 23
+  software: See README for laptop versions. Top-level machine, software and verifier
+    dates describe the original AutoDL runs.
 readme_feedback:
   followed_doc: README.md
   clarity_rating_1_to_5: null
