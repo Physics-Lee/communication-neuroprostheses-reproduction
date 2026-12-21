@@ -1,6 +1,88 @@
-# Independent Cross-Site Verification Summary
+# Cross-site and laptop verification
 
-This document aggregates independent, end-to-end reproductions of the repository's 3-stage BCI decoding pipeline (**Stage 1:** neural acoustic/character training & greedy eval → **Stage 2a:** unified 5-gram KenLM decoding → **Stage 2b:** fixed-weight `facebook/opt-6.7b` FP16 rescoring) submitted under [`verifications/`](./).
+The four submission directories now cover **all eight studies**. The three original independent verifiers used 24 GB GPUs. The laptop results add a 6 GB run by the repository author and a 4 GB run by treeirdxx1. The original OPT-6.7B agreement statistics apply only to the [24 GB comparisons](#original-opt-67b-comparisons).
+
+## Table 2 evaluation dates
+
+![Daily WER by study and participant on the online evaluation dates, with three verification configurations alongside Table 2.](table2_wer.png)
+
+The [matched-date protocol](../docs/20261126_fig2_reconciliation/README.md) sums word edits and reference words within each date, then gives each date equal weight. Entries show **mean daily WER (%) ± sample SD** across dates. A single day has no SD. Trials count offline sentences on those dates. The online sentence sets can differ. A dash indicates an unavailable result.
+
+| Study | ID | Days | Trials | Table 2 reproduced | 24 GB OPT-6.7B | 6 GB SmolLM2-1.7B | 4 GB GPT-2 medium |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Willett 2021 | T5 | 5 | 33 | 6.57 ± 3.55 | — | 2.45 ± 1.73 | — |
+| Willett 2023 | T12 | 5 | 200 | 19.46 ± 3.82 | 17.97 ± 3.21 | 18.92 ± 4.19 | — |
+| Fan 2023 | T5 | 10 | 60 | — | — | 8.23 ± 6.33 | 8.73 ± 6.19 |
+| Card 2024 | T15 | 14 | 514 | 6.45 ± 6.20 | 7.42 ± 7.12 | 7.99 ± 6.38 | — |
+| Wairagkar 2025 | T15 | — | — | — | — | — | — |
+| Kunz 2025 | T12 | 1 | 100 | 94.35 | — | 91.40 | — |
+| Kunz 2025 | T15 | 2 | 55 | 91.65 ± 1.71 | — | 97.10 ± 2.66 | — |
+| Kunz 2025 | T16 | 1 | 35 | 105.61 | — | 98.13 | — |
+| Jude 2026a | T17 | 6 | 104 | 11.28 ± 6.67 | 11.21 ± 8.24 | 12.22 ± 7.71 | 11.76 ± 10.96 |
+| Jude 2026a | T18 | 7 | 140 | 7.61 ± 2.69 | 2.85 ± 2.01 | 3.43 ± 1.67 | 4.33 ± 2.04 |
+| Jude 2026b | T17 | 4 | 131 | 46.08 ± 22.30 | 46.15 ± 22.98 | 48.23 ± 24.21 | — |
+
+- **Reference.** The [published daily counts](../figures/results/20261124_repository_migration/figure2f_daily.csv) define the dates and denominators for nine splits. The [renderer](render_table2_wer.py) checks daily trial and word totals before averaging. Run `python -B verifications/render_table2_wer.py` to regenerate the figure and print the rows.
+- **24 GB runs.** treeirdxx1 supplied Willett 2023 and Jude 2026b, changh999 supplied Jude typing, and xiaodongpo supplied Card BiGRU-48k. Other Card OPT results on the same 14 dates were 7.38 ± 6.77% (treeirdxx1 GRU), 7.33 ± 6.92% (xiaodongpo GRU) and 7.61 ± 6.87% (xiaodongpo pretrained GRU).
+- **Scope.** The 6 GB Card run used a pretrained GRU. Kunz T15 and T16 include only the 125k-word sessions. The 4 GB Jude typing run used the test split for checkpoint selection. The columns match evaluation dates but differ in training and decoding.
+- **Fan and Wairagkar.** Fan adds six held-out CORP trials on each of the [ten online dates](../figures/results/20261124_repository_migration/figure2cd_daily.csv). Table 2 has no offline WER for this split. Wairagkar reports acoustic correlations below.
+
+## Laptop results pooled over all offline trials
+
+![Thirteen laptop WER comparisons. Both Fan runs were 2.20 percentage points above their respective archives. The largest difference was +2.23 points for Kunz T15.](laptop_wer.png)
+
+## Laptop results
+
+Each row compares pooled word error rates on the same trial keys. **KenLM** is the laptop first pass. **Laptop** and **Archive** use the indicated second-pass model. The archive comes from the fixed-weight TSVs in each study's unified KenLM results. Differences use unrounded counts, with positive values indicating more errors on the laptop. Training, model selection and decoding settings vary across runs, so these comparisons cannot isolate a hardware effect.
+
+### RTX 3060 Laptop · 6 GB · SmolLM2-1.7B
+
+[PR #5](https://github.com/Physics-Lee/communication-neuroprostheses-reproduction/pull/5) · [yixuanli_3060laptop report](20261219_yixuanli_3060laptop/verification_report.yaml) · WSL2 Ubuntu 22.04, 16 GB host RAM, 9.7 GB visible to WSL2.
+
+| Study | ID | Trials | KenLM (%) | Laptop (%) | Archive (%) | Δ (pp) |
+|---|---|---:|---:|---:|---:|---:|
+| Willett 2021 | T5 | 63 | 3.64 | 2.88 | 3.19 | -0.30 |
+| Willett 2023 | T12 | 880 | 24.15 | 23.80 | 23.44 | +0.36 |
+| Fan 2023 | T5 | 60 | 8.60 | 8.00 | 5.80 | +2.20 |
+| Card 2024 | T15 | 1,426 | 8.64 | 7.76 | 7.79 | -0.03 |
+| Kunz 2025 | T12 | 100 | 95.33 | 91.40 | 90.42 | +0.98 |
+| Kunz 2025 | T15 | 105 | 80.11 | 80.67 | 78.44 | +2.23 |
+| Kunz 2025 | T16 | 85 | 77.67 | 76.18 | 76.18 | +0.00 |
+| Jude 2026a | T17 | 134 | 13.94 | 14.51 | 13.23 | +1.28 |
+| Jude 2026a | T18 | 141 | 3.73 | 3.39 | 3.50 | -0.11 |
+| Jude 2026b | T17 | 417 | 48.64 | 47.00 | 47.61 | -0.60 |
+
+Willett 2021 used released matrices. Card used a pretrained GRU against the archive's trained GRU. Kunz used validation-selected weights against fixed archive weights. Fan used 500 recalibration updates per day. Jude typing used four gradient accumulation steps for T17. Reported peak VRAM reached 5.8 GB for Willett 2023 and 3.6 GB for SmolLM2 rescoring in a separate process.
+
+### RTX 3050 Ti Laptop · 4 GB · GPT-2 medium
+
+[PR #6](https://github.com/Physics-Lee/communication-neuroprostheses-reproduction/pull/6) and [PR #7](https://github.com/Physics-Lee/communication-neuroprostheses-reproduction/pull/7) · [treeirdxx1 methods and controls](20261216_treeirdxx1/README.md) · Windows and WSL2 Ubuntu 26.04.1.
+
+| Study | ID | Trials | KenLM (%) | Laptop (%) | Archive (%) | Δ (pp) |
+|---|---|---:|---:|---:|---:|---:|
+| Fan 2023 | T5 | 60 | 9.20 | 8.60 | 6.40 | +2.20 |
+| Jude 2026a | T17 | 134 | 12.94 | 12.66 | 14.22 | -1.56 |
+| Jude 2026a | T18 | 141 | 4.29 | 4.29 | 3.28 | +1.02 |
+
+Fan used the PyTorch CUDA run with 500 updates per day. Both laptops recorded 11 more errors than their respective archives over 500 words. The GPT-2 runs used FP16 and different prefix and augmentation settings from the archive.
+
+Jude typing used the released test split for checkpoint selection. These pooled results cover all eight sessions per participant. The [six- and seven-date online means](20261216_treeirdxx1/20260316_jude/summary.csv) answer a different question. T17 and T18 used batches of 16 and 4, respectively, with peak reserved training memory of 3,910 and 2,710 MiB.
+
+Run `python verifications/render_laptop_wer.py` from the repository root in `bci-repro` to regenerate the chart and print both tables' rows. The [renderer](render_laptop_wer.py) sums word errors and reference words across trials, using [daily counts](20261216_treeirdxx1/20231201_fan/daily.csv) for the 4 GB Fan run.
+
+### Wairagkar 2025 · T15 voice synthesis
+
+Both laptops evaluated released encoders on days 179 and 195. The table reports Pearson correlations averaged equally over days. Higher values indicate closer agreement with the reference features or audio.
+
+| Measure | Trials | RTX 3060 · 6 GB | RTX 3050 Ti · 4 GB |
+|---|---:|---:|---:|
+| Tier 1 feature correlation | 286 | [0.4732](20261219_yixuanli_3060laptop/20250612_wairagkar/tier1_official_model_inference.json) | [0.4732](20261216_treeirdxx1/20250612_wairagkar/summary.json) |
+| Tier 2 Mel correlation, whole-trial script | 40 | [0.652](20261219_yixuanli_3060laptop/20250612_wairagkar/tier2_mel_full_trial.json) | [0.658](20261216_treeirdxx1/20250612_wairagkar/summary.json) |
+| Tier 2 Mel correlation, verified frame alignment | 40 | Unreported | [0.6143](20261216_treeirdxx1/20250612_wairagkar/summary.json) |
+
+The 4 GB direct run wrote 20 floats per frame to an LPCNet reader expecting 36. Use the aligned result for full-duration acoustics. The 6 GB report does not establish the same alignment. Neither measure estimates listener intelligibility.
+
+## Original OPT-6.7B comparisons
 
 Across **3 independent verifiers**, **4 studies**, **6 evaluation arms**, and **134 matched study-days** (spanning Windows + WSL2 on RTX 5060 Ti 16 GB vs. native Linux on RTX 4090 / 4090 D 24 GB), daily OPT-6.7B WER agrees tightly with the repository reference (**Pearson r = 0.9891**, **MAE = 1.51 pp**, **median |Δ| = 0.90 pp**, **mean Δ = −0.16 pp**).
 
