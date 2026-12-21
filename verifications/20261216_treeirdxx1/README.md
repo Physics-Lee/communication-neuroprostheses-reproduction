@@ -1,10 +1,12 @@
-# Speech decoding on an RTX 4090 D and a 4 GB laptop GPU
+# Speech and typing neuroprostheses on AutoDL and a 4 GB laptop GPU
 
 [English](#english) · [中文](#中文) · [Verification report](verification_report.yaml) · [AutoDL PR](https://github.com/Physics-Lee/communication-neuroprostheses-reproduction/pull/2)
 
 ## English
 
-### Final results
+Six studies were reproduced across two machines. **Three ran on the local RTX 3050 Ti laptop** — [Fan 2023](20231201_fan/) and [Wairagkar 2025](20250612_wairagkar/) on December 19, 2026, and [Jude 2026a](20260316_jude/) on December 20, 2026. The other three ran on AutoDL.
+
+### AutoDL results
 
 The three runs covered **2,723 evaluation trials**. Each rate pools edit counts over all reference phonemes (PER) or words (WER) in that study. 
 
@@ -99,11 +101,38 @@ Windows / WSL2 Ubuntu 26.04.1, Ryzen 5 5600H (12 logical CPUs), RTX 3050 Ti Lapt
 
 Times come from run timestamps. Device-wide samples include other processes (GPT-2 sample 2,753 MiB). Process peaks for GPU and system memory were not tracked throughout. Logical sizes in GiB were 3.32 for the Fan ZIP, 13.61 extracted, 24.36 for the streamed Wairagkar ZIP and 1.64 / 1.42 for KenLM / GPT-2.
 
+### [Jude 2026a · Bimanual typing](20260316_jude/) · 2026-12-20
+
+We trained a separate model for each participant across eight sessions. On the dates used in the [4 GB guide](../../16GB-RAM-4GB-VRAM-WINDOWS-LAPTOP.md), mean daily GPT-2 word error rate (WER) was **11.76% for T17** and **4.33% for T18**. We recomputed the archive rows from the repository's fixed-weight outputs.
+
+| Participant | Source | 8-day KenLM pooled WER | 8-day GPT-2 pooled WER | GPT-2 mean ± sample SD on online dates |
+| --- | --- | ---: | ---: | ---: |
+| T17 | Archive | 13.09% (92/703) | 14.22% (100/703) | 12.49 ± 8.22% |
+| T17 | Laptop | 12.94% (91/703) | 12.66% (89/703) | **11.76 ± 10.96%** |
+| T18 | Archive | 3.39% (30/885) | 3.28% (29/885) | 3.34 ± 2.46% |
+| T18 | Laptop | 4.29% (38/885) | 4.29% (38/885) | **4.33 ± 2.04%** |
+
+Pooled WER divides total edits by total reference words. The last column gives each [online experiment date](../../figures/results/20261124_repository_migration/figure2cd_daily.csv) equal weight using offline predictions. This excludes April 25 and June 13 for T17 (six dates retained) and December 4 for T18 (seven retained). The [study protocol](../../studies/20260316_jude/docs/20261124_evaluation_protocol/README.md) uses the released test split for checkpoint selection. These are validation scores.
+
+| Participant | Train / test | Mean session best CER | Normalized pooled greedy CER | Batch | Train, fine-tune and export | KenLM / GPT-2 | Peak allocated / reserved (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| T17 | 412 / 134 | 21.16% | 23.16% | 16 | 1:59:43 | 46.6 / 59.4 s | 2,386 / 3,910 |
+| T18 | 659 / 141 | 9.65% | 10.91% | 4 | 1:14:33 | 46.6 / 60.8 s | 1,947 / 2,710 |
+
+- **Data and training.** At `e9b8a5c` with typingBCI `e822bf7`, we verified the Dryad ZIP and matched all 1,346 transcripts by split and row (shuffle seed 9). Each participant completed 10,000 joint updates followed by up to 1,500 updates per session with early stopping (seed 1234, BF16). The first character error rate (CER) averages checkpoint scores. The second pools normalized errors from the character decoder.
+- **Resources.** Same RTX 3050 Ti Laptop and WSL2 environment as on December 19 (4 GiB VRAM, ~23 GiB visible RAM). We reduced the original batch of 64 and stored best-weight snapshots on CPU to fit full sequences, including 8,041 time steps for T18. Smaller batches change the optimization trajectory. Peaks cover PyTorch training allocations and reservations. The ZIP, extracted data and derived files occupied 18.14, 33.70 and 12.55 GiB by logical size.
+- **Decoding.** G5.trie.bin and words.txt, α 1, β 0.5, beam 250, top-k 8, blank boundaries, free-close penalty 2.5, 100 candidates maximum, 16 workers. GPT-2 medium used FP16, batch 8, acoustic scale 1, α 0.50, length penalty 0 and augmentation of 20 hypotheses.
+- **Rescoring check.** Changing the augmentation scale from 0.4 to 1.0 left pooled errors at 89 / 38 (T17 / T18). Adding prefix ID 50256 so the first token contributes, as specified in the [benchmark plan](../../docs/20261217_laptop/20261216_lightweight_base_llm_benchmark_plan.md), gave 89 / 35 errors and daily means of **11.37% / 4.01%** on the same dates. These controls reuse the evaluation set. Replaying archived candidates in FP16 matched 130/134 and 141/141 archived BF16 selections ignoring case.
+
+[Daily results](20260316_jude/daily.csv) · [Summary](20260316_jude/summary.csv) · [Controls](20260316_jude/controls.csv) · [Split check](20260316_jude/split_check.csv) · [Trial counts and errors](20260316_jude/trials.csv) · [Run details](20260316_jude/run.json)
+
 ---
 
 ## 中文
 
-### 最终复现结果
+共复现 6 篇研究，其中 **3 篇在本地 RTX 3050 Ti 笔记本上完成**，包括 2026 年 12 月 19 日的 [Fan 2023](20231201_fan/) 和 [Wairagkar 2025](20250612_wairagkar/)，以及 12 月 20 日的 [Jude 2026a](20260316_jude/)（T17、T18 双手打字）。另外 3 篇在 AutoDL 上完成。
+
+### AutoDL 复现结果
 
 三篇研究共评估 **2,723 条试次**。每篇分别汇总全部试次的编辑错误数，再除以参考音素总数或参考单词总数，得到音素错误率（PER）和词错误率（WER）。
 
@@ -197,3 +226,28 @@ Windows / WSL2 Ubuntu 26.04.1，Ryzen 5 5600H（12 个逻辑 CPU），RTX 3050 T
 | Wairagkar | Tier 1 用时 11:17，Tier 2 直写用时 03:23 | 3,301–3,453 |
 
 耗时按运行时间戳估算。整卡显存采样包含其他进程，GPT-2 采样值为 2,753 MiB。未全程跟踪各进程的显存和内存峰值。按文件逻辑大小计算，Fan 压缩包 3.32 GiB，解压数据 13.61 GiB，Wairagkar 流式读取的压缩包 24.36 GiB，KenLM 和 GPT-2 目录分别为 1.64 和 1.42 GiB。
+
+### [Jude 2026a · 双手打字](20260316_jude/) · 2026-12-20
+
+T17 和 T18 各用 8 个会话独立训练。按 [4 GB 指南](../../16GB-RAM-4GB-VRAM-WINDOWS-LAPTOP.md)的在线实验日期等权统计，GPT-2 重打分后的日均词错误率（WER）分别为 **11.76% 和 4.33%**。仓库参考值由归档的固定权重输出逐句复算。
+
+| 参与者 | 来源 | 8 天 KenLM 合并 WER | 8 天 GPT-2 合并 WER | 在线日期 GPT-2 日均值 ± 样本标准差 |
+| --- | --- | ---: | ---: | ---: |
+| T17 | 仓库归档 | 13.09%（92/703） | 14.22%（100/703） | 12.49 ± 8.22% |
+| T17 | 本机 | 12.94%（91/703） | 12.66%（89/703） | **11.76 ± 10.96%** |
+| T18 | 仓库归档 | 3.39%（30/885） | 3.28%（29/885） | 3.34 ± 2.46% |
+| T18 | 本机 | 4.29%（38/885） | 4.29%（38/885） | **4.33 ± 2.04%** |
+
+合并 WER 用总编辑次数除以参考词总数。最后一列取[在线实验日期](../../figures/results/20261124_repository_migration/figure2cd_daily.csv)对应的离线预测，逐日计算后取平均。T17 去掉 4 月 25 日和 6 月 13 日，保留 6 天。T18 去掉 12 月 4 日，保留 7 天。按[研究评估协议](../../studies/20260316_jude/docs/20261124_evaluation_protocol/README.md)，发布的测试集也用于选择模型检查点，结果属于验证成绩。
+
+| 参与者 | 训练 / 测试试次 | 各会话最佳 CER 均值 | 规范化贪心 CER 合并值 | 批量 | 训练、微调与导出 | KenLM / GPT-2 | 显存分配 / 保留峰值（MiB） |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| T17 | 412 / 134 | 21.16% | 23.16% | 16 | 1:59:43 | 46.6 / 59.4 秒 | 2,386 / 3,910 |
+| T18 | 659 / 141 | 9.65% | 10.91% | 4 | 1:14:33 | 46.6 / 60.8 秒 | 1,947 / 2,710 |
+
+- **数据与训练。** 仓库提交 `e9b8a5c`，作者 typingBCI 提交 `e822bf7`。Dryad 压缩包通过校验，按种子 9 划分，1,346 条文本均与划分表的记录顺序一致。每人完成 10,000 步联合训练，随后逐会话微调，最多 1,500 步，保留早停，训练种子 1234，采用 BF16 混合精度。字符错误率（CER）的两个口径分别取各会话最佳检查点的平均值，以及统一字符解码器规范化后的合并值。
+- **资源占用。** 沿用 12 月 19 日的 RTX 3050 Ti Laptop 和 WSL2 环境，显存 4 GiB，WSL 可见内存约 23 GiB。为保留完整序列（T18 最长 8,041 个时间点），将原批量 64 调小，把最佳权重副本存放在 CPU 内存中。批量变化会影响优化轨迹。表中显存为训练阶段 PyTorch 分配器的峰值。按文件逻辑大小，压缩包、解压数据和转换产物分别占 18.14、33.70、12.55 GiB。
+- **解码配置。** KenLM 使用 G5.trie.bin 和 words.txt，α 1、β 0.5、beam 250、top-k 8、blank 词边界、自由闭词惩罚 2.5、最多 100 个候选、16 个工作进程。GPT-2 medium 采用 FP16、批量 8、声学权重 1、α 0.50、长度惩罚 0、扩增前 20 条候选。
+- **重打分对照。** 单独把扩增声学权重从 0.4 调到 1.0，两人的总词错数仍为 89 和 38。再按[基准计划](../../docs/20261217_laptop/20261216_lightweight_base_llm_benchmark_plan.md)显式加入句首标记 50256，让首个词元也参与计分，总词错数为 89 和 35，对应在线日期日均 WER 为 **11.37% 和 4.01%**。这些对照沿用同一验证集。另以 FP16 重放仓库候选，忽略大小写后，分别有 130/134 和 141/141 句与仓库 BF16 选句一致。
+
+[逐日结果](20260316_jude/daily.csv) · [汇总](20260316_jude/summary.csv) · [重打分对照](20260316_jude/controls.csv) · [划分核验](20260316_jude/split_check.csv) · [逐句候选数与错误数](20260316_jude/trials.csv) · [运行记录](20260316_jude/run.json)

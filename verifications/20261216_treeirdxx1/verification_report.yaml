@@ -246,6 +246,65 @@ studies:
   deviations_and_issues:
   - Process-local XLA paths and per-trial garbage collection. Tier 2 uses 20 eligible
     trials per day. LPCNet 7dc9942 expects 36 floats per frame.
+- study_id: 20260316_jude
+  date_completed: '2026-12-20'
+  repo_commit: e9b8a5c
+  run_profile: laptop_20261219
+  status: completed
+  reproduction_tier: full_from_scratch
+  architecture_or_arm: typing GRU, separate T17 and T18 multisession models
+  seed: 1234
+  train_steps_or_epochs: 10000
+  n_eval_trials: 275
+  n_eval_days: 16
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: gpt2-medium
+    stage2b_dtype: float16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    per_subgroup:
+      t17:
+        session_mean_best_cer_pct: 21.16404
+        normalized_pooled_greedy_cer_pct: 23.1633
+        kenlm_pooled_wer_pct: 12.9445
+        gpt2_pooled_wer_pct: 12.66003
+        gpt2_online_date_mean_wer_pct: 11.75576
+      t18:
+        session_mean_best_cer_pct: 9.65206
+        normalized_pooled_greedy_cer_pct: 10.9082
+        kenlm_pooled_wer_pct: 4.2938
+        gpt2_pooled_wer_pct: 4.29379
+        gpt2_online_date_mean_wer_pct: 4.33363
+  resources:
+    t17:
+      batch: 16
+      wall_seconds:
+        train: 7183.421
+        kenlm: 46.617
+        gpt2: 59.376
+      peak_train_allocated_mib: 2386.36
+      peak_train_reserved_mib: 3910.0
+    t18:
+      batch: 4
+      wall_seconds:
+        train: 4472.606
+        kenlm: 46.616
+        gpt2: 60.835
+      peak_train_allocated_mib: 1946.73
+      peak_train_reserved_mib: 2710.0
+  committed_artifacts:
+  - controls.csv
+  - daily.csv
+  - run.json
+  - split_check.csv
+  - summary.csv
+  - trials.csv
+  deviations_and_issues:
+  - Same laptop as on December 19. Batch 16 for T17 and 4 for T18, CPU snapshots.
+    Up to 1500 fine-tuning steps per session.
+  - Released test split used for checkpoint selection. Online-date averages cover
+    six T17 and seven T18 dates.
 laptop_20261219:
   os: Windows / WSL2 Ubuntu 26.04.1
   gpu: RTX 3050 Ti Laptop
