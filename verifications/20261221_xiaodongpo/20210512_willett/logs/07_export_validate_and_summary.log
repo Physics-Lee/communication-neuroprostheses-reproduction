@@ -1,0 +1,22 @@
+=== [2026-12-18T16:26:03-08:00] Uppercasing opt_rescore hypothesis column for wer_from_tsv.py compatibility ===
+Wrote studies/20210512_willett/results/20261218_wsl2_released_kenlm5_trials/smollm2_fixed_a05.upperhyp.tsv
+Wrote studies/20210512_willett/results/20261218_wsl2_released_kenlm5_blocks/smollm2_fixed_a05.upperhyp.tsv
+Wrote studies/20210512_willett/results/20261218_wsl2_selftrain_kenlm5_trials/smollm2_fixed_a05.upperhyp.tsv
+WER = 18/659 = 2.73% over 63 sentences
+WER = 48/2182 = 2.20% over 228 sentences
+WER = 43/659 = 6.53% over 63 sentences
+=== [2026-12-18T16:26:03-08:00] Computing Table-2 5-online-day WER on Authors' Released Matrices ===
+[Released + 1.75GB KenLM 5-gram] 10-day: pooled=3.64% (24/659), equal-day=4.43±4.03% | 5-online-day: pooled=3.35% (11/328), equal-day=3.91±3.09%
+[Released + SmolLM2-1.7B BF16] 10-day: pooled=2.73% (18/659), equal-day=3.10±2.59% | 5-online-day: pooled=2.13% (7/328), equal-day=2.45±1.73%
+=== [2026-12-18T16:26:03-08:00] Step 7: Export & Validate Common HDF5 Session (t5.2019.05.08) ===
+written   t5.2019.05.08: 102 trials, 17.7 MiB -> /mnt/d/communication-neuroprostheses-reproduction/studies/20210512_willett/data/processed/t5/dryad_wh70rxwmv_2019-05-08.h5
+[PASS] studies/20210512_willett/data/processed/t5/dryad_wh70rxwmv_2019-05-08.h5
+    study=20210512_willett dataset=dryad_wh70rxwmv participant=t5 session=t5.2019.05.08 trials=102
+    neural/neural_activity: channels=[192] in 102 trials
+    targets: char_class (101), char_class_frame (99), char_class_frame_heldoutblocks (99), intended_text (102), prompt (102), sentence (102)
+    timing: char (99), char_heldoutblocks (99)
+    source (102 trials): data/extracted/dryad_wh70rxwmv/handwritingBCIData/Datasets/t5.2019.05.08/sentences.mat
+    source trace: 102/102 trials re-read and identical
+
+1 passed, 0 failed
+=== WILLETT21_ALL_STEPS_COMPLETE ===

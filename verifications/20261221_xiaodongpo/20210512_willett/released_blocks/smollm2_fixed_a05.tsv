@@ -1,0 +1,229 @@
+key	ref	hyp	score	ed	ref_len
+t5.2019.11.25__050	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-34.787584477059866	0	9
+t5.2019.11.25__051	imagine all the people living life in peace	imagine all the people living life in peace	-46.35098503126816	0	8
+t5.2019.11.25__052	ask not what your country can do for you	ask not what your country can do for you	-29.40621951975957	0	9
+t5.2019.11.25__053	i heard my friend is going into town today	i heard my friend is going into town today	-66.25284492547695	0	9
+t5.2019.11.25__054	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-41.06861596086836	0	12
+t5.2019.11.25__055	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-53.29517509020449	0	8
+t5.2019.11.25__056	i like when you sit with me and read the paper	like when you sit with me and read the paper	-47.08687685314941	1	11
+t5.2019.11.25__057	i'm waiting for you to settle down.	im waiting for you to settle down	-35.59391368372334	1	7
+t5.2019.11.25__059	we were marked for extermination, like so many rats.	were marked for extermination like so many rats	-50.35971154322236	1	9
+t5.2019.11.25__060	well they've got no choice.	well they've got no choice	-26.222579512930274	0	5
+t5.2019.11.25__061	his pot was in his hand still, it preceded him like the torch of justice.	his pot was in his hand still if preceded him like the torch of justice	-111.71080162214375	1	15
+t5.2019.11.25__062	because he had slowed, the man behind struck him a blow.	because he had slowed the man behind struck him a blow	-94.73883077120156	0	11
+t5.2019.11.25__063	and recent events hadn't helped much, either.	and recent events hadn't helped much either	-45.187145773852734	0	7
+t5.2019.11.25__064	had a final draft been posted?	had a final draft been posted	-50.13184023440664	0	6
+t5.2019.11.25__065	that hurt, especially after all they had been through together.	that hurt especially after all they had been through together	-68.1072832587922	0	10
+t5.2019.11.25__066	it's quite a wide brief, actually.	it's quite a wide brief actually	-41.57912524077754	0	6
+t5.2019.11.25__067	a vast mirror still covered the whole of one wall.	a vast mirror still covered the whole of one wall	-80.5661907466459	0	10
+t5.2019.11.25__068	otherwise you end up with some very very strange results.	otherwise you end up with some very very strange results	-56.268724289627826	0	10
+t5.2019.11.25__069	philip put his finger to his lips.	philip put his finger to his lips	-33.41855134518018	0	7
+t5.2019.11.25__070	the magician woke up with a yell of pain.	the magician woke up with a yell of pain	-48.34049249989921	0	9
+t5.2019.11.25__071	adrian who's responsible for resettlement is here if members have any questions.	adrian who's responsible for resettlement is here if members have any questions	-124.53198881127187	0	12
+t5.2019.11.25__073	yes, we've been expecting you.	yes we've been expecting you	-29.21170893634746	0	5
+t5.2019.11.25__074	a firm therefore becomes a farm.	a firm therefore becomes a farm	-49.00343574583711	0	6
+t5.2019.11.25__075	i got next to nothing from her, sir.	i got next to nothing from sen	-41.81449140199766	2	8
+t5.2019.11.25__076	i mean you're lucky to get that one mate, i mean you must have been, caught him on a real good day.	i mean you're lucky to get that one mate mean you must have been caught him on a real good day	-127.14565156469024	1	22
+t5.2019.11.25__077	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-23.407822762659862	0	9
+t5.2019.11.25__078	imagine all the people living life in peace	imagine all the people living life in peace	-30.676082052468164	0	8
+t5.2019.11.25__079	ask not what your country can do for you	ask not what your country can do for you	-28.689022824159572	0	9
+t5.2019.11.25__080	i heard my friend is going into town today	i heard my friend is going into town today	-45.648479133076954	0	9
+t5.2019.11.25__081	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-31.966819932991115	0	12
+t5.2019.11.25__082	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-55.47526249860449	0	8
+t5.2019.11.25__083	i like when you sit with me and read the paper	i like when you sit with me and read the paper	-53.965225944759965	0	11
+t5.2019.12.09__050	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-27.738009548259864	0	9
+t5.2019.12.09__051	imagine all the people living life in peace	imagine all the people living life in peace	-32.07401074846817	0	8
+t5.2019.12.09__053	i heard my friend is going into town today	i heard my friend s going into town today	-53.329149740515625	1	9
+t5.2019.12.09__054	you must be the change you wish to see in the world	you most be the change you wish to see in the world	-55.254834797625094	1	12
+t5.2019.12.09__055	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-66.70926235140449	0	8
+t5.2019.12.09__056	i like when you sit with me and read the paper	i like when you sit with me and read the paper	-53.84448000555996	0	11
+t5.2019.12.09__057	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-23.118068968659863	0	9
+t5.2019.12.09__058	imagine all the people living life in peace	imagine all the people living life in peace	-28.655955168468164	0	8
+t5.2019.12.09__059	ask not what your country can do for you	ask not what your country can do for you	-43.36439578575957	0	9
+t5.2019.12.09__060	i heard my friend is going into town today	i heard my friend is going into town today	-50.04444713347695	0	9
+t5.2019.12.09__061	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-31.264436490991113	0	12
+t5.2019.12.09__062	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-60.881402398204486	0	8
+t5.2019.12.09__063	i like when you sit with me and read the paper	i like when you sit with me and read the paper	-43.01884150995996	0	11
+t5.2019.12.09__064	these are like miniature straws which suck water up the stem.	these are like miniature straws which suck water up the stem	-78.09849035746913	0	11
+t5.2019.12.09__065	this produces annual rings in the trunk.	this produces annual rings in the trunk	-46.138074240962304	0	7
+t5.2019.12.09__066	but the objects that physicists study are still basically simple objects.	but the objects that physicists study are still basically simple objects	-83.11253438470469	0	11
+t5.2019.12.09__067	we reach the port twenty minutes before the ferry is set to sail.	we reach the port twenty minutes before the ferry is set to sail	-70.02616153391055	0	13
+t5.2019.12.09__068	at that moment she heard rapid footsteps.	at that moment she heard rapid footsteps	-45.86086202690283	0	7
+t5.2019.12.09__069	if you're so intent on keeping the young alive then why don't you ban rock climbing?	if you're so intent on keeping the young alive then why don't you ban rock climbing	-122.38238189056133	0	16
+t5.2019.12.09__070	the meat within was garnished with herbs and cooked in a rich onion sauce.	the meat within was garnished with herbs and cooked in a rich one on sauce	-106.72425535689571	2	14
+t5.2019.12.09__071	four of the coach passengers are still critically ill.	four of the coach passengers are still critically ill	-67.62780555309337	0	9
+t5.2019.12.09__072	with typical bad grace they did not attend the barbecue.	with typical bad grace they did not attend the barbecue	-64.65378542677539	0	10
+t5.2019.12.09__073	he could have bailed out, he was a stranger in a strange land, he owed us nothing.	he could have bailed out he was a stranger in a strange land he owed us nothing	-98.75987796716836	0	17
+t5.2019.12.09__074	there's a pineapple in the refrigerator.	there's a pineapple in the refrigerator	-40.454963043861426	0	6
+t5.2019.12.09__075	i'll have to pray for guidance.	will have to pray for guidance	-45.796406171454294	1	6
+t5.2019.12.09__076	it would be criminal not to get him proper attention.	it would be criminal not to get him proper attention	-53.26575283850078	0	10
+t5.2019.12.09__077	you know that was a brand new passport?	you know that was a brand new passport	-41.34894363997539	0	8
+t5.2019.12.09__078	the scene was all set for a pitched battle.	the scene was all set for a pitched battle	-43.53611955760869	0	9
+t5.2019.12.09__079	he hesitated for a moment before replying.	he hesitated for a moment before replying	-44.92439034670537	0	7
+t5.2019.12.09__080	is that standard operating procedure?	is that standard operating procedure	-25.132208123375	0	5
+t5.2019.12.09__081	the aim was to build a classic bike.	the aim was to build a classic bike	-39.072831443222654	0	8
+t5.2019.12.09__082	if they're playing another slow tune, i'd like to dance.	if they're playing another slow tune i'd like to dance	-78.50423884531504	0	10
+t5.2019.12.09__083	he cast a furtive glance to left and to right.	he cast a furtive glance to left and to right	-46.49907108455547	0	10
+t5.2019.12.11__050	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-19.08565334865986	0	9
+t5.2019.12.11__051	imagine all the people living life in peace	imagine all the people living life in peace	-26.489994887268164	0	8
+t5.2019.12.11__052	ask not what your country can do for you	ask not what your country can any do for you	-76.2875847723127	1	9
+t5.2019.12.11__053	i heard my friend is going into town today	i heard my friend is going into town today	-45.02711091187695	0	9
+t5.2019.12.11__054	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-36.50930822619111	0	12
+t5.2019.12.11__055	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-55.18700787540449	0	8
+t5.2019.12.11__056	i like when you sit with me and read the paper	i like when you sit with me and read the paper	-47.581008246759964	0	11
+t5.2019.12.11__057	he fumbled in the pocket of his jacket with stiff frozen fingers.	he fumbled in the pocket of his jacket with stiff frozen fingers	-73.75573459039727	0	12
+t5.2019.12.11__058	she is proud and wise and speaks with authority of many things.	she is proud and wise and speaks with authority of many things	-76.16507650998985	0	12
+t5.2019.12.11__059	and you must remember that this aunt of mine is a much respected figure in the community.	and you must remember that this aunt of mine is a much respected figure in the community	-100.04119738101504	0	17
+t5.2019.12.11__061	thrown in nuts and carrots and blend.	thrown in nuts and carrots and blend	-67.38418704372305	0	7
+t5.2019.12.11__062	rex removed the crocodile clips and disconnected the car battery.	rex removed the crocodile clips and disconnected the car battery	-85.00986003213184	0	10
+t5.2019.12.11__063	soon the baskets were unpacked.	soon the baskets were unpacked	-43.2195645409209	0	5
+t5.2019.12.11__064	would you like me to make you some eggs and bacon?	would you like me to make you some eggs and bacon	-39.17463571395635	0	11
+t5.2019.12.11__065	with the pipe drained, you can attempt a repair.	with the pipe drained you can attempt a repair	-64.17999916850742	0	9
+t5.2019.12.11__066	it was almost like turning the clock back a couple of centuries.	it was almost like turning the clock back a couple of centuries	-64.0977223362035	0	12
+t5.2019.12.11__067	her new coat was now firmly wrapped round her as she waited for her meal.	her new coat was now firmly wrapped around her as she waited for her meal	-84.6659440751289	1	15
+t5.2019.12.11__068	the farmer took off his cap and wiped his brow.	the farmer took off his cap and wiped his brow	-49.28864409978955	0	10
+t5.2019.12.11__069	a thicker shell presumably protects the snail better.	a thicker shell presumably protects the snail better	-76.21657168350859	0	8
+t5.2019.12.11__070	are the miscreants aware that they are guilty of trespass and criminal damage?	are the miscreants aware that they are guilty of trespass and criminal damage	-102.61150446064687	0	13
+t5.2019.12.11__071	the nervous system is becoming exhausted.	the nervous system is becoming exhausted	-37.92217952925225	0	6
+t5.2019.12.11__072	the ruby in her belly button stayed put.	the ruby in her belly button stayed put	-53.09725062811699	0	8
+t5.2019.12.11__073	there are hazards associated with sharp equipment.	there are hazards associated with sharp equipment	-50.26451383750947	0	7
+t5.2019.12.11__074	he dashed, without a lamp to light his way.	he dashed without a lamp to light his way	-52.46709383844961	0	9
+t5.2019.12.11__075	i still recognize that poem as being utterly my own.	i still recognize that poem as being utterly my own	-74.7108806839875	0	10
+t5.2019.12.11__076	the chief inspector kicked off her shoes and poured a slug of single malt whisky.	the chief inspector kicked off her shoes and poured a slug of single malt whisky	-99.34449786766015	0	15
+t5.2019.12.11__077	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-40.12322488905986	0	9
+t5.2019.12.11__078	imagine all the people living life in peace	imagine all the people living life in peace	-42.33627101086817	0	8
+t5.2019.12.11__079	ask not what your country can do for you	ask not what your country can do for you	-34.54982761335957	0	9
+t5.2019.12.11__080	i heard my friend is going into town today	i heard my friend is going into town today	-51.10929299947695	0	9
+t5.2019.12.11__082	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-54.82874528340449	0	8
+t5.2019.12.11__083	i like when you sit with me and read the paper	i like when you sit with me and read the paper	-50.26844920635996	0	11
+t5.2019.12.18__050	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-47.483066637459864	0	9
+t5.2019.12.18__051	imagine all the people living life in peace	imagine all the people living life in peace	-29.502562841268166	0	8
+t5.2019.12.18__052	ask not what your country can do for you	ask not what your country can do for you	-46.354776165759574	0	9
+t5.2019.12.18__053	i heard my friend is going into town today	i heard my friend is going into town today	-54.500808871876956	0	9
+t5.2019.12.18__054	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-36.02672060739111	0	12
+t5.2019.12.18__055	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-58.26186333780449	0	8
+t5.2019.12.18__056	i like when you sit with me and read the paper	i like when you sit with me and read the paper	-51.07695917235996	0	11
+t5.2019.12.18__057	quiet, secluded places often attract ghost stories.	quiet secluded places often attract ghost stories	-64.82291189044062	0	7
+t5.2019.12.18__058	lean times were getting leaner.	lean times were getting leaner	-50.02045989975029	0	5
+t5.2019.12.18__059	this sunny yellow room is instantly cheering.	his sunny yellow room is instantly cheering	-80.89308623262735	1	7
+t5.2019.12.18__060	strawberry plants should be on sale next month.	strawberry plants should be on sale next month	-60.18377736854238	0	8
+t5.2019.12.18__061	he reckons his success on the field depends on learning the lingo.	he reckons his success on the field depends on learning the lingo	-82.15248941046055	0	12
+t5.2019.12.18__062	he required a minimum of fifty yards for safety.	he required a minimum of fifty yards for safety	-63.836439266982815	0	9
+t5.2019.12.18__063	the blade snapped open with a soft click.	the blade snapped open with a soft click	-48.38381397750273	0	8
+t5.2019.12.18__064	he promised to forward my mail and wished me luck.	he promised to forward my mail and wished me luck	-64.11457281494414	0	10
+t5.2019.12.18__065	there were dozens, but in essence they boiled down to only one.	there were dozens but in essence they boiled down to only one	-81.93415893319336	0	12
+t5.2019.12.18__066	i tried to reason but succeeded only in further ruffling her feathers.	i tried to reason but succeeded only in further ruffling her feathers	-79.3288900702875	0	12
+t5.2019.12.18__067	each file has a unique name by which it is accessed.	each file has a unique name by which it is accessed	-51.23634898679043	0	11
+t5.2019.12.18__068	if there is any sign of cracking during operation we are ready.	if there is any sign of cracking during operation we are ready	-103.62077836986757	0	12
+t5.2019.12.18__069	can you make the blind see?	can you make the blind see	-35.12683114587539	0	6
+t5.2019.12.18__070	her whole life had been directed towards this one task.	her whole life had been directed towards this one task	-60.68662565915352	0	10
+t5.2019.12.18__071	ace was getting bored with her laser duel.	ace was getting bored with her laser duel	-60.72998512769688	0	8
+t5.2019.12.18__072	seems to me you could grab him and save the dough.	seems to me you could grab him and save the dough	-78.30096631913281	0	11
+t5.2019.12.18__073	although speech is immediate and flexible, it lacks permanence.	although speech is immediate and flexible it lacks permanence	-77.3455958995664	0	9
+t5.2019.12.18__074	she silenced him before he could speak, shaking her head and putting her finger before her lips.	she silenced him before he could speak shaking her head and putting her finger before her lips	-123.16323713265899	0	17
+t5.2019.12.18__075	when were you pregnant?	when were you pregnant	-39.02452959760313	0	4
+t5.2019.12.18__076	a few minutes after eight, as they watched, a black flag moved slowly up the post.	a few minutes after eight as they watched a black flag moved slowly up the post	-108.28263134154687	0	16
+t5.2019.12.18__077	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-27.093218417859863	0	9
+t5.2019.12.18__078	imagine all the people living life in peace	imagine all the people living life in peace	-45.65622205366816	0	8
+t5.2019.12.18__079	ask not what your country can do for you	ask not what your country can do for you	-46.41327074895957	0	9
+t5.2019.12.18__080	i heard my friend is going into town today	i heard my friend is going into town today	-60.83811921547695	0	9
+t5.2019.12.18__081	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-47.31386833419111	0	12
+t5.2019.12.18__082	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-74.1592804926045	0	8
+t5.2019.12.18__083	i like when you sit with me and read the paper	i like when you sit with me and read the paper	-59.21149377795996	0	11
+t5.2019.12.20__050	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-41.683344789459866	0	9
+t5.2019.12.20__051	imagine all the people living life in peace	imagine all the people living life in peace	-54.04871710966816	0	8
+t5.2019.12.20__052	ask not what your country can do for you	ask not what your country can do for you	-80.91455833455957	0	9
+t5.2019.12.20__053	i heard my friend is going into town today	i heard my friend is going into town today	-80.17732715467696	0	9
+t5.2019.12.20__054	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-57.529482770191116	0	12
+t5.2019.12.20__055	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-95.38342610820449	0	8
+t5.2019.12.20__056	i like when you sit with me and read the paper	milliken you sit with me and dread the paper	-178.2581996018627	4	11
+t5.2019.12.20__057	infected adults develop a cough and their skin and ears turn blue.	infected adults develop a cough and their skin and ears turn blue	-144.74860715606115	0	12
+t5.2019.12.20__058	i interrupted, unable to keep silent.	interrupted unable to keep silent	-56.187921680589255	1	6
+t5.2019.12.20__059	i dumped the tools in the hut.	i dumped the tools in the hot	-62.74608536582734	1	7
+t5.2019.12.20__060	within thirty seconds the army had landed.	within thirty seconds the army had landed	-69.15383439961347	0	7
+t5.2019.12.20__061	that's when i threw up on the carpet.	that's when i threw up on the carpet	-77.68259409359854	0	8
+t5.2019.12.20__062	he didn't want to rub salt into her wounds.	he didn't want to rub salt into her wounds	-73.17036572657148	0	9
+t5.2019.12.20__063	shouting and swearing, i yelled for an epidural.	shouting and swearing i yelled for an epidural	-118.81808623047657	0	8
+t5.2019.12.20__064	you wish to purchase something?	you wish to purchase something	-55.61551476115663	0	5
+t5.2019.12.20__065	lowell felt like a soldier on a battlefield, stripped of ammunition.	well felt like a soldier on a battlefield stripped of ammunition	-123.7747631752922	1	11
+t5.2019.12.20__066	there are only one or two minor casualties.	there are only one or two minor casualties	-94.45721779724462	0	8
+t5.2019.12.20__067	he slipped out and went to his tent, got his revolver, and emptied it in the direction of woolley's tent.	he slipped out and went to his tent got his revolver and emptied it in the direction of wooley tent	-244.12683226733984	1	20
+t5.2019.12.20__068	the people are very frightened, and only the bravest man will cross the moor at night.	the people are very frightened and only the bravest man will cross the moon at night	-178.71490336916952	1	16
+t5.2019.12.20__069	her words were barely audible, so light that they threatened to float away on the breeze.	her words were barely audible so light that they threatened to float away on the breeze	-161.14929265336076	0	16
+t5.2019.12.20__070	his orders were quite specific.	his orders were quite specific	-59.427771572443945	0	5
+t5.2019.12.20__071	they feed some material through the printer.	they feed some material through the printer	-89.73989939551797	0	7
+t5.2019.12.20__072	if you concentrate on maintaining the correct heading your feet will look after themselves.	if you concentrate on maintaining the correct heading your feet will look after themselves	-121.67577815050976	0	14
+t5.2019.12.20__073	i'm cooking vegetable curry for them.	i'm cooking vegetable curry for them	-64.85679258499297	0	6
+t5.2019.12.20__074	the energetic reader is invited to supply the details.	the energetic reader is invited to supply the details	-74.12723416848262	0	9
+t5.2019.12.20__075	but i have never seen such a total lack of staff discipline in my entire career in the hotel business.	put i have never seen such a total lack of staff discipline in my entire career in the hotel business	-199.5958081312039	1	20
+t5.2019.12.20__076	a wounded elephant is a dangerous elephant.	wounded elephant is a dangerous elephant	-94.42518466330888	1	7
+t5.2019.12.20__077	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-50.61438830265986	0	9
+t5.2019.12.20__078	imagine all the people living life in peace	imagine all the people living life in peace	-69.21134211886817	0	8
+t5.2019.12.20__079	ask not what your country can do for you	ask not what your country can do for you	-67.58885753775957	0	9
+t5.2019.12.20__080	i heard my friend is going into town today	i heard my friend is going into town today	-75.22006545307696	0	9
+t5.2019.12.20__081	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-60.451273586191114	0	12
+t5.2019.12.20__082	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-113.61522757620449	0	8
+t5.2019.12.20__083	i like when you sit with me and read the paper	i like when you sit with me and read the paper	-70.42194534195997	0	11
+t5.2020.01.06__051	imagine all the people living life in peace	imagine all the people living life in peace	-60.02833868446817	0	8
+t5.2020.01.06__052	ask not what your country can do for you	ask not what your country can do for you	-63.25996839255957	0	9
+t5.2020.01.06__053	i heard my friend is going into town today	i heard my friend is going into town today	-84.78406595467695	0	9
+t5.2020.01.06__054	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-61.43855717019112	0	12
+t5.2020.01.06__055	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-87.5615189970045	0	8
+t5.2020.01.06__056	i like when you sit with me and read the paper	i like when you sit with me and read the paper	-96.24166328115996	0	11
+t5.2020.01.06__058	earnings per share for the quarter were negligible.	earnings per share for the quarter were using bee	-103.2976957424875	2	8
+t5.2020.01.06__059	he was fourteen then, thin and very dark, with the intensity of adolescence.	he was fourteen then thin and reedy deny with the intensity of adolescence	-164.63456492553476	2	13
+t5.2020.01.06__060	he preferred messing around with wires and bolts and things.	he proffered messing around with wires and bolts and things	-129.10999288582852	1	10
+t5.2020.01.06__061	the other battalions were infected by the panic and also fled.	the other battalions were infected by the panic and also fled	-114.66470718245469	0	11
+t5.2020.01.06__062	and i'm particularly immune to crocodile tears.	and im particularly immune to crocodile tears	-101.06008723868887	1	7
+t5.2020.01.06__063	the access door was somewhere in that square.	the access door was somewhere in that square	-88.74870646547168	0	8
+t5.2020.01.06__064	in the world that he created, there were no wars, no political disputes, no dangers.	in the world that he created there were no wars political disputes no daggers	-175.79169935831172	2	15
+t5.2020.01.06__065	who's liable to pay the funeral expenses?	who's liable to pay the funeral expenses	-74.80451134609336	0	7
+t5.2020.01.06__066	this time cheering broke out in the ranks.	this time cheering broke out in the ranks	-88.44272532045352	0	8
+t5.2020.01.06__068	did you win your hat trick?	did you win your hat trick	-52.69631758839961	0	6
+t5.2020.01.06__069	this tale he was telling was surely a lie.	this tale he was telling was surely a lie	-86.77609332850625	0	9
+t5.2020.01.06__070	and she marched off without looking back.	and she marched off without looking back	-85.52403142835371	0	7
+t5.2020.01.06__071	it was obvious that she was very upset and alarmed.	it was obvious that she was very upset and alarmed	-99.13199916218115	0	10
+t5.2020.01.06__072	has the furniture been in store for very long?	has the furniture been in store for very long	-94.60195627231816	0	9
+t5.2020.01.06__073	now the colonial era has gone, at least in name, but things haven't changed.	now the colonial area has gone at least in name but things haven't changed	-178.61261167423515	1	14
+t5.2020.01.06__074	the countryside here was so different from her native dales and moors.	the countryside here was so different from her native does and moors	-146.08103884383553	1	12
+t5.2020.01.06__075	he walked briskly to the door then halted.	he walked briskly to the door then halted	-74.26639987133214	0	8
+t5.2020.01.06__076	for two long years i lived the life of a slave.	for two long years i lived the life of a slave	-103.26916456960097	0	11
+t5.2020.01.06__078	imagine all the people living life in peace	imagine all the people living life in peace	-78.30876820726816	0	8
+t5.2020.01.06__079	ask not what your country can do for you	ask not what your country can do for you	-63.232547181759564	0	9
+t5.2020.01.06__080	i heard my friend is going into town today	i heard my friend is going into town today	-94.01456287387695	0	9
+t5.2020.01.06__081	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-70.32690777579111	0	12
+t5.2020.01.06__082	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-104.4187523730045	0	8
+t5.2020.01.06__083	i like when you sit with me and read the paper	i like when you sit with me and read the paper	-92.95679391195996	0	11
+t5.2020.01.08__050	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-57.869366553459855	0	9
+t5.2020.01.08__051	imagine all the people living life in peace	imagine all the people living life in peace	-70.44662424406816	0	8
+t5.2020.01.08__052	ask not what your country can do for you	ask not what your country can do for you	-66.40636483935957	0	9
+t5.2020.01.08__054	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-61.114242450991114	0	12
+t5.2020.01.08__055	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the air	-89.3427938970045	0	8
+t5.2020.01.08__056	i like when you sit with me and read the paper	i like when you sit with me and read the paper	-88.83897863115996	0	11
+t5.2020.01.08__057	the water was ruining his leather jacket.	the water was ruining his leather jacket	-79.89252394779453	0	7
+t5.2020.01.08__058	the victims lay dead in the apartment.	the victims lay dead in the apartment	-59.69108186588955	0	7
+t5.2020.01.08__059	newman held the automatic in the palm of his hand.	newman held the automatic in the palm of his hand	-112.23550300069316	0	10
+t5.2020.01.08__060	you could both stay on in your respective jobs.	you could both stay on in your respective jobs	-108.58935471950292	0	9
+t5.2020.01.08__061	celia constantly refers to her mother's drowning accident.	celia constantly referee to her mothers drowning accident	-119.78111319949531	2	8
+t5.2020.01.08__062	which market segments in each country will be selected?	which market segments in each country will be selected	-99.33451612849746	0	9
+t5.2020.01.08__063	there's a veto across the board on any increase.	there's a veto across the board on any increase	-105.71250995441015	0	9
+t5.2020.01.08__064	but as often happened, fate dealt out a different hand.	but as often happened fate dealt out a different hand	-106.32351006273026	0	10
+t5.2020.01.08__065	suspicion was inherent in the super rich.	suspicion was inherent in the super rich	-72.77755219229101	0	7
+t5.2020.01.08__066	the eye either functions as a whole, or not at all.	the eye either functions as a whole or rotate all	-131.98081899088535	2	11
+t5.2020.01.08__067	he'd spent the last few days bouncing from resort to resort.	he'd spent the last few days bouncing from escort to escort	-154.61799810475702	2	11
+t5.2020.01.08__068	but now i thought, he's a worm, he's squashable.	but now i thought he's a worm he's squashed	-132.50329946904824	1	9
+t5.2020.01.08__069	it was found abandoned a short distance away with the engine still running.	it was found abandoned a short distance away with the engine still running	-113.90359219989492	0	13
+t5.2020.01.08__070	on the lower slopes was a large herd of cows.	on the lower slopes was a large end of cows	-102.42450004982851	1	10
+t5.2020.01.08__071	the mother snapped back at him and frowned.	the mother snapped back at him and frowned	-85.40474384240117	0	8
+t5.2020.01.08__072	their patient was still alive but his condition was deteriorating visibly.	hein patient was still alive but his condition was deteriorating visibly	-135.33990707892502	1	11
+t5.2020.01.08__073	his tone had developed an edge to it.	his tone had developed an edge to it	-63.61890884825996	0	8
+t5.2020.01.08__074	daisy leaned forward, at once horrified and fascinated.	daisy leaned forward at once horrified and fascinated	-104.30161404348105	0	8
+t5.2020.01.08__075	the tiny cabin offered no opportunity for retreat.	the tiny cabin offered no opportunity for retreat	-91.7555518484535	0	8
+t5.2020.01.08__076	why did i have to fall for a suicidal maniac?	why did i have to fall for a suicidal maniac	-67.24180414328437	0	10
+t5.2020.01.08__077	the quick brown fox jumps over the lazy dog	the quick brown fox jumps over the lazy dog	-75.53241461865987	0	9
+t5.2020.01.08__078	imagine all the people living life in peace	imagine all the people living life in peace	-64.25404426486816	0	8
+t5.2020.01.08__079	ask not what your country can do for you	ask not what your country can do for you	-69.49448361735958	0	9
+t5.2020.01.08__080	i heard my friend is going into town today	i heard my friend is going into town today	-97.08103021027695	0	9
+t5.2020.01.08__081	you must be the change you wish to see in the world	you must be the change you wish to see in the world	-66.94200086979112	0	12
+t5.2020.01.08__082	when the sunlight strikes raindrops in the air	when the sunlight strikes raindrops in the	-99.64726241373857	1	8
+t5.2020.01.08__083	i like when you sit with me and read the paper	like where you sit with me and read the paper	-90.09926213604726	2	11

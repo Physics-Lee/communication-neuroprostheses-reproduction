@@ -1,0 +1,419 @@
+==================================================================
+=== [2026-12-18T16:50:52-08:00] Kunz 2025 Step 4: Training t12 mixed (10,000 batches) ===
+==================================================================
+[t12/mixed] train sessions: ['t12.2023.11.28_attempted_50words', 't12.2023.11.28_imagined_50words']
+[t12/mixed] model sessions: ['t12.2023.11.28_attempted_50words', 't12.2023.11.28_imagined_50words', 't12.2023.11.28_imagined_50words_eval']
+days_per_batch=2 | batches=10000 | val every 500
+2026-12-18 16:50:56,303: Using device: cuda:0
+2026-12-18 16:50:56,646: Using torch.compile
+2026-12-18 16:50:56,647: Initialized RNN decoding model
+2026-12-18 16:50:56,648: GRUDecoder(
+  (day_layer_activation): Softsign()
+  (day_weights): ParameterList(
+      (0): Parameter containing: [torch.float32 of size 512x512]
+      (1): Parameter containing: [torch.float32 of size 512x512]
+      (2): Parameter containing: [torch.float32 of size 512x512]
+  )
+  (day_biases): ParameterList(
+      (0): Parameter containing: [torch.float32 of size 1x512]
+      (1): Parameter containing: [torch.float32 of size 1x512]
+      (2): Parameter containing: [torch.float32 of size 1x512]
+  )
+  (day_layer_dropout): Dropout(p=0.2, inplace=False)
+  (gru): GRU(7168, 768, num_layers=5, batch_first=True, dropout=0.4)
+  (out): Linear(in_features=768, out_features=41, bias=True)
+)
+2026-12-18 16:50:56,649: Model has 33,283,625 parameters
+2026-12-18 16:50:56,650: Model has 787,968 day-specific parameters | 2.37% of total parameters
+2026-12-18 16:50:57,421: Successfully initialized datasets
+2026-12-18 16:51:19,963: Train batch 49: loss: 134.53 grad norm: 126.60 time: 0.133
+2026-12-18 16:51:48,496: Train batch 99: loss: 59.29 grad norm: 40.64 time: 0.150
+2026-12-18 16:52:08,512: Train batch 149: loss: 50.24 grad norm: 11.39 time: 0.154
+2026-12-18 16:52:27,844: Train batch 199: loss: 51.43 grad norm: 19.31 time: 0.155
+2026-12-18 16:52:46,332: Train batch 249: loss: 48.40 grad norm: 25.71 time: 0.132
+2026-12-18 16:53:04,743: Train batch 299: loss: 49.80 grad norm: 14.28 time: 0.156
+2026-12-18 16:53:22,446: Train batch 349: loss: 44.01 grad norm: 15.27 time: 0.167
+2026-12-18 16:53:40,439: Train batch 399: loss: 43.72 grad norm: 22.02 time: 0.143
+2026-12-18 16:53:58,392: Train batch 449: loss: 42.79 grad norm: 20.88 time: 0.124
+2026-12-18 16:54:16,692: Train batch 499: loss: 38.22 grad norm: 28.17 time: 0.159
+2026-12-18 16:54:16,693: Running test after training batch: 499
+2026-12-18 16:54:17,602: Val batch 499: PER (avg): 0.8309 CTC Loss (avg): 45.5547 time: 0.909
+2026-12-18 16:54:17,603: t12.2023.11.28_imagined_50words_eval val PER: 0.8309
+2026-12-18 16:54:17,605: New best test PER inf --> 0.8309
+2026-12-18 16:54:17,606: Checkpointing model
+2026-12-18 16:54:18,887: Saved model to checkpoint: studies/20250821_kunz/results/20261218_wsl2_t12_mixed/checkpoint/best_checkpoint
+2026-12-18 16:54:38,214: Train batch 549: loss: 36.29 grad norm: 23.49 time: 0.123
+2026-12-18 16:54:57,058: Train batch 599: loss: 32.88 grad norm: 25.42 time: 0.135
+2026-12-18 16:55:15,376: Train batch 649: loss: 34.04 grad norm: 28.04 time: 0.152
+2026-12-18 16:55:34,671: Train batch 699: loss: 29.98 grad norm: 28.76 time: 0.167
+2026-12-18 16:55:53,265: Train batch 749: loss: 27.42 grad norm: 27.46 time: 0.123
+2026-12-18 16:56:11,665: Train batch 799: loss: 26.39 grad norm: 30.67 time: 0.138
+2026-12-18 16:56:31,841: Train batch 849: loss: 22.50 grad norm: 29.67 time: 0.120
+2026-12-18 16:56:54,924: Train batch 899: loss: 22.08 grad norm: 30.21 time: 0.156
+2026-12-18 16:57:17,128: Train batch 949: loss: 19.07 grad norm: 29.29 time: 0.213
+2026-12-18 16:57:39,796: Train batch 999: loss: 17.94 grad norm: 32.87 time: 0.236
+2026-12-18 16:57:39,797: Running test after training batch: 999
+2026-12-18 16:57:40,688: Val batch 999: PER (avg): 0.6797 CTC Loss (avg): 61.8916 time: 0.890
+2026-12-18 16:57:40,689: t12.2023.11.28_imagined_50words_eval val PER: 0.6797
+2026-12-18 16:57:40,689: New best test PER 0.8309 --> 0.6797
+2026-12-18 16:57:40,690: Checkpointing model
+2026-12-18 16:57:42,267: Saved model to checkpoint: studies/20250821_kunz/results/20261218_wsl2_t12_mixed/checkpoint/best_checkpoint
+2026-12-18 16:58:03,670: Train batch 1049: loss: 16.00 grad norm: 32.45 time: 0.217
+2026-12-18 16:58:27,993: Train batch 1099: loss: 13.04 grad norm: 30.80 time: 0.231
+2026-12-18 16:58:49,426: Train batch 1149: loss: 12.43 grad norm: 29.41 time: 0.135
+2026-12-18 16:59:08,251: Train batch 1199: loss: 10.10 grad norm: 29.59 time: 0.144
+2026-12-18 16:59:31,652: Train batch 1249: loss: 8.31 grad norm: 27.09 time: 0.178
+2026-12-18 17:00:03,966: Train batch 1299: loss: 9.65 grad norm: 30.57 time: 0.184
+2026-12-18 17:00:26,872: Train batch 1349: loss: 8.78 grad norm: 29.12 time: 0.192
+2026-12-18 17:00:49,943: Train batch 1399: loss: 6.28 grad norm: 25.51 time: 0.114
+2026-12-18 17:01:08,992: Train batch 1449: loss: 6.19 grad norm: 28.73 time: 0.137
+2026-12-18 17:01:29,743: Train batch 1499: loss: 5.28 grad norm: 24.26 time: 0.143
+2026-12-18 17:01:29,744: Running test after training batch: 1499
+2026-12-18 17:01:30,637: Val batch 1499: PER (avg): 0.8178 CTC Loss (avg): 100.3861 time: 0.893
+2026-12-18 17:01:30,638: t12.2023.11.28_imagined_50words_eval val PER: 0.8178
+2026-12-18 17:01:53,198: Train batch 1549: loss: 4.19 grad norm: 24.01 time: 0.167
+2026-12-18 17:02:12,357: Train batch 1599: loss: 4.43 grad norm: 26.83 time: 0.116
+2026-12-18 17:02:31,530: Train batch 1649: loss: 3.91 grad norm: 24.06 time: 0.145
+2026-12-18 17:02:50,364: Train batch 1699: loss: 3.11 grad norm: 22.12 time: 0.140
+2026-12-18 17:03:09,547: Train batch 1749: loss: 3.63 grad norm: 25.42 time: 0.165
+2026-12-18 17:03:28,576: Train batch 1799: loss: 2.23 grad norm: 19.42 time: 0.171
+2026-12-18 17:03:47,934: Train batch 1849: loss: 1.62 grad norm: 15.58 time: 0.168
+2026-12-18 17:04:07,491: Train batch 1899: loss: 1.38 grad norm: 15.82 time: 0.136
+2026-12-18 17:04:26,833: Train batch 1949: loss: 2.14 grad norm: 24.20 time: 0.147
+2026-12-18 17:04:46,420: Train batch 1999: loss: 2.84 grad norm: 20.24 time: 0.152
+2026-12-18 17:04:46,422: Running test after training batch: 1999
+2026-12-18 17:04:47,049: Val batch 1999: PER (avg): 0.8439 CTC Loss (avg): 122.8506 time: 0.627
+2026-12-18 17:04:47,050: t12.2023.11.28_imagined_50words_eval val PER: 0.8439
+2026-12-18 17:05:06,042: Train batch 2049: loss: 1.69 grad norm: 18.42 time: 0.133
+2026-12-18 17:05:23,820: Train batch 2099: loss: 1.59 grad norm: 18.75 time: 0.155
+2026-12-18 17:05:43,059: Train batch 2149: loss: 1.14 grad norm: 14.87 time: 0.123
+2026-12-18 17:06:01,086: Train batch 2199: loss: 1.51 grad norm: 18.00 time: 0.136
+2026-12-18 17:06:19,602: Train batch 2249: loss: 1.12 grad norm: 13.73 time: 0.135
+2026-12-18 17:06:38,412: Train batch 2299: loss: 1.13 grad norm: 14.74 time: 0.138
+2026-12-18 17:06:57,276: Train batch 2349: loss: 1.34 grad norm: 20.27 time: 0.130
+2026-12-18 17:07:16,095: Train batch 2399: loss: 1.96 grad norm: 24.16 time: 0.167
+2026-12-18 17:07:34,190: Train batch 2449: loss: 0.81 grad norm: 18.80 time: 0.153
+2026-12-18 17:07:52,392: Train batch 2499: loss: 0.76 grad norm: 14.03 time: 0.139
+2026-12-18 17:07:52,393: Running test after training batch: 2499
+2026-12-18 17:07:53,027: Val batch 2499: PER (avg): 0.9950 CTC Loss (avg): 154.3998 time: 0.631
+2026-12-18 17:07:53,028: t12.2023.11.28_imagined_50words_eval val PER: 0.9950
+2026-12-18 17:08:11,244: Train batch 2549: loss: 0.78 grad norm: 11.96 time: 0.148
+2026-12-18 17:08:30,137: Train batch 2599: loss: 0.63 grad norm: 9.70 time: 0.155
+2026-12-18 17:08:48,492: Train batch 2649: loss: 1.03 grad norm: 15.23 time: 0.127
+2026-12-18 17:09:07,299: Train batch 2699: loss: 0.41 grad norm: 9.23 time: 0.160
+2026-12-18 17:09:26,460: Train batch 2749: loss: 0.49 grad norm: 8.89 time: 0.138
+2026-12-18 17:09:45,120: Train batch 2799: loss: 0.70 grad norm: 13.99 time: 0.152
+2026-12-18 17:10:04,765: Train batch 2849: loss: 0.66 grad norm: 13.09 time: 0.134
+2026-12-18 17:10:24,175: Train batch 2899: loss: 0.68 grad norm: 16.50 time: 0.141
+2026-12-18 17:10:44,401: Train batch 2949: loss: 0.42 grad norm: 14.53 time: 0.117
+2026-12-18 17:11:02,180: Train batch 2999: loss: 0.75 grad norm: 16.47 time: 0.124
+2026-12-18 17:11:02,181: Running test after training batch: 2999
+2026-12-18 17:11:02,778: Val batch 2999: PER (avg): 1.0452 CTC Loss (avg): 187.0856 time: 0.596
+2026-12-18 17:11:02,778: t12.2023.11.28_imagined_50words_eval val PER: 1.0452
+2026-12-18 17:11:20,639: Train batch 3049: loss: 0.48 grad norm: 9.46 time: 0.132
+2026-12-18 17:11:38,943: Train batch 3099: loss: 0.23 grad norm: 7.08 time: 0.142
+2026-12-18 17:11:57,243: Train batch 3149: loss: 0.33 grad norm: 6.75 time: 0.123
+2026-12-18 17:12:15,229: Train batch 3199: loss: 0.35 grad norm: 11.06 time: 0.140
+2026-12-18 17:12:33,658: Train batch 3249: loss: 0.37 grad norm: 11.15 time: 0.169
+2026-12-18 17:12:52,088: Train batch 3299: loss: 0.22 grad norm: 6.01 time: 0.133
+2026-12-18 17:13:10,239: Train batch 3349: loss: 0.75 grad norm: 18.81 time: 0.123
+2026-12-18 17:13:28,786: Train batch 3399: loss: 0.48 grad norm: 12.40 time: 0.163
+2026-12-18 17:13:47,432: Train batch 3449: loss: 0.20 grad norm: 5.05 time: 0.133
+2026-12-18 17:14:06,754: Train batch 3499: loss: 0.37 grad norm: 9.79 time: 0.190
+2026-12-18 17:14:06,755: Running test after training batch: 3499
+2026-12-18 17:14:07,482: Val batch 3499: PER (avg): 1.0663 CTC Loss (avg): 194.8562 time: 0.724
+2026-12-18 17:14:07,483: t12.2023.11.28_imagined_50words_eval val PER: 1.0663
+2026-12-18 17:14:27,898: Train batch 3549: loss: 0.35 grad norm: 9.17 time: 0.159
+2026-12-18 17:14:54,141: Train batch 3599: loss: 0.52 grad norm: 14.71 time: 0.167
+2026-12-18 17:15:14,268: Train batch 3649: loss: 0.31 grad norm: 16.27 time: 0.139
+2026-12-18 17:15:37,263: Train batch 3699: loss: 0.19 grad norm: 5.66 time: 0.222
+2026-12-18 17:15:57,968: Train batch 3749: loss: 0.35 grad norm: 10.87 time: 0.189
+2026-12-18 17:16:20,405: Train batch 3799: loss: 0.20 grad norm: 6.73 time: 0.159
+2026-12-18 17:16:38,785: Train batch 3849: loss: 0.52 grad norm: 25.60 time: 0.140
+2026-12-18 17:16:57,444: Train batch 3899: loss: 0.37 grad norm: 7.88 time: 0.156
+2026-12-18 17:17:15,558: Train batch 3949: loss: 0.17 grad norm: 5.67 time: 0.157
+2026-12-18 17:17:34,617: Train batch 3999: loss: 0.10 grad norm: 3.96 time: 0.125
+2026-12-18 17:17:34,618: Running test after training batch: 3999
+2026-12-18 17:17:35,228: Val batch 3999: PER (avg): 1.0719 CTC Loss (avg): 195.0489 time: 0.609
+2026-12-18 17:17:35,229: t12.2023.11.28_imagined_50words_eval val PER: 1.0719
+2026-12-18 17:17:55,251: Train batch 4049: loss: 0.09 grad norm: 4.32 time: 0.126
+2026-12-18 17:18:16,900: Train batch 4099: loss: 0.20 grad norm: 8.04 time: 0.121
+2026-12-18 17:18:38,979: Train batch 4149: loss: 0.29 grad norm: 7.86 time: 0.126
+2026-12-18 17:18:59,424: Train batch 4199: loss: 0.07 grad norm: 2.55 time: 0.121
+2026-12-18 17:19:21,410: Train batch 4249: loss: 0.09 grad norm: 5.46 time: 0.157
+2026-12-18 17:19:43,165: Train batch 4299: loss: 0.19 grad norm: 5.53 time: 0.141
+2026-12-18 17:20:03,084: Train batch 4349: loss: 0.09 grad norm: 3.96 time: 0.129
+2026-12-18 17:20:22,465: Train batch 4399: loss: 0.05 grad norm: 2.36 time: 0.130
+2026-12-18 17:20:43,265: Train batch 4449: loss: 0.11 grad norm: 6.32 time: 0.176
+2026-12-18 17:21:01,802: Train batch 4499: loss: 0.05 grad norm: 2.57 time: 0.137
+2026-12-18 17:21:01,803: Running test after training batch: 4499
+2026-12-18 17:21:03,013: Val batch 4499: PER (avg): 1.1425 CTC Loss (avg): 215.2172 time: 1.210
+2026-12-18 17:21:03,017: t12.2023.11.28_imagined_50words_eval val PER: 1.1425
+2026-12-18 17:21:24,362: Train batch 4549: loss: 0.08 grad norm: 4.91 time: 0.214
+2026-12-18 17:21:47,442: Train batch 4599: loss: 0.06 grad norm: 4.31 time: 0.160
+2026-12-18 17:22:08,157: Train batch 4649: loss: 0.13 grad norm: 5.65 time: 0.135
+2026-12-18 17:22:28,175: Train batch 4699: loss: 0.13 grad norm: 6.37 time: 0.129
+2026-12-18 17:22:49,232: Train batch 4749: loss: 0.44 grad norm: 6.50 time: 0.130
+2026-12-18 17:23:10,996: Train batch 4799: loss: 0.06 grad norm: 3.66 time: 0.182
+2026-12-18 17:23:30,599: Train batch 4849: loss: 0.05 grad norm: 1.83 time: 0.173
+2026-12-18 17:23:52,369: Train batch 4899: loss: 0.14 grad norm: 5.50 time: 0.140
+2026-12-18 17:24:16,269: Train batch 4949: loss: 0.04 grad norm: 3.11 time: 0.150
+2026-12-18 17:24:37,712: Train batch 4999: loss: 0.29 grad norm: 10.53 time: 0.173
+2026-12-18 17:24:37,712: Running test after training batch: 4999
+2026-12-18 17:24:38,398: Val batch 4999: PER (avg): 1.1177 CTC Loss (avg): 215.7710 time: 0.685
+2026-12-18 17:24:38,399: t12.2023.11.28_imagined_50words_eval val PER: 1.1177
+2026-12-18 17:24:59,573: Train batch 5049: loss: 0.08 grad norm: 3.72 time: 0.223
+2026-12-18 17:25:21,128: Train batch 5099: loss: 0.07 grad norm: 3.72 time: 0.136
+2026-12-18 17:25:41,711: Train batch 5149: loss: 0.06 grad norm: 3.68 time: 0.198
+2026-12-18 17:26:02,554: Train batch 5199: loss: 0.02 grad norm: 0.85 time: 0.147
+2026-12-18 17:26:21,819: Train batch 5249: loss: 0.03 grad norm: 1.26 time: 0.257
+2026-12-18 17:26:42,637: Train batch 5299: loss: 0.03 grad norm: 2.11 time: 0.126
+2026-12-18 17:27:03,556: Train batch 5349: loss: 0.07 grad norm: 3.84 time: 0.147
+2026-12-18 17:27:21,769: Train batch 5399: loss: 0.07 grad norm: 4.12 time: 0.132
+2026-12-18 17:27:41,037: Train batch 5449: loss: 0.11 grad norm: 3.57 time: 0.158
+2026-12-18 17:28:00,049: Train batch 5499: loss: 0.04 grad norm: 1.62 time: 0.145
+2026-12-18 17:28:00,050: Running test after training batch: 5499
+2026-12-18 17:28:00,698: Val batch 5499: PER (avg): 1.0768 CTC Loss (avg): 219.0534 time: 0.647
+2026-12-18 17:28:00,699: t12.2023.11.28_imagined_50words_eval val PER: 1.0768
+2026-12-18 17:28:19,778: Train batch 5549: loss: 0.03 grad norm: 1.47 time: 0.138
+2026-12-18 17:28:38,352: Train batch 5599: loss: 0.05 grad norm: 4.04 time: 0.123
+2026-12-18 17:28:56,633: Train batch 5649: loss: 0.05 grad norm: 1.86 time: 0.152
+2026-12-18 17:29:14,990: Train batch 5699: loss: 0.02 grad norm: 0.48 time: 0.169
+2026-12-18 17:29:33,096: Train batch 5749: loss: 0.03 grad norm: 1.24 time: 0.143
+2026-12-18 17:29:56,566: Train batch 5799: loss: 0.04 grad norm: 3.10 time: 0.164
+2026-12-18 17:30:15,865: Train batch 5849: loss: 0.02 grad norm: 0.54 time: 0.164
+2026-12-18 17:30:34,114: Train batch 5899: loss: 0.03 grad norm: 1.16 time: 0.137
+2026-12-18 17:30:52,784: Train batch 5949: loss: 0.22 grad norm: 9.03 time: 0.157
+2026-12-18 17:31:11,434: Train batch 5999: loss: 0.16 grad norm: 5.38 time: 0.129
+2026-12-18 17:31:11,435: Running test after training batch: 5999
+2026-12-18 17:31:12,208: Val batch 5999: PER (avg): 1.1146 CTC Loss (avg): 222.4339 time: 0.773
+2026-12-18 17:31:12,209: t12.2023.11.28_imagined_50words_eval val PER: 1.1146
+2026-12-18 17:31:30,480: Train batch 6049: loss: 0.06 grad norm: 2.58 time: 0.131
+2026-12-18 17:31:48,670: Train batch 6099: loss: 0.15 grad norm: 6.68 time: 0.153
+2026-12-18 17:32:07,765: Train batch 6149: loss: 0.02 grad norm: 0.52 time: 0.161
+2026-12-18 17:32:26,284: Train batch 6199: loss: 0.02 grad norm: 1.08 time: 0.130
+2026-12-18 17:32:44,525: Train batch 6249: loss: 0.10 grad norm: 3.74 time: 0.127
+2026-12-18 17:33:03,351: Train batch 6299: loss: 0.02 grad norm: 0.74 time: 0.157
+2026-12-18 17:33:21,674: Train batch 6349: loss: 0.07 grad norm: 6.53 time: 0.163
+2026-12-18 17:33:45,156: Train batch 6399: loss: 0.05 grad norm: 5.44 time: 0.123
+2026-12-18 17:34:10,279: Train batch 6449: loss: 0.13 grad norm: 8.47 time: 0.141
+2026-12-18 17:34:28,631: Train batch 6499: loss: 0.04 grad norm: 1.60 time: 0.143
+2026-12-18 17:34:28,635: Running test after training batch: 6499
+2026-12-18 17:34:29,352: Val batch 6499: PER (avg): 1.0998 CTC Loss (avg): 218.4725 time: 0.715
+2026-12-18 17:34:29,354: t12.2023.11.28_imagined_50words_eval val PER: 1.0998
+2026-12-18 17:35:01,312: Train batch 6549: loss: 0.07 grad norm: 5.61 time: 0.132
+2026-12-18 17:35:19,501: Train batch 6599: loss: 0.03 grad norm: 1.01 time: 0.138
+2026-12-18 17:35:37,909: Train batch 6649: loss: 0.02 grad norm: 0.76 time: 0.149
+2026-12-18 17:35:56,568: Train batch 6699: loss: 0.01 grad norm: 0.37 time: 0.153
+2026-12-18 17:36:16,543: Train batch 6749: loss: 0.02 grad norm: 1.00 time: 0.132
+2026-12-18 17:36:40,529: Train batch 6799: loss: 0.01 grad norm: 0.46 time: 0.173
+2026-12-18 17:36:59,462: Train batch 6849: loss: 0.02 grad norm: 1.62 time: 0.129
+2026-12-18 17:37:17,784: Train batch 6899: loss: 0.02 grad norm: 1.63 time: 0.173
+2026-12-18 17:37:36,764: Train batch 6949: loss: 0.02 grad norm: 0.91 time: 0.168
+2026-12-18 17:37:55,618: Train batch 6999: loss: 0.02 grad norm: 1.22 time: 0.134
+2026-12-18 17:37:55,619: Running test after training batch: 6999
+2026-12-18 17:37:56,347: Val batch 6999: PER (avg): 1.0967 CTC Loss (avg): 218.7971 time: 0.725
+2026-12-18 17:37:56,348: t12.2023.11.28_imagined_50words_eval val PER: 1.0967
+2026-12-18 17:38:16,873: Train batch 7049: loss: 0.05 grad norm: 4.44 time: 0.132
+2026-12-18 17:38:35,611: Train batch 7099: loss: 0.04 grad norm: 2.62 time: 0.136
+2026-12-18 17:38:53,993: Train batch 7149: loss: 0.04 grad norm: 2.39 time: 0.139
+2026-12-18 17:39:13,688: Train batch 7199: loss: 0.02 grad norm: 0.67 time: 0.150
+2026-12-18 17:39:33,517: Train batch 7249: loss: 0.01 grad norm: 0.19 time: 0.164
+2026-12-18 17:39:55,024: Train batch 7299: loss: 0.02 grad norm: 0.64 time: 0.210
+2026-12-18 17:40:15,274: Train batch 7349: loss: 0.02 grad norm: 0.90 time: 0.116
+2026-12-18 17:40:34,886: Train batch 7399: loss: 0.03 grad norm: 1.68 time: 0.152
+2026-12-18 17:40:53,986: Train batch 7449: loss: 0.01 grad norm: 0.36 time: 0.134
+2026-12-18 17:41:12,767: Train batch 7499: loss: 0.01 grad norm: 0.47 time: 0.136
+2026-12-18 17:41:12,770: Running test after training batch: 7499
+2026-12-18 17:41:13,360: Val batch 7499: PER (avg): 1.1202 CTC Loss (avg): 225.3728 time: 0.589
+2026-12-18 17:41:13,363: t12.2023.11.28_imagined_50words_eval val PER: 1.1202
+2026-12-18 17:41:35,734: Train batch 7549: loss: 0.01 grad norm: 0.49 time: 0.152
+2026-12-18 17:41:55,835: Train batch 7599: loss: 0.03 grad norm: 1.62 time: 0.125
+2026-12-18 17:42:16,160: Train batch 7649: loss: 0.01 grad norm: 0.50 time: 0.130
+2026-12-18 17:42:35,807: Train batch 7699: loss: 0.02 grad norm: 2.40 time: 0.168
+2026-12-18 17:42:55,162: Train batch 7749: loss: 0.03 grad norm: 1.90 time: 0.130
+2026-12-18 17:43:14,798: Train batch 7799: loss: 0.01 grad norm: 0.51 time: 0.142
+2026-12-18 17:43:35,189: Train batch 7849: loss: 0.05 grad norm: 5.45 time: 0.157
+2026-12-18 17:43:55,330: Train batch 7899: loss: 0.02 grad norm: 0.62 time: 0.154
+2026-12-18 17:44:15,140: Train batch 7949: loss: 0.02 grad norm: 1.23 time: 0.166
+2026-12-18 17:44:34,781: Train batch 7999: loss: 0.01 grad norm: 0.71 time: 0.147
+2026-12-18 17:44:34,783: Running test after training batch: 7999
+2026-12-18 17:44:35,447: Val batch 7999: PER (avg): 1.1375 CTC Loss (avg): 229.8646 time: 0.663
+2026-12-18 17:44:35,448: t12.2023.11.28_imagined_50words_eval val PER: 1.1375
+2026-12-18 17:44:55,144: Train batch 8049: loss: 0.02 grad norm: 0.77 time: 0.157
+2026-12-18 17:45:14,572: Train batch 8099: loss: 0.11 grad norm: 6.50 time: 0.164
+2026-12-18 17:45:34,985: Train batch 8149: loss: 0.04 grad norm: 3.01 time: 0.141
+2026-12-18 17:45:56,306: Train batch 8199: loss: 0.03 grad norm: 2.12 time: 0.162
+2026-12-18 17:46:16,714: Train batch 8249: loss: 0.01 grad norm: 0.11 time: 0.126
+2026-12-18 17:46:36,287: Train batch 8299: loss: 0.01 grad norm: 0.44 time: 0.131
+2026-12-18 17:46:56,295: Train batch 8349: loss: 0.01 grad norm: 0.41 time: 0.183
+2026-12-18 17:47:17,168: Train batch 8399: loss: 0.01 grad norm: 0.86 time: 0.134
+2026-12-18 17:47:35,887: Train batch 8449: loss: 0.01 grad norm: 0.29 time: 0.164
+2026-12-18 17:47:55,409: Train batch 8499: loss: 0.01 grad norm: 0.31 time: 0.131
+2026-12-18 17:47:55,410: Running test after training batch: 8499
+2026-12-18 17:47:56,020: Val batch 8499: PER (avg): 1.1183 CTC Loss (avg): 225.4919 time: 0.610
+2026-12-18 17:47:56,021: t12.2023.11.28_imagined_50words_eval val PER: 1.1183
+2026-12-18 17:48:15,322: Train batch 8549: loss: 0.01 grad norm: 0.32 time: 0.151
+2026-12-18 17:48:36,776: Train batch 8599: loss: 0.02 grad norm: 0.70 time: 0.136
+2026-12-18 17:48:58,820: Train batch 8649: loss: 0.01 grad norm: 0.19 time: 0.119
+2026-12-18 17:49:19,543: Train batch 8699: loss: 0.14 grad norm: 6.31 time: 0.134
+2026-12-18 17:49:43,427: Train batch 8749: loss: 0.06 grad norm: 4.65 time: 0.200
+2026-12-18 17:50:05,733: Train batch 8799: loss: 0.02 grad norm: 1.14 time: 0.170
+2026-12-18 17:50:26,458: Train batch 8849: loss: 0.02 grad norm: 1.02 time: 0.171
+2026-12-18 17:50:45,663: Train batch 8899: loss: 0.01 grad norm: 0.16 time: 0.120
+2026-12-18 17:51:05,793: Train batch 8949: loss: 0.01 grad norm: 0.67 time: 0.120
+2026-12-18 17:51:25,234: Train batch 8999: loss: 0.03 grad norm: 2.93 time: 0.125
+2026-12-18 17:51:25,235: Running test after training batch: 8999
+2026-12-18 17:51:25,984: Val batch 8999: PER (avg): 1.1245 CTC Loss (avg): 226.0247 time: 0.748
+2026-12-18 17:51:25,987: t12.2023.11.28_imagined_50words_eval val PER: 1.1245
+2026-12-18 17:51:48,456: Train batch 9049: loss: 0.01 grad norm: 0.76 time: 0.148
+2026-12-18 17:52:08,326: Train batch 9099: loss: 0.02 grad norm: 0.54 time: 0.135
+2026-12-18 17:52:28,226: Train batch 9149: loss: 0.01 grad norm: 0.28 time: 0.130
+2026-12-18 17:52:47,708: Train batch 9199: loss: 0.02 grad norm: 1.70 time: 0.130
+2026-12-18 17:53:07,740: Train batch 9249: loss: 0.04 grad norm: 2.55 time: 0.168
+2026-12-18 17:53:27,119: Train batch 9299: loss: 0.01 grad norm: 0.35 time: 0.141
+2026-12-18 17:53:46,645: Train batch 9349: loss: 0.02 grad norm: 1.22 time: 0.122
+2026-12-18 17:54:06,515: Train batch 9399: loss: 0.02 grad norm: 1.38 time: 0.126
+2026-12-18 17:54:25,904: Train batch 9449: loss: 0.01 grad norm: 0.37 time: 0.116
+2026-12-18 17:54:45,529: Train batch 9499: loss: 0.03 grad norm: 1.86 time: 0.131
+2026-12-18 17:54:45,530: Running test after training batch: 9499
+2026-12-18 17:54:46,401: Val batch 9499: PER (avg): 1.1276 CTC Loss (avg): 226.1159 time: 0.870
+2026-12-18 17:54:46,402: t12.2023.11.28_imagined_50words_eval val PER: 1.1276
+2026-12-18 17:55:06,848: Train batch 9549: loss: 0.07 grad norm: 4.24 time: 0.120
+2026-12-18 17:55:25,967: Train batch 9599: loss: 0.02 grad norm: 1.96 time: 0.165
+2026-12-18 17:55:45,904: Train batch 9649: loss: 0.02 grad norm: 1.04 time: 0.157
+2026-12-18 17:56:06,397: Train batch 9699: loss: 0.06 grad norm: 9.71 time: 0.176
+2026-12-18 17:56:27,425: Train batch 9749: loss: 0.02 grad norm: 0.66 time: 0.227
+2026-12-18 17:56:54,261: Train batch 9799: loss: 0.03 grad norm: 1.92 time: 0.202
+2026-12-18 17:57:16,215: Train batch 9849: loss: 0.01 grad norm: 0.65 time: 0.127
+2026-12-18 17:57:38,756: Train batch 9899: loss: 0.01 grad norm: 0.73 time: 0.155
+2026-12-18 17:58:04,026: Train batch 9949: loss: 0.01 grad norm: 0.38 time: 0.220
+2026-12-18 17:58:25,966: Train batch 9999: loss: 0.02 grad norm: 1.14 time: 0.125
+2026-12-18 17:58:25,967: Running test after training batch: 9999
+2026-12-18 17:58:26,715: Val batch 9999: PER (avg): 1.1264 CTC Loss (avg): 227.3589 time: 0.747
+2026-12-18 17:58:26,721: t12.2023.11.28_imagined_50words_eval val PER: 1.1264
+2026-12-18 17:58:26,734: Best avg val PER achieved: 0.67968
+2026-12-18 17:58:26,735: Total training time: 67.49 minutes
+	Command being timed: "python studies/20250821_kunz/code/train.py t12 mixed 10000 studies/20250821_kunz/results/20261218_wsl2_t12_mixed 500"
+	User time (seconds): 2911.25
+	System time (seconds): 504.83
+	Percent of CPU this job got: 84%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:07:36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2210176
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2623
+	Minor (reclaiming a frame) page faults: 194240479
+	Voluntary context switches: 13161197
+	Involuntary context switches: 27327
+	Swaps: 0
+	File system inputs: 643368481
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       559Mi       6.6Gi       4.0Mi       2.5Gi       9.0Gi
+Swap:          4.0Gi          0B       4.0Gi
+Fri Dec 18 17:58:28 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.03              KMD Version: 621.14        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   62C    P4             11W /   73W |     733MiB /   8188MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+==================================================================
+=== [2026-12-18T17:58:28-08:00] Kunz 2025 Step 4: Training t15 mixed (10,000 batches) ===
+==================================================================
+[t15/mixed] train sessions: ['t15.2024.03.03_attempted_50words', 't15.2024.03.03_imagined_50words', 't15.2024.12.15_imagined_125kwords', 't15.2025.01.05_imagined_125kwords']
+[t15/mixed] model sessions: ['t15.2024.03.03_attempted_50words', 't15.2024.03.03_imagined_50words', 't15.2024.03.03_imagined_50words_eval', 't15.2024.12.15_imagined_125kwords', 't15.2024.12.15_imagined_125kwords_eval', 't15.2025.01.05_imagined_125kwords', 't15.2025.01.05_imagined_125kwords_eval']
+days_per_batch=4 | batches=10000 | val every 500
+2026-12-18 17:58:32,218: Using device: cuda:0
+2026-12-18 17:58:32,646: Using torch.compile
+2026-12-18 17:58:32,660: Initialized RNN decoding model
+2026-12-18 17:58:32,664: GRUDecoder(
+  (day_layer_activation): Softsign()
+  (day_weights): ParameterList(
+      (0): Parameter containing: [torch.float32 of size 512x512]
+      (1): Parameter containing: [torch.float32 of size 512x512]
+      (2): Parameter containing: [torch.float32 of size 512x512]
+      (3): Parameter containing: [torch.float32 of size 512x512]
+      (4): Parameter containing: [torch.float32 of size 512x512]
+      (5): Parameter containing: [torch.float32 of size 512x512]
+      (6): Parameter containing: [torch.float32 of size 512x512]
+  )
+  (day_biases): ParameterList(
+      (0): Parameter containing: [torch.float32 of size 1x512]
+      (1): Parameter containing: [torch.float32 of size 1x512]
+      (2): Parameter containing: [torch.float32 of size 1x512]
+      (3): Parameter containing: [torch.float32 of size 1x512]
+      (4): Parameter containing: [torch.float32 of size 1x512]
+      (5): Parameter containing: [torch.float32 of size 1x512]
+      (6): Parameter containing: [torch.float32 of size 1x512]
+  )
+  (day_layer_dropout): Dropout(p=0.2, inplace=False)
+  (gru): GRU(7168, 768, num_layers=5, batch_first=True, dropout=0.4)
+  (out): Linear(in_features=768, out_features=41, bias=True)
+)
+2026-12-18 17:58:32,666: Model has 34,334,249 parameters
+2026-12-18 17:58:32,667: Model has 1,838,592 day-specific parameters | 5.35% of total parameters
+2026-12-18 17:58:33,734: Successfully initialized datasets
+2026-12-18 18:15:58,533: Train batch 49: loss: 456.39 grad norm: 605.40 time: 20.838
+2026-12-18 18:33:32,806: Train batch 99: loss: 88.49 grad norm: 141.40 time: 20.903
+2026-12-18 18:51:00,595: Train batch 149: loss: 74.04 grad norm: 53.73 time: 20.982
+2026-12-18 19:09:33,636: Train batch 199: loss: 74.18 grad norm: 38.52 time: 21.400
+2026-12-18 19:27:28,146: Train batch 249: loss: 72.95 grad norm: 39.71 time: 22.900
+2026-12-18 19:45:29,167: Train batch 299: loss: 73.65 grad norm: 16.40 time: 19.227
+2026-12-18 20:04:03,100: Train batch 349: loss: 67.33 grad norm: 20.88 time: 21.341
+2026-12-18 20:19:59,405: Train batch 399: loss: 70.66 grad norm: 37.01 time: 18.338
+2026-12-18 20:36:16,193: Train batch 449: loss: 66.39 grad norm: 29.76 time: 20.574
+2026-12-18 20:51:27,854: Train batch 499: loss: 58.48 grad norm: 24.81 time: 17.423
+2026-12-18 20:51:27,858: Running test after training batch: 499
+2026-12-18 20:51:29,745: Val batch 499: PER (avg): 0.9957 CTC Loss (avg): 70.7322 time: 1.886
+2026-12-18 20:51:29,747: t15.2024.03.03_imagined_50words_eval val PER: 0.9924
+2026-12-18 20:51:29,747: t15.2024.12.15_imagined_125kwords_eval val PER: 0.9951
+2026-12-18 20:51:29,748: t15.2025.01.05_imagined_125kwords_eval val PER: 0.9982
+2026-12-18 20:51:29,749: New best test PER inf --> 0.9957
+2026-12-18 20:51:29,750: Checkpointing model
+2026-12-18 20:51:31,963: Saved model to checkpoint: studies/20250821_kunz/results/20261218_wsl2_t15_mixed/checkpoint/best_checkpoint
+2026-12-18 21:07:31,747: Train batch 549: loss: 54.85 grad norm: 33.83 time: 19.866
+2026-12-18 21:23:56,355: Train batch 599: loss: 60.09 grad norm: 68.90 time: 19.843
+2026-12-18 21:40:29,240: Train batch 649: loss: 52.78 grad norm: 39.70 time: 15.594
+2026-12-18 21:56:30,308: Train batch 699: loss: 44.35 grad norm: 44.40 time: 19.616
+2026-12-18 22:13:09,350: Train batch 749: loss: 40.40 grad norm: 35.81 time: 20.161
+2026-12-18 22:32:15,421: Train batch 799: loss: 43.43 grad norm: 44.90 time: 28.431
+2026-12-18 22:50:17,311: Train batch 849: loss: 34.96 grad norm: 37.99 time: 22.891
+2026-12-18 23:08:33,301: Train batch 899: loss: 35.94 grad norm: 45.50 time: 23.082
+2026-12-18 23:27:15,609: Train batch 949: loss: 32.10 grad norm: 35.28 time: 19.753
+2026-12-18 23:45:12,902: Train batch 999: loss: 29.73 grad norm: 41.78 time: 21.729
+2026-12-18 23:45:12,910: Running test after training batch: 999
+2026-12-18 23:45:14,902: Val batch 999: PER (avg): 0.5980 CTC Loss (avg): 69.3004 time: 1.991
+2026-12-18 23:45:14,925: t15.2024.03.03_imagined_50words_eval val PER: 0.5350
+2026-12-18 23:45:14,927: t15.2024.12.15_imagined_125kwords_eval val PER: 0.5711
+2026-12-18 23:45:14,929: t15.2025.01.05_imagined_125kwords_eval val PER: 0.6511
+2026-12-18 23:45:14,930: New best test PER 0.9957 --> 0.5980
+2026-12-18 23:45:14,932: Checkpointing model
+2026-12-18 23:45:19,469: Saved model to checkpoint: studies/20250821_kunz/results/20261218_wsl2_t15_mixed/checkpoint/best_checkpoint
+2026-12-19 00:03:43,109: Train batch 1049: loss: 23.95 grad norm: 38.91 time: 23.931
+2026-12-19 00:22:47,603: Train batch 1099: loss: 25.78 grad norm: 40.89 time: 21.097
+2026-12-19 00:41:22,517: Train batch 1149: loss: 21.41 grad norm: 41.44 time: 17.278
+2026-12-19 00:58:39,976: Train batch 1199: loss: 19.47 grad norm: 34.87 time: 20.061
+2026-12-19 01:18:12,209: Train batch 1249: loss: 20.44 grad norm: 40.25 time: 24.203

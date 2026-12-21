@@ -1,0 +1,2 @@
+cvPart,tier,CER,CER_lo,CER_hi,WER,WER_lo,WER_hi,nSentences
+HeldOutTrials,Raw,6.4581,5.5340,7.4905,24.8485,21.1059,28.7445,63

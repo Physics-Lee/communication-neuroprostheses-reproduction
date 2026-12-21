@@ -1,0 +1,23 @@
+=== [2026-12-18T07:14:10-08:00] Verifying SHA256 of shared KenLM 5-gram bundle ===
+G5.trie.bin: OK
+lexicon_numbers.txt: OK
+words.txt: OK
+=== [2026-12-18T07:14:40-08:00] Step 6a (Authors' Released KaldiMatrices - HeldOutTrials, 63 sentences) ===
+[willett21] building char trie from studies/20240815_card/data/language_models/kenlm_5gram/words.txt ...
+  trie: 123892 words inserted, 1179 skipped (strip_apos=False)
+[willett21] loading KenLM studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin ...
+  KenLM order=5 loaded in 19.5s
+[willett21] loaded 63 trials
+  a=1.30 b=0.50 [strict] | WER=3.64% (day=4.43±4.03%) | CER=1.20% | greedy_WER=51.14% | oracle_WER=2.28% (mean_cands=29.9) | empty=0 | 1.9s | RSS=2.48GB
+SAVED outputs -> studies/20210512_willett/results/20261218_wsl2_released_kenlm5_trials
+=== [2026-12-18T07:15:21-08:00] Step 6a (Authors' Released KaldiMatrices - HeldOutBlocks, 228 sentences) ===
+[willett21] building char trie from studies/20240815_card/data/language_models/kenlm_5gram/words.txt ...
+  trie: 123892 words inserted, 1179 skipped (strip_apos=False)
+[willett21] loading KenLM studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin ...
+  KenLM order=5 loaded in 23.5s
+[willett21] loaded 228 trials
+  a=1.30 b=0.50 [strict] | WER=2.25% (day=2.29±1.56%) | CER=0.85% | greedy_WER=58.85% | oracle_WER=1.37% (mean_cands=40.9) | empty=0 | 6.5s | RSS=2.48GB
+SAVED outputs -> studies/20210512_willett/results/20261218_wsl2_released_kenlm5_blocks
+=== [2026-12-18T07:16:09-08:00] Step 4 Smoke Test: 500 batches PyTorch CharSeqRNN on HeldOutTrials ===
+加载数据（10 sessions）...
+nInputs=192 nOutputs=32 参数量=3.05M device=cuda

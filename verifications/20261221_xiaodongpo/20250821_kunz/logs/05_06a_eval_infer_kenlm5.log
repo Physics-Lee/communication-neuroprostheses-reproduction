@@ -1,0 +1,81 @@
+=== [2026-12-20T23:39:57-08:00] Kunz 2025 Step 5a: Evaluating Greedy PER across T12, T15, T16 ===
+loaded studies/20250821_kunz/results/20261218_wsl2_t12_mixed/checkpoint/best_checkpoint | ckpt val_PER = 0.6796778440475464
+[23:40:07] t12.2023.11.28_imagined_50words_eval done (100 trials, 3s)
+
+=== Kunz t12 closed-loop imagined greedy PER: 1064/1614 = 65.92% over 100 trials ===
+
+per session:
+session
+t12.2023.11.28_imagined_50words_eval    65.92%
+
+per vocab:
+vocab
+50words    65.92%
+
+saved: studies/20250821_kunz/results/20261218_wsl2_t12_mixed/val_greedy_per_trial.csv
+loaded studies/20250821_kunz/results/20261218_wsl2_t15_mixed/checkpoint/best_checkpoint | ckpt val_PER = 0.6533676981925964
+[23:40:16] t15.2024.03.03_imagined_50words_eval done (50 trials, 2s)
+[23:40:17] t15.2024.12.15_imagined_125kwords_eval done (65 trials, 2s)
+[23:40:19] t15.2025.01.05_imagined_125kwords_eval done (105 trials, 4s)
+
+=== Kunz t15 closed-loop imagined greedy PER: 1526/2331 = 65.47% over 105 trials ===
+
+per session:
+session
+t15.2024.03.03_imagined_50words_eval      55.67%
+t15.2024.12.15_imagined_125kwords_eval    63.48%
+t15.2025.01.05_imagined_125kwords_eval    72.93%
+
+per vocab:
+vocab
+125kwords    70.44%
+50words      55.67%
+
+saved: studies/20250821_kunz/results/20261218_wsl2_t15_mixed/val_greedy_per_trial.csv
+loaded studies/20250821_kunz/results/20261218_wsl2_t16_mixed/checkpoint/best_checkpoint | ckpt val_PER = 0.6090269684791565
+[23:40:28] t16.2024.04.29_imagined_50words_eval done (50 trials, 1s)
+[23:40:29] t16.2024.12.18_imagined_125kwords_eval done (85 trials, 3s)
+
+=== Kunz t16 closed-loop imagined greedy PER: 1039/1706 = 60.90% over 85 trials ===
+
+per session:
+session
+t16.2024.04.29_imagined_50words_eval      52.74%
+t16.2024.12.18_imagined_125kwords_eval    67.86%
+
+per vocab:
+vocab
+125kwords    67.86%
+50words      52.74%
+
+saved: studies/20250821_kunz/results/20261218_wsl2_t16_mixed/val_greedy_per_trial.csv
+=== [2026-12-20T23:40:29-08:00] Kunz 2025 Step 5b: Exporting per-trial CTC log-probs (kunz_logits.hdf5) ===
+studies/20250821_kunz/results/20261218_wsl2_t12_mixed: 1 eval sessions
+[23:40:37] t12.2023.11.28_imagined_50words_eval done (100 trials, 3s)
+saved studies/20250821_kunz/results/20261218_wsl2_t12_mixed/kunz_logits.hdf5 (100 trials)
+studies/20250821_kunz/results/20261218_wsl2_t15_mixed: 3 eval sessions
+[23:40:46] t15.2024.03.03_imagined_50words_eval done (50 trials, 2s)
+[23:40:47] t15.2024.12.15_imagined_125kwords_eval done (65 trials, 3s)
+[23:40:50] t15.2025.01.05_imagined_125kwords_eval done (105 trials, 6s)
+saved studies/20250821_kunz/results/20261218_wsl2_t15_mixed/kunz_logits.hdf5 (105 trials)
+studies/20250821_kunz/results/20261218_wsl2_t16_mixed: 2 eval sessions
+[23:40:57] t16.2024.04.29_imagined_50words_eval done (50 trials, 2s)
+[23:40:58] t16.2024.12.18_imagined_125kwords_eval done (85 trials, 3s)
+saved studies/20250821_kunz/results/20261218_wsl2_t16_mixed/kunz_logits.hdf5 (85 trials)
+=== [2026-12-20T23:40:59-08:00] Kunz 2025 Step 6a: First-pass 1.75 GB 5-gram KenLM Beam Search ===
+[pack] 100 trials packed in 0.41s
+  [ctc_phoneme_kenlm] LM order=5 load=12.9127s trie=0.327052s nodes=236112 words=125074 prons=125074 unigram(THE)=-2.97773 trials=100 threads=16
+  [ctc_phoneme_kenlm] decoded 100 trials in 1.48849s wall (223.973 ms/trial CPU, 2.08269 ms/frame CPU, 100 avg cands, 0 empty)
+  Maximum resident set size (kbytes): 1799812
+[RESULT] WER=83.29% (day=83.29+/-0.00%) | Oracle=51.35% | Exact=4.0% | Cands=100.0 | Empty=6 | Wall=14.9s | CPU=224.0ms/tr | RSS=1.716 GB
+[pack] 105 trials packed in 0.33s
+  [ctc_phoneme_kenlm] LM order=5 load=14.5273s trie=0.290676s nodes=236112 words=125074 prons=125074 unigram(THE)=-2.97773 trials=105 threads=16
+  [ctc_phoneme_kenlm] decoded 105 trials in 3.10757s wall (392.701 ms/trial CPU, 1.76099 ms/frame CPU, 100 avg cands, 0 empty)
+  Maximum resident set size (kbytes): 1796040
+[RESULT] WER=85.50% (day=86.53+/-16.83%) | Oracle=63.75% | Exact=5.7% | Cands=100.0 | Empty=23 | Wall=18.1s | CPU=392.7ms/tr | RSS=1.713 GB
+[pack] 85 trials packed in 0.25s
+  [ctc_phoneme_kenlm] LM order=5 load=13.6318s trie=0.346332s nodes=236112 words=125074 prons=125074 unigram(THE)=-2.97773 trials=85 threads=16
+  [ctc_phoneme_kenlm] decoded 85 trials in 1.46645s wall (250.157 ms/trial CPU, 2.03536 ms/frame CPU, 100 avg cands, 0 empty)
+  Maximum resident set size (kbytes): 1794732
+[RESULT] WER=74.19% (day=72.80+/-31.86%) | Oracle=57.82% | Exact=10.6% | Cands=100.0 | Empty=9 | Wall=15.7s | CPU=250.2ms/tr | RSS=1.712 GB
+=== KUNZ_STEP5_STEP6A_DONE ===
