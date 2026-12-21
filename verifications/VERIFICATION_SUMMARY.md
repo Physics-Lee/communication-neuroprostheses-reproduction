@@ -2,30 +2,30 @@
 
 The four submission directories now cover **all eight studies**. The three original independent verifiers used 24 GB GPUs. The laptop results add a 6 GB run by the repository author and a 4 GB run by treeirdxx1. The original OPT-6.7B agreement statistics apply only to the [24 GB comparisons](#original-opt-67b-comparisons).
 
-## Table 2 evaluation dates
+## Matched evaluation dates (manuscript Table 3)
 
-![Daily WER by study and participant on the online evaluation dates, with three verification configurations alongside Table 2.](table2_wer.png)
+![Daily WER by study and participant on the online evaluation dates, with three verification configurations alongside the manuscript reference.](table2_wer.png)
 
 The [matched-date protocol](../docs/20261126_fig2_reconciliation/README.md) sums word edits and reference words within each date, then gives each date equal weight. Entries show **mean daily WER (%) ± sample SD** across dates. A single day has no SD. Trials count offline sentences on those dates. The online sentence sets can differ. A dash indicates an unavailable result.
 
-| Study | ID | Days | Trials | Table 2 reproduced | 24 GB OPT-6.7B | 6 GB SmolLM2-1.7B | 4 GB GPT-2 medium |
+| Study | ID | Days | Trials | Manuscript 16 GB OPT-6.7B | 24 GB OPT-6.7B | 6 GB SmolLM2-1.7B | 4 GB GPT-2 medium |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Willett 2021 | T5 | 5 | 33 | 6.57 ± 3.55 | — | 2.45 ± 1.73 | — |
-| Willett 2023 | T12 | 5 | 200 | 19.46 ± 3.82 | 17.97 ± 3.21 | 18.92 ± 4.19 | — |
-| Fan 2023 | T5 | 10 | 60 | — | — | 8.23 ± 6.33 | 8.73 ± 6.19 |
-| Card 2024 | T15 | 14 | 514 | 6.45 ± 6.20 | 7.42 ± 7.12 | 7.99 ± 6.38 | — |
-| Wairagkar 2025 | T15 | — | — | — | — | — | — |
-| Kunz 2025 | T12 | 1 | 100 | 94.35 | — | 91.40 | — |
-| Kunz 2025 | T15 | 2 | 55 | 91.65 ± 1.71 | — | 97.10 ± 2.66 | — |
-| Kunz 2025 | T16 | 1 | 35 | 105.61 | — | 98.13 | — |
-| Jude 2026a | T17 | 6 | 104 | 11.28 ± 6.67 | 11.21 ± 8.24 | 12.22 ± 7.71 | 11.76 ± 10.96 |
-| Jude 2026a | T18 | 7 | 140 | 7.61 ± 2.69 | 2.85 ± 2.01 | 3.43 ± 1.67 | 4.33 ± 2.04 |
-| Jude 2026b | T17 | 4 | 131 | 46.08 ± 22.30 | 46.15 ± 22.98 | 48.23 ± 24.21 | — |
+| Willett 2021 | T5 | 5 | 33 | 1.88 ± 1.99 | — | 2.45 ± 1.73 | — |
+| Willett 2023 | T12 | 5 | 200 | 19.26 ± 4.43 | 17.97 ± 3.21 | 18.92 ± 4.19 | — |
+| Fan 2023 | T5 | 10 | 60 | 6.45 ± 4.04 | — | 8.23 ± 6.33 | 8.73 ± 6.19 |
+| Card 2024 | T15 | 14 | 514 | 7.24 ± 6.45 | 7.33 ± 6.92 | 7.99 ± 6.38 | — |
+| Wairagkar 2025 | T15 | n/a | n/a | n/a | n/a | n/a | n/a |
+| Kunz 2025 | T12 | 1 | 100 | 81.57 | — | 91.40 | — |
+| Kunz 2025 | T15 | 2 | 55 | 91.96 ± 2.71 | — | 97.10 ± 2.66 | — |
+| Kunz 2025 | T16 | 1 | 35 | 95.79 | — | 98.13 | — |
+| Jude 2026a | T17 | 6 | 104 | 11.40 ± 7.49 | 11.21 ± 8.24 | 12.22 ± 7.71 | 11.76 ± 10.96 |
+| Jude 2026a | T18 | 7 | 140 | 3.10 ± 2.25 | 2.85 ± 2.01 | 3.43 ± 1.67 | 4.33 ± 2.04 |
+| Jude 2026b | T17 | 4 | 131 | 44.81 ± 21.56 | 46.15 ± 22.98 | 48.23 ± 24.21 | — |
 
-- **Reference.** The [published daily counts](../figures/results/20261124_repository_migration/figure2f_daily.csv) define the dates and denominators for nine splits. The [renderer](render_table2_wer.py) checks daily trial and word totals before averaging. Run `python -B verifications/render_table2_wer.py` to regenerate the figure and print the rows.
-- **24 GB runs.** treeirdxx1 supplied Willett 2023 and Jude 2026b, changh999 supplied Jude typing, and xiaodongpo supplied Card BiGRU-48k. Other Card OPT results on the same 14 dates were 7.38 ± 6.77% (treeirdxx1 GRU), 7.33 ± 6.92% (xiaodongpo GRU) and 7.61 ± 6.87% (xiaodongpo pretrained GRU).
+- **Reference.** The December 21 manuscript reproduction table (formerly Table 2) uses unified 5-gram KenLM with fixed-weight OPT-6.7B, except for validation-selected weights on Kunz. The [renderer](render_table2_wer.py) reads the [online dates](../figures/results/20261124_repository_migration/figure2cd_daily.csv), recomputes all ten text results from archived trials and checks submitted daily trial and word totals. Run `python -B verifications/render_table2_wer.py` to regenerate the figure and print the rows.
+- **24 GB runs.** treeirdxx1 supplied Willett 2023 and Jude 2026b, changh999 supplied Jude typing, and xiaodongpo supplied Card GRU-120k. Other Card OPT results on the same 14 dates were 7.38 ± 6.77% (treeirdxx1 GRU), 7.42 ± 7.12% (xiaodongpo BiGRU-48k) and 7.61 ± 6.87% (xiaodongpo pretrained GRU).
 - **Scope.** The 6 GB Card run used a pretrained GRU. Kunz T15 and T16 include only the 125k-word sessions. The 4 GB Jude typing run used the test split for checkpoint selection. The columns match evaluation dates but differ in training and decoding.
-- **Fan and Wairagkar.** Fan adds six held-out CORP trials on each of the [ten online dates](../figures/results/20261124_repository_migration/figure2cd_daily.csv). Table 2 has no offline WER for this split. Wairagkar reports acoustic correlations below.
+- **Fan and Wairagkar.** Fan uses six held-out CORP trials per day over ten days. Wairagkar reports a median listener WER of 43.8% for 90 online trials over eight days. Offline text WER is inapplicable (n/a). See the acoustic correlations below.
 
 ## Laptop results pooled over all offline trials
 
