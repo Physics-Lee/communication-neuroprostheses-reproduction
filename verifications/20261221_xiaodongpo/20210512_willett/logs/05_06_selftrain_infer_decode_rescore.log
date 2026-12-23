@@ -1,0 +1,73 @@
+=== [2026-12-18T11:56:58-08:00] Step 5a: PyTorch CharSeqRNN Inference (infer.py) ===
+t5.2019.05.08: 全集 raw CER=5.64% WER=16.01% (val 子集指标用 step5_eval_from_errcounts.py 汇总)
+t5.2019.11.25: 全集 raw CER=8.03% WER=21.61% (val 子集指标用 step5_eval_from_errcounts.py 汇总)
+t5.2019.12.09: 全集 raw CER=5.11% WER=13.04% (val 子集指标用 step5_eval_from_errcounts.py 汇总)
+t5.2019.12.11: 全集 raw CER=3.85% WER=12.22% (val 子集指标用 step5_eval_from_errcounts.py 汇总)
+t5.2019.12.18: 全集 raw CER=3.94% WER=11.57% (val 子集指标用 step5_eval_from_errcounts.py 汇总)
+t5.2019.12.20: 全集 raw CER=4.16% WER=12.84% (val 子集指标用 step5_eval_from_errcounts.py 汇总)
+t5.2020.01.06: 全集 raw CER=6.47% WER=19.80% (val 子集指标用 step5_eval_from_errcounts.py 汇总)
+t5.2020.01.08: 全集 raw CER=5.01% WER=17.88% (val 子集指标用 step5_eval_from_errcounts.py 汇总)
+t5.2020.01.13: 全集 raw CER=31.84% WER=49.71% (val 子集指标用 step5_eval_from_errcounts.py 汇总)
+t5.2020.01.15: 全集 raw CER=41.82% WER=70.94% (val 子集指标用 step5_eval_from_errcounts.py 汇总)
+推理完成 -> studies/20210512_willett/results/20261218_wsl2_heldout_trials/step5_inference
+=== [2026-12-18T11:59:13-08:00] Step 5b: Raw CER/WER Evaluation (evaluate.py + Equal-Day Mean±SD) ===
+partition      tier                         CER% (95%CI)               WER% (95%CI)               official(CER/WER)
+HeldOutTrials  Raw                          6.46 [5.53, 7.49]          24.85 [21.11, 28.74]       2.78/12.88  dCER=+3.68 dWER=+11.97 n=63
+
+saved -> result/eval_from_errcounts_ours.csv
+  t5.2019.05.08: val n=10 raw CER=6.49% (45/693)
+  t5.2019.11.25: val n=7 raw CER=5.76% (23/399)
+  t5.2019.12.09: val n=7 raw CER=4.97% (18/362)
+  t5.2019.12.11: val n=7 raw CER=6.93% (19/274)
+  t5.2019.12.18: val n=7 raw CER=5.96% (27/453)
+  t5.2019.12.20: val n=7 raw CER=4.80% (18/375)
+  t5.2020.01.06: val n=5 raw CER=6.96% (19/273)
+  t5.2020.01.08: val n=7 raw CER=7.75% (30/387)
+  t5.2020.01.13: val n=3 raw CER=12.86% (18/140)
+  t5.2020.01.15: val n=3 raw CER=6.25% (8/128)
+Pooled 10-day raw CER = 6.46% (225/3484)
+Equal-day 10-day raw CER = 6.87 ± 2.29%
+Table-2 5-online-day raw CER = 6.48 ± 1.13%
+=== [2026-12-18T11:59:14-08:00] Step 5c: Convert Inference Outputs to 32-col KaldiMatrices (step6_make_kaldimat.py) ===
+t5.2019.05.08: 生成 102 句，保留 val 10 句
+t5.2019.11.25: 生成 84 句，保留 val 7 句
+t5.2019.12.09: 生成 84 句，保留 val 7 句
+t5.2019.12.11: 生成 84 句，保留 val 7 句
+t5.2019.12.18: 生成 84 句，保留 val 7 句
+t5.2019.12.20: 生成 84 句，保留 val 7 句
+t5.2020.01.06: 生成 84 句，保留 val 5 句
+t5.2020.01.08: 生成 84 句，保留 val 7 句
+t5.2020.01.13: 生成 155 句，保留 val 3 句
+t5.2020.01.15: 生成 155 句，保留 val 3 句
+kaldiMat 完成 -> studies/20210512_willett/results/20261218_wsl2_heldout_trials/step6_kaldimat/HeldOutTrials
+=== [2026-12-18T11:59:58-08:00] Generating manifest.json for Step 6a self-trained kaldimat ===
+Wrote studies/20210512_willett/results/20261218_wsl2_heldout_trials/step6_kaldimat/manifest.json with 63 trials
+=== [2026-12-18T12:00:07-08:00] Step 6a: 1.75 GB 5-gram KenLM Beam Search on Self-Trained RNN ===
+[willett21] building char trie from studies/20240815_card/data/language_models/kenlm_5gram/words.txt ...
+  trie: 123892 words inserted, 1179 skipped (strip_apos=False)
+[willett21] loading KenLM studies/20240815_card/data/language_models/kenlm_5gram/G5.trie.bin ...
+  KenLM order=5 loaded in 9.6s
+[willett21] loaded 63 trials
+  a=1.30 b=0.50 [strict] | WER=7.13% (day=8.51±5.72%) | CER=2.67% | greedy_WER=63.58% | oracle_WER=5.61% (mean_cands=34.6) | empty=0 | 1.8s | RSS=1.76GB
+SAVED outputs -> studies/20210512_willett/results/20261218_wsl2_selftrain_kenlm5_trials
+=== [2026-12-18T12:00:21-08:00] Step 6b: Second-Pass SmolLM2-1.7B BF16 Rescoring (--batch 8) ===
+63 trials
+loading rescoring LM from /mnt/d/models/SmolLM2-1.7B (bfloat16)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:   0%|          | 1/218 [00:01<04:32,  1.26s/it]Loading weights:   1%|▏         | 3/218 [00:01<01:30,  2.38it/s]Loading weights:   2%|▏         | 4/218 [00:01<01:14,  2.88it/s]Loading weights:   2%|▏         | 5/218 [00:01<01:04,  3.32it/s]Loading weights:   4%|▎         | 8/218 [00:02<00:30,  6.82it/s]Loading weights:   5%|▍         | 10/218 [00:02<00:23,  8.80it/s]Loading weights:   6%|▌         | 12/218 [00:02<00:22,  9.01it/s]Loading weights:   6%|▋         | 14/218 [00:02<00:29,  6.82it/s]Loading weights:   8%|▊         | 17/218 [00:02<00:20,  9.90it/s]Loading weights:   9%|▊         | 19/218 [00:03<00:17, 11.34it/s]Loading weights:  10%|▉         | 21/218 [00:03<00:18, 10.76it/s]Loading weights:  11%|█         | 23/218 [00:03<00:24,  7.92it/s]Loading weights:  12%|█▏        | 26/218 [00:03<00:17, 10.94it/s]Loading weights:  13%|█▎        | 28/218 [00:03<00:15, 12.18it/s]Loading weights:  14%|█▍        | 30/218 [00:04<00:17, 11.00it/s]Loading weights:  15%|█▍        | 32/218 [00:04<00:26,  7.11it/s]Loading weights:  16%|█▌        | 35/218 [00:04<00:18,  9.79it/s]Loading weights:  17%|█▋        | 37/218 [00:04<00:16, 11.05it/s]Loading weights:  18%|█▊        | 39/218 [00:05<00:17, 10.09it/s]Loading weights:  19%|█▉        | 41/218 [00:05<00:24,  7.35it/s]Loading weights:  20%|██        | 44/218 [00:05<00:17, 10.13it/s]Loading weights:  21%|██        | 46/218 [00:05<00:14, 11.54it/s]Loading weights:  22%|██▏       | 48/218 [00:06<00:17,  9.95it/s]Loading weights:  23%|██▎       | 50/218 [00:06<00:22,  7.52it/s]Loading weights:  24%|██▍       | 53/218 [00:06<00:17,  9.65it/s]Loading weights:  26%|██▌       | 57/218 [00:06<00:14, 11.32it/s]Loading weights:  27%|██▋       | 59/218 [00:07<00:18,  8.70it/s]Loading weights:  29%|██▉       | 63/218 [00:07<00:13, 11.87it/s]Loading weights:  30%|███       | 66/218 [00:07<00:13, 11.02it/s]Loading weights:  31%|███       | 68/218 [00:08<00:17,  8.34it/s]Loading weights:  33%|███▎      | 71/218 [00:08<00:13, 10.75it/s]Loading weights:  33%|███▎      | 73/218 [00:08<00:12, 11.96it/s]Loading weights:  34%|███▍      | 75/218 [00:08<00:12, 11.10it/s]Loading weights:  35%|███▌      | 77/218 [00:09<00:20,  6.73it/s]Loading weights:  36%|███▌      | 79/218 [00:09<00:18,  7.69it/s]Loading weights:  37%|███▋      | 81/218 [00:09<00:15,  8.73it/s]Loading weights:  39%|███▊      | 84/218 [00:09<00:14,  9.47it/s]Loading weights:  39%|███▉      | 86/218 [00:10<00:19,  6.68it/s]Loading weights:  41%|████      | 89/218 [00:10<00:14,  9.11it/s]Loading weights:  42%|████▏     | 91/218 [00:10<00:12, 10.45it/s]Loading weights:  43%|████▎     | 93/218 [00:10<00:13,  9.43it/s]Loading weights:  44%|████▎     | 95/218 [00:11<00:17,  7.05it/s]Loading weights:  45%|████▍     | 98/218 [00:11<00:12,  9.57it/s]Loading weights:  46%|████▌     | 100/218 [00:11<00:10, 10.83it/s]Loading weights:  47%|████▋     | 102/218 [00:11<00:11, 10.51it/s]Loading weights:  48%|████▊     | 104/218 [00:12<00:14,  7.64it/s]Loading weights:  49%|████▉     | 107/218 [00:12<00:10, 10.52it/s]Loading weights:  50%|█████     | 109/218 [00:12<00:09, 11.80it/s]Loading weights:  51%|█████     | 111/218 [00:12<00:10, 10.23it/s]Loading weights:  52%|█████▏    | 113/218 [00:13<00:16,  6.44it/s]Loading weights:  53%|█████▎    | 115/218 [00:13<00:12,  7.95it/s]Loading weights:  54%|█████▎    | 117/218 [00:13<00:10,  9.50it/s]Loading weights:  55%|█████▌    | 120/218 [00:13<00:09, 10.04it/s]Loading weights:  56%|█████▌    | 122/218 [00:14<00:13,  7.00it/s]Loading weights:  58%|█████▊    | 126/218 [00:14<00:09, 10.06it/s]Loading weights:  59%|█████▉    | 129/218 [00:14<00:08, 10.39it/s]Loading weights:  60%|██████    | 131/218 [00:15<00:11,  7.83it/s]Loading weights:  61%|██████▏   | 134/218 [00:15<00:08, 10.26it/s]Loading weights:  62%|██████▏   | 136/218 [00:15<00:07, 11.17it/s]Loading weights:  63%|██████▎   | 138/218 [00:15<00:07, 10.74it/s]Loading weights:  64%|██████▍   | 140/218 [00:16<00:09,  7.96it/s]Loading weights:  66%|██████▌   | 143/218 [00:16<00:07, 10.67it/s]Loading weights:  67%|██████▋   | 145/218 [00:16<00:06, 11.87it/s]Loading weights:  67%|██████▋   | 147/218 [00:16<00:06, 10.62it/s]Loading weights:  68%|██████▊   | 149/218 [00:17<00:08,  7.77it/s]Loading weights:  70%|██████▉   | 152/218 [00:17<00:06,  9.81it/s]Loading weights:  71%|███████   | 154/218 [00:17<00:05, 11.14it/s]Loading weights:  72%|███████▏  | 156/218 [00:17<00:05, 11.00it/s]Loading weights:  72%|███████▏  | 158/218 [00:17<00:07,  7.71it/s]Loading weights:  74%|███████▍  | 161/218 [00:18<00:05, 10.12it/s]Loading weights:  76%|███████▌  | 165/218 [00:18<00:04, 12.17it/s]Loading weights:  77%|███████▋  | 167/218 [00:18<00:06,  8.44it/s]Loading weights:  78%|███████▊  | 170/218 [00:18<00:04, 10.97it/s]Loading weights:  79%|███████▉  | 172/218 [00:19<00:03, 12.17it/s]Loading weights:  80%|███████▉  | 174/218 [00:19<00:03, 11.47it/s]Loading weights:  81%|████████  | 176/218 [00:19<00:05,  7.91it/s]Loading weights:  82%|████████▏ | 179/218 [00:19<00:03, 10.74it/s]Loading weights:  83%|████████▎ | 181/218 [00:19<00:03, 11.30it/s]Loading weights:  84%|████████▍ | 183/218 [00:20<00:03, 10.61it/s]Loading weights:  85%|████████▍ | 185/218 [00:20<00:04,  7.27it/s]Loading weights:  86%|████████▌ | 188/218 [00:20<00:03,  9.98it/s]Loading weights:  87%|████████▋ | 190/218 [00:20<00:02, 11.35it/s]Loading weights:  88%|████████▊ | 192/218 [00:21<00:02, 10.46it/s]Loading weights:  89%|████████▉ | 194/218 [00:21<00:03,  7.84it/s]Loading weights:  90%|█████████ | 197/218 [00:21<00:01, 10.69it/s]Loading weights:  91%|█████████▏| 199/218 [00:21<00:01, 12.06it/s]Loading weights:  92%|█████████▏| 201/218 [00:22<00:01, 10.94it/s]Loading weights:  93%|█████████▎| 203/218 [00:22<00:01,  7.52it/s]Loading weights:  94%|█████████▍| 206/218 [00:22<00:01,  9.53it/s]Loading weights:  96%|█████████▋| 210/218 [00:22<00:00, 10.84it/s]Loading weights:  97%|█████████▋| 212/218 [00:23<00:00,  8.29it/s]Loading weights:  98%|█████████▊| 214/218 [00:23<00:00,  9.46it/s]Loading weights:  99%|█████████▉| 216/218 [00:23<00:00, 10.65it/s]Loading weights: 100%|██████████| 218/218 [00:23<00:00,  9.20it/s]
+model ready
+scoring 2893 candidates with OPT...
+  scored 2400/2893
+  scored 2893/2893
+alpha=0.5: WER = 43/659 = 6.53% over 63
+saved studies/20210512_willett/results/20261218_wsl2_selftrain_kenlm5_trials/smollm2_fixed_a05.tsv
+=== [2026-12-18T12:01:03-08:00] Computing Full 10-Day & Table-2 5-Online-Day WER Breakdown ===
+WER = 47/659 = 7.13% over 63 sentences
+WER = 667/659 = 101.21% over 63 sentences
+[1st-pass 1.75GB 5-gram KenLM]
+  All 10 days (63 trials): pooled WER = 7.13% (47/659), equal-day = 8.51 ± 5.72%
+  Table-2 5 online days (33 trials): pooled WER = 6.71% (22/328), equal-day = 7.53 ± 5.98%
+[2nd-pass SmolLM2-1.7B BF16]
+  All 10 days (63 trials): pooled WER = 6.53% (43/659), equal-day = 8.13 ± 6.38%
+  Table-2 5 online days (33 trials): pooled WER = 6.10% (20/328), equal-day = 6.74 ± 5.48%
+=== STEP5_STEP6_SELFTRAIN_DONE ===

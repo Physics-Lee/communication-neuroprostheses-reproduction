@@ -1,0 +1,14 @@
+=== [2026-12-18T07:26:04-08:00] Resuming SmolLM2-1.7B download with HF_HUB_DISABLE_XET=1 ===
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files: 100%|██████████| 10/10 [12:45<00:00, 76.51s/it]Fetching 10 files: 100%|██████████| 10/10 [12:45<00:00, 76.51s/it]
+total 3.2G
+-rwxrwxrwx 1 mhk mhk 7.1K Dec 18 07:07 README.md
+-rwxrwxrwx 1 mhk mhk  635 Dec 18 07:07 config.json
+-rwxrwxrwx 1 mhk mhk  111 Dec 18 07:07 generation_config.json
+-rwxrwxrwx 1 mhk mhk 456K Dec 18 07:07 merges.txt
+-rwxrwxrwx 1 mhk mhk 3.2G Dec 18 07:38 model.safetensors
+-rwxrwxrwx 1 mhk mhk  831 Dec 18 07:07 special_tokens_map.json
+-rwxrwxrwx 1 mhk mhk 2.1M Dec 18 07:07 tokenizer.json
+-rwxrwxrwx 1 mhk mhk 3.6K Dec 18 07:07 tokenizer_config.json
+-rwxrwxrwx 1 mhk mhk 782K Dec 18 07:07 vocab.json
+=== SMOLLM2_DOWNLOAD_DONE ===

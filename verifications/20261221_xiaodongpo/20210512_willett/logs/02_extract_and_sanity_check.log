@@ -1,0 +1,31 @@
+=== [2026-12-18T07:05:03-08:00] Willett 2021 Step 2: Extracting dryad_wh70rxwmv__handwritingBCIData.tar.gz ===
+total 280
+drwxrwxrwx 1 mhk mhk   4096 Mar 12  2021 .
+drwxrwxrwx 1 mhk mhk   4096 Dec 18 07:05 ..
+drwxrwxrwx 1 mhk mhk   4096 Jan  7  2021 BigramLM
+drwxrwxrwx 1 mhk mhk   4096 Mar 12  2021 Datasets
+drwxrwxrwx 1 mhk mhk   4096 Jan  8  2021 RNNTrainingSteps
+-rwxrwxrwx 1 mhk mhk 286305 Mar 12  2021 readme.pdf
+=== [2026-12-18T07:13:10-08:00] Running PyTorch CharSeqRNN sanity_check.py ===
+[PASS] 高斯核长度为奇数且对称 len=9, sum=1.000000
+[PASS] CPU 前向形状 (2,1200,32) 且有限 
+[PASS] 损失有限且反向完成（含被选输入层与全部 GRU） total=4.4957 (ce=3.2941, trans=1.2015), 缺梯度=[]
+[PASS] 参数量分解 GRU1=1.08M GRU2=1.58M 输入层=0.371M 读出=0.016M 共=3.05M
+[PASS] 双向前向形状 
+[PASS] 截句形状 1200 
+[PASS] errWeight 首字符前为 0 firstChar=820
+[PASS] 随机游走噪声(official 轴向)可用 
+[PASS] GPU 训练步可跑 110 ms/it -> 100k 批约 3.0 h（不含数据增强采样开销）, loss=3.7456
+
+结果：9/9 通过
+=== [2026-12-18T07:13:20-08:00] Verifying authors' packaged Step 5/6/7 errCounts (evaluate.py) ===
+partition      tier                         CER% (95%CI)               WER% (95%CI)               official(CER/WER)
+HeldOutBlocks  Raw                          5.32 [4.80, 5.86]          23.28 [21.26, 25.44]       5.32/23.28  dCER=+0.00 dWER=+0.00 n=228
+HeldOutBlocks  Bigram LM                    1.69 [1.31, 2.11]          6.10 [4.97, 7.27]          1.69/6.10  dCER=+0.00 dWER=-0.00 n=228
+HeldOutBlocks  Bigram LM + GPT-2 Rescore    0.90 [0.61, 1.24]          3.21 [2.36, 4.10]          0.90/3.21  dCER=+0.00 dWER=-0.00 n=228
+HeldOutTrials  Raw                          2.78 [2.18, 3.39]          12.88 [10.26, 15.54]       2.78/12.88  dCER=+0.00 dWER=-0.00 n=63
+HeldOutTrials  Bigram LM                    0.80 [0.45, 1.24]          3.64 [2.12, 5.39]          0.80/3.64  dCER=+0.00 dWER=-0.00 n=63
+HeldOutTrials  Bigram LM + GPT-2 Rescore    0.34 [0.13, 0.61]          1.97 [0.76, 3.39]          0.34/1.97  dCER=+0.00 dWER=-0.00 n=63
+
+saved -> result/eval_from_errcounts.csv
+=== EXTRACT_AND_SANITY_DONE ===

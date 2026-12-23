@@ -1,0 +1,101 @@
+session,vocab,sentence_label,pred_phonemes,edit_distance,true_len
+t12.2023.11.28_imagined_50words_eval,50words,I need success.,OW UW  |  N T  |  AH S T IY  | ,8,13
+t12.2023.11.28_imagined_50words_eval,50words,Bad music.,AE D  |  F M T  |   | ,7,11
+t12.2023.11.28_imagined_50words_eval,50words,Hope you are comfortable.,OW P  |  AA UW  |  HH R  |  AH M ER AH L  | ,8,21
+t12.2023.11.28_imagined_50words_eval,50words,You are good.,R  |  AA R  |  AA OW  | ,5,10
+t12.2023.11.28_imagined_50words_eval,50words,Do you feel that?,UW  |  Y UW  |  F IY S  |  N T  | ,4,14
+t12.2023.11.28_imagined_50words_eval,50words,It is very bad., |  AE T  |  F IY L IY  |  AE M T  | ,10,15
+t12.2023.11.28_imagined_50words_eval,50words,Tell my nurse I feel comfortable.,L AY  |  M R L IY  |  N HH AE V ER  |  IH  |  AW  |  AE M  |  K AH M F AH L  | ,19,28
+t12.2023.11.28_imagined_50words_eval,50words,Is my music very bad?,IH Z  |  AE M R  |  HH IY  |  OW D  | ,13,22
+t12.2023.11.28_imagined_50words_eval,50words,Clean up.,L  |  N T  |  HH OW P  | ,5,8
+t12.2023.11.28_imagined_50words_eval,50words,Hope you like it.,HH OW P  |  AE  |  IY Y UW  |  ER  |  AH L K  |  IH T  | ,7,14
+t12.2023.11.28_imagined_50words_eval,50words,Tell my family goodbye., |  AY  |  M R  |  F AE L  |  AH T D  | ,11,20
+t12.2023.11.28_imagined_50words_eval,50words,Please do it., |  AA  |  G AE D  | ,9,11
+t12.2023.11.28_imagined_50words_eval,50words,I am not okay.,Y  |  AA T  |   |  AE N  |  N AA T  |  AA R  | ,9,13
+t12.2023.11.28_imagined_50words_eval,50words,They tell you I am hungry.,EY  |  AY  |  UW  |  UW  |  AE L  |  AY  |  AE AY  |  M  |  M  |   |  AH M R IY  | ,15,22
+t12.2023.11.28_imagined_50words_eval,50words,I need my nurse right here.,AY  |  N IY  |  IY  |  M AY  |  UH D  |  N AA S  |  T AY  |  IY R  | ,9,21
+t12.2023.11.28_imagined_50words_eval,50words,I hope you do that., |  HH OW P  |  HH Y UW  |  DH EY  |  DH EY T  | ,5,16
+t12.2023.11.28_imagined_50words_eval,50words,Need it?,HH AE T  | ,5,7
+t12.2023.11.28_imagined_50words_eval,50words,Tell my nurse hello.,L  |  AY  |  V EH R IY  |  N D  |  F IY S  |  D  |  HH OW L  | ,15,16
+t12.2023.11.28_imagined_50words_eval,50words,I am not hungry.,Y AE AY  |  AE V  |  AE  |  IH T  |  N AA T  |  IH Z  |  AH R IY  | ,12,16
+t12.2023.11.28_imagined_50words_eval,50words,They do have., |  D  |  HH F AE L  | ,5,10
+t12.2023.11.28_imagined_50words_eval,50words,Here that is.,R  |  T  |  DH AE T  |  V,6,11
+t12.2023.11.28_imagined_50words_eval,50words,I like my faith.,AY  |  L AY  |  L AY  |  HH M R  |  DH EY TH IY  | ,7,13
+t12.2023.11.28_imagined_50words_eval,50words,Tell my family I do not feel comfortable.,EH L  |   |  OW S K  |   |  HH F AE M L IY  |  DH EY  |  AA R  |  N AA  |  N AA T  |   |  F IY L  |  D  |  AH M R L  |   | ,25,38
+t12.2023.11.28_imagined_50words_eval,50words,They clean my glasses.,F EY L  |  D Z  |  N L S  |  IY  |  N T  |  G AE Y R Z  | ,14,18
+t12.2023.11.28_imagined_50words_eval,50words,I tell you I do not feel comfortable.,AY  |  AY  |  N OW L  |  D UW  |  AA  |  HH AE  |  N T  |  T  |  IY D  |  L OW  |  AH M AH L IY  |  UW  | ,22,33
+t12.2023.11.28_imagined_50words_eval,50words,"Yes, I feel very thirsty.",T  |  AY  |  AA R  |  AY  |  F IY L  |  F ER T IY  |  N ER S T  | ,11,21
+t12.2023.11.28_imagined_50words_eval,50words,I hope I need my music., |  AY  |   |  AE AA  |  HH OW P  |  D UW  |  N D  |  M Y UW  |  F ER T  | ,15,22
+t12.2023.11.28_imagined_50words_eval,50words,Tell my nurse I am not thirsty.,L  |  F ER T  |   |  N T  |  L P  |  AY  |  AE  |   |  N AA T  |  IH Z  |  IY R IY  | ,16,26
+t12.2023.11.28_imagined_50words_eval,50words,I do not clean it up., |  AY  |  N ER T  |  L T  |  T  |  IH  |  N IY  |  T  |  IH T  |  T  |  G AH P  | ,15,20
+t12.2023.11.28_imagined_50words_eval,50words,Faith is not good., |   |  AE V  |  N T  |  G UH R D  | ,7,15
+t12.2023.11.28_imagined_50words_eval,50words,"No, they do not clean it up.", |   |  DH  |  DH EY  |  N AA  |  AA T  |  L  |  L T  |  T  |  T  |  AH OW P  | ,13,24
+t12.2023.11.28_imagined_50words_eval,50words,I hope they help you.,Y AY UW  |  D UW  |  HH OW P  |  DH  |  DH EY T  |  HH L P  |  R  | ,11,17
+t12.2023.11.28_imagined_50words_eval,50words,My nurse is not hungry.,AY  |  IY L  |  N ER S  |  IH  |  L IY  |  N T  |  N T  |  AH P R T IY  |   | ,15,21
+t12.2023.11.28_imagined_50words_eval,50words,I hope they have faith.,OW T  |  OW  |  DH AE T  |  DH EY  |   |  HH IY V  |  IH  |  DH T  | ,13,17
+t12.2023.11.28_imagined_50words_eval,50words,They hope my family is closer.,EY  |  OW  |  M Y L  |  AY  |  HH F AE ER L IY  |  IY S  |  TH EY S  | ,15,26
+t12.2023.11.28_imagined_50words_eval,50words,They clean it., |  N IY  |   |  IH T  | ,5,11
+t12.2023.11.28_imagined_50words_eval,50words,Do you have it right?,AY  |  IY R  |  AW R  |  HH AE V  |  IH T  |  AE T  |  N IY T  |  T  |   | ,14,17
+t12.2023.11.28_imagined_50words_eval,50words,I hope you are right.,Y AY  |  HH OW P  |  DH AH AY S  |  IY R  |  AA R  |  AA R T  | ,10,16
+t12.2023.11.28_imagined_50words_eval,50words,They need you.,EY  |  F IY L  |  D  |  D UW  | ,5,10
+t12.2023.11.28_imagined_50words_eval,50words,Is it okay?,IH  |  HH AE V  |  T D  |  HH G R IY  | ,10,10
+t12.2023.11.28_imagined_50words_eval,50words,It is up.,AY  |  AE T  |  HH IY V  |  IY  |  HH OW P  | ,10,9
+t12.2023.11.28_imagined_50words_eval,50words,Faith is okay.,EY TH  |  DH AE  |  HH OW R IY  | ,6,11
+t12.2023.11.28_imagined_50words_eval,50words,Do not do that.,Y UW  |   |  N AA T  |  T  |  N AA T  |  T  | ,8,14
+t12.2023.11.28_imagined_50words_eval,50words,Hope you are not hungry.,Y AY  |  HH OW P  |  Y  |  AA R  |  AA  |  N T  |  L IH T  |  HH AH R IY  | ,12,21
+t12.2023.11.28_imagined_50words_eval,50words,I hope they have.,AY  |  HH AE V  |  N OW  |  DH EY  |  F AE M IY  | ,8,13
+t12.2023.11.28_imagined_50words_eval,50words,I have it up., |  AE AY  |  HH V  |   |  AE  |  IH T  |  G IY D  |  OW P  | ,11,12
+t12.2023.11.28_imagined_50words_eval,50words,I feel hope.,AY  |  IY R  |  F IY L  |  N T  |  AA R  | ,8,10
+t12.2023.11.28_imagined_50words_eval,50words,I have it like that.,OW R IY  |  IH T  |  V  |  IH  |  IH AE T  |  IH  |  L AY  |  DH  |  T  | ,13,17
+t12.2023.11.28_imagined_50words_eval,50words,They are not hungry.,EY  |  AY  |  R  |  N ER S  |  L IH T  |  AH M R IY  | ,11,17
+t12.2023.11.28_imagined_50words_eval,50words,What is good?,S  |  AE R  |  D  |  M D AY L  |  D  | ,11,11
+t12.2023.11.28_imagined_50words_eval,50words,Do you feel comfortable?,UW  |  F OW UW  |  F IY L IY  |  IH  |  HH M R IY  |  L  | ,13,21
+t12.2023.11.28_imagined_50words_eval,50words,My nurse is right outside,EH IY  |  N AA T  |  EH L T  |  R T  |   |  IH T  |  D  | ,12,20
+t12.2023.11.28_imagined_50words_eval,50words,I hope it is clean, |  HH OW P  |  DH  |  IH T  |  IH Z  |  IY  |  L IY  | ,6,17
+t12.2023.11.28_imagined_50words_eval,50words,It is okay,T  |  AE T  |  AE T  |  IH IY  |  OW R IY  | ,9,10
+t12.2023.11.28_imagined_50words_eval,50words,I need you,Y AY  |   |  N AE L  |  AA R  | ,6,9
+t12.2023.11.28_imagined_50words_eval,50words,Bring my glasses please,L  |  AY  |  F IY L  |  F ER S  |  L  |  F AE L  | ,16,20
+t12.2023.11.28_imagined_50words_eval,50words,What do you do?,T  |  T  |  N AA T  |  HH Y R  |  N ER D  |  ER T  | ,12,13
+t12.2023.11.28_imagined_50words_eval,50words,Hello how are you?, |  Y UW  |  HH OW R  |  M R  |  UW  | ,8,14
+t12.2023.11.28_imagined_50words_eval,50words,They are coming outside, |  AY  |   |  AA R  |   |  IH  |  HH R  |  HH L T  | ,13,18
+t12.2023.11.28_imagined_50words_eval,50words,I am okay, |  AE M  |  M R L  | ,4,9
+t12.2023.11.28_imagined_50words_eval,50words,It is comfortable,AE  |  AE T  |  AH AE M ER AH IY  |   | ,11,17
+t12.2023.11.28_imagined_50words_eval,50words,It is right here,T  |   |  HH AE V  |  N T D  |  AY  |  IH Z  |  HH R  | ,13,14
+t12.2023.11.28_imagined_50words_eval,50words,My glasses are clean,IY R  |  AE  |  AE R IY  |  W AA R  |  IH IY  |  EY  | ,12,18
+t12.2023.11.28_imagined_50words_eval,50words,Please clean it,S  |  DH AE T  |   |  AE T  | ,9,13
+t12.2023.11.28_imagined_50words_eval,50words,How do you feel?, |  IY UW  |  Y UW  |  AA T  |  IY R T  | ,8,13
+t12.2023.11.28_imagined_50words_eval,50words,They have faith,EY  |  HH AE V  |  HH AE DH DH EY  |   | ,6,11
+t12.2023.11.28_imagined_50words_eval,50words,Faith is good,DH EY  |  DH  |  DH EY  |  AA T  |  IY D UW  |  G UH D  | ,12,11
+t12.2023.11.28_imagined_50words_eval,50words,It is good,IH T  |  IH Z  |  EH V  |  UH D  |  UH D  | ,6,10
+t12.2023.11.28_imagined_50words_eval,50words,My family is here, |  F AE AH L IY  |  F IY D  |  HH F IY R  | ,7,17
+t12.2023.11.28_imagined_50words_eval,50words,No,D UW  | ,2,3
+t12.2023.11.28_imagined_50words_eval,50words,My family is very comfortable,AY  |   |  F AE M L  |  AE  |  AE T  |  N IY  |  HH V ER T  |  F ER L IY  |  L  | ,19,29
+t12.2023.11.28_imagined_50words_eval,50words,I am outside,OW  |  AE M  |  T  | ,5,11
+t12.2023.11.28_imagined_50words_eval,50words,I like my nurse,AY  |  L K  |  AY  |  AE M AY  |   |  HH AW R  | ,8,13
+t12.2023.11.28_imagined_50words_eval,50words,Bring my glasses here,L  |  L  |  AA R  |  G AE D  |  HH G IY S IY  |  HH IY R  | ,14,19
+t12.2023.11.28_imagined_50words_eval,50words,Yes,AE V  | ,3,4
+t12.2023.11.28_imagined_50words_eval,50words,That is very clean,L  |  IH T  |  HH IH T  |  IY  |  M IY AY  |  L D  | ,12,17
+t12.2023.11.28_imagined_50words_eval,50words,I need my glasses, |  N IY L  |  N T  |  M AY T  |  DH AY T  | ,11,16
+t12.2023.11.28_imagined_50words_eval,50words,Please bring my glasses here,Z  |  AE L  |  IH  |  M  |  F M ER T L  |  IY  |  IY R  | ,16,24
+t12.2023.11.28_imagined_50words_eval,50words,I am not okay,OW AY  |  HH AE  |   |  N AA T  |  D  |  T  |  HH OW R  | ,10,13
+t12.2023.11.28_imagined_50words_eval,50words,I am going outside,L  |  AE  |   |   |  N AA T  |  D  | ,10,16
+t12.2023.11.28_imagined_50words_eval,50words,My glasses are comfortable,UW  |  AE S  |  D UW  |  IY  |  HH OW R  |  AY  |  HH AH M P ER T L L  | ,18,24
+t12.2023.11.28_imagined_50words_eval,50words,I do not feel comfortable,AY  |  AY  |  N AA T  |  N AA T  |  N AA T  |  IH T  |  IY L  |  AH P F ER T AH L,17,24
+t12.2023.11.28_imagined_50words_eval,50words,Do not feel bad,D UW  |  N OW T  |  AA T  |  F EH L  |  M T  | ,7,15
+t12.2023.11.28_imagined_50words_eval,50words,My computer is clean, |  HH OW P  |  UW  |  UW  |  AE T  |  F AE IY  | ,13,20
+t12.2023.11.28_imagined_50words_eval,50words,I am thirsty, |  AY  |  HH AE V  |  DH T  |  T  | ,7,11
+t12.2023.11.28_imagined_50words_eval,50words,Are you tired?,AA R  |  D UW  |  UW  |  D T ER  | ,6,11
+t12.2023.11.28_imagined_50words_eval,50words,How do you like my music?,UW  |  UW  |  IY ER T  |   |  N AA T L  |  IH T  |  AH L K  |  L K  |  F M L  |  D  |  F ER T L K  | ,26,23
+t12.2023.11.28_imagined_50words_eval,50words,They are going outside,EY  |  AA R  |   |  N AY D  |  IH T  |  N T  |  D  | ,10,17
+t12.2023.11.28_imagined_50words_eval,50words,Please tell my family,N L S  |  AE T  |  IY L  |  N  |  N  |  W T AY  |  UW  |  AH M ER AH L IY  | ,16,19
+t12.2023.11.28_imagined_50words_eval,50words,They are coming here,L S  |  IY R  |  N  |  K AH M AH IH  |  IY T  |  AW R  | ,11,16
+t12.2023.11.28_imagined_50words_eval,50words,I am not hungry,OW AY  |  AE  |  T  |  AA T  |  K AH NG R IY  |   | ,7,16
+t12.2023.11.28_imagined_50words_eval,50words,You are not right,EH L  |  UW  |  AA  |  D  |  N AA T  |  EH R  | ,8,14
+t12.2023.11.28_imagined_50words_eval,50words,Are you going outside?,UW  |  OW L  |  D UW  |  AA R  |  N D  |  G R IY  |   | ,15,17
+t12.2023.11.28_imagined_50words_eval,50words,I am not going,AY  |  AE Z  |  AA  |  N AA T  |   |  HH G OW R  | ,7,14
+t12.2023.11.28_imagined_50words_eval,50words,I feel very hungry, |  UW  |  F IY L  |  AE D  |  AA R  |   |  AH R IY  | ,10,18
+t12.2023.11.28_imagined_50words_eval,50words,Here is my computer,HH IY  |  N AE V  |  N V  |  M R AY  |  F IY L  |  F AH L  |   | ,15,19
+t12.2023.11.28_imagined_50words_eval,50words,Where is it?,Y  |  UW  |  N AA T  |  HH V  | ,8,10
+t12.2023.11.28_imagined_50words_eval,50words,My family is outside, |   |  M AY L  |  AE S  |  AE  |  AE T  |   |  S B D  | ,13,19
+t12.2023.11.28_imagined_50words_eval,50words,My nurse is outside,OW L  |  T  |  N ER  |  IH T  |  IY D  |  IY D  |  T S D  |  T  | ,15,16
+t12.2023.11.28_imagined_50words_eval,50words,I feel very comfortable, |  AY  |  AY  |  HH V R  |  F M ER AH L IY  |   | ,14,22

@@ -1,0 +1,246 @@
+﻿schema_version: '1.0'
+verifier:
+  handle: xiaodongpo
+  name: hekun
+  date_completed: '2026-12-20'
+  repo_commit: 0d36660
+  git_branch: verify/xiaodongpo_4060laptop
+machine:
+  os: Windows-10-10.0.26300-SP0 + WSL2 Ubuntu 22.04.5 LTS
+  execution_mode: windows_plus_wsl2
+  cpu_model: Intel(R) Core(TM) i7-14650HX
+  cpu_cores_logical: 24
+  ram_gb: 15.7
+  gpu_model: NVIDIA GeForce RTX 4060 Laptop GPU
+  gpu_vram_gb: 8.0
+  gpu_driver: '621.14'
+  storage_type: NVMe SSD
+software:
+  conda_env: bci-repro
+  python: 3.11.18
+  pytorch: 2.11.0+cu128
+  cuda_runtime: '12.8'
+  tensorflow: 2.14.0
+  transformers: 5.22.1
+  kenlm_source: built_from_source_wsl
+  g5_lm_source: hf_G5_trie_bin
+studies:
+- study_id: 20210512_willett
+  status: completed
+  reproduction_tier: full_from_scratch
+  architecture_or_arm: unidirectional_char_seq_rnn_heldout_trials_real
+  seed: 313793
+  train_steps_or_epochs: 100000
+  n_eval_trials: 63
+  n_eval_days: 10
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: HuggingFaceTB/SmolLM2-1.7B
+    stage2b_dtype: bfloat16
+    stage2b_weights_mode: fixed_default
+  metrics:
+    stage1_greedy_metric_name: CER
+    stage1_greedy_pooled: 6.4581
+    stage1_greedy_equal_day_mean: 6.8726
+    stage1_greedy_equal_day_sd: 2.2889
+    stage2a_kenlm_pooled_wer: 7.132
+    stage2a_kenlm_equal_day_mean: 8.511
+    stage2a_kenlm_equal_day_sd: 5.7223
+    stage2b_llm_fixed_pooled_wer: 6.525
+    stage2b_llm_fixed_equal_day_mean: 8.1332
+    stage2b_llm_fixed_equal_day_sd: 6.3812
+    per_subgroup:
+      selftrain_real_100k_heldout_trials_10days:
+        raw_cer_pooled: 6.4581
+        kenlm_wer: 7.132
+        llm_fixed_wer: 6.525
+        online_5day_table2_pooled_wer: 6.0976
+        online_5day_table2_equal_day_mean_wer: 6.7418
+      released_kaldimat_heldout_trials_63:
+        raw_cer_pooled: 2.78
+        kenlm_wer: 3.6419
+        llm_fixed_wer: 2.7314
+        online_5day_table2_pooled_wer: 2.1341
+        online_5day_table2_equal_day_mean_wer: 2.4521
+      released_kaldimat_heldout_blocks_228:
+        raw_cer_pooled: 5.32
+        kenlm_wer: 2.2456
+        llm_fixed_wer: 2.1998
+  resources:
+    stage1_train_wall_min: 245.67
+    stage1_infer_wall_min: 3.0
+    stage1_peak_vram_gb: 2.1
+    stage1_peak_ram_gb: 8.2
+    stage2a_kenlm_wall_min: 0.03
+    stage2a_peak_ram_gb: 1.76
+    stage2b_llm_wall_min: 0.72
+    stage2b_peak_vram_gb: 3.64
+  committed_artifacts:
+  - 20210512_willett/eval_from_errcounts_ours.csv
+  - 20210512_willett/final.tsv
+  - 20210512_willett/logs/00a_wsl2_resource_check.log
+  - 20210512_willett/logs/00b_wsl2_apt_install.log
+  - 20210512_willett/logs/00c_wsl2_miniconda_bci_repro.log
+  - 20210512_willett/logs/01_kenlm_and_models_setup.log
+  - 20210512_willett/logs/01b_smollm2_download.log
+  - 20210512_willett/logs/02_extract_and_sanity_check.log
+  - 20210512_willett/logs/03a_released_kenlm5_and_smoke.log
+  - 20210512_willett/logs/03b_released_smollm2_and_smoke500.log
+  - 20210512_willett/logs/04_train_heldout_trials_100k.log
+  - 20210512_willett/logs/05_06_selftrain_infer_decode_rescore.log
+  - 20210512_willett/logs/07_export_validate_and_summary.log
+  - 20210512_willett/nbest.tsv
+  - 20210512_willett/released_blocks/final.tsv
+  - 20210512_willett/released_blocks/smollm2_fixed_a05.tsv
+  - 20210512_willett/released_blocks/smollm2_fixed_a05.upperhyp.tsv
+  - 20210512_willett/released_blocks/summary.json
+  - 20210512_willett/released_blocks/trials.csv
+  - 20210512_willett/released_trials/final.tsv
+  - 20210512_willett/released_trials/smollm2_fixed_a05.tsv
+  - 20210512_willett/released_trials/smollm2_fixed_a05.upperhyp.tsv
+  - 20210512_willett/released_trials/summary.json
+  - 20210512_willett/released_trials/trials.csv
+  - 20210512_willett/smollm2_fixed_a05.tsv
+  - 20210512_willett/smollm2_fixed_a05.upperhyp.tsv
+  - 20210512_willett/summary.json
+  - 20210512_willett/trials.csv
+  deviations_and_issues:
+  - 'Reproduced inside WSL2 Ubuntu 22.04 on a 16 GB RAM + RTX 4060 Laptop 8 GB Windows
+    laptop strictly following 16GB-RAM-6GB-VRAM-WINDOWS-LAPTOP.md (.wslconfig: memory=10GB,
+    swap=4GB, processors=12; 1.75 GB bit-packed trie G5.trie.bin; HuggingFaceTB/SmolLM2-1.7B
+    BF16 batch=8).'
+  - 'Skipped optional Step 3 52 GB synthetic cache per laptop guide 9.2 GB disk budget
+    and trained 100,000 batches on real HeldOutTrials data from scratch (4h 05m 40s,
+    raw CER 6.46% -> 1.75 GB KenLM5 7.13% WER -> SmolLM2-1.7B 6.53% WER / 6.10% 5-online-day
+    WER), alongside verifying authors released KaldiMatrices (HeldOutTrials: 3.64% ->
+    2.73% WER matching OPT-6.7B 2.73%, 5-online-day 2.45 +/- 1.73%; HeldOutBlocks:
+    2.25% -> 2.20% WER) and Step 7 HDF5 session export (102/102 trials PASS).'
+  - 'Untracked zero-touch runtime wrappers were used to avoid modifying tracked files
+    under studies/: (1) torch_port/train.py retains all 10 float64 cubes (~11 GB) plus
+    fancy-indexed float64 copies (~11 GB, ~23.5 GB peak) and OOMs inside 10GB+4GB WSL2;
+    converting per-session splits to float32 on load reduced peak RSS to 8.20 GB with
+    0 swaps; (2) torch_port/infer.py and step6_make_kaldimat.py hardcode a Windows
+    backslash in r"open_source_code_for_reference\handwritingBCI", worked around on
+    WSL2 via PYTHONPATH.'
+- study_id: 20250821_kunz
+  status: completed
+  reproduction_tier: full_from_scratch
+  architecture_or_arm: t12_t15_t16_mixed_5layer_gru_10k
+  seed: 10
+  train_steps_or_epochs: 10000
+  n_eval_trials: 290
+  n_eval_days: 6
+  decoding_stack:
+    stage2a_lm: kenlm_5gram_G5.trie.bin
+    stage2b_llm: HuggingFaceTB/SmolLM2-1.7B
+    stage2b_dtype: bfloat16
+    stage2b_weights_mode: val_selected_and_readme_compared
+  metrics:
+    stage1_greedy_metric_name: PER
+    stage1_greedy_pooled: 64.2187
+    stage1_greedy_equal_day_mean: 63.1012
+    stage1_greedy_equal_day_sd: 7.643
+    stage2a_kenlm_pooled_wer: 81.454
+    stage2a_kenlm_equal_day_mean: 81.4102
+    stage2a_kenlm_equal_day_sd: 19.6318
+    stage2b_llm_fixed_pooled_wer: 80.4896
+    stage2b_llm_fixed_equal_day_mean: 80.753
+    stage2b_llm_fixed_equal_day_sd: 19.2229
+    per_subgroup:
+      t12_mixed_100trials_50w:
+        greedy_per: 65.9232
+        kenlm_wer: 83.2924
+        smollm2_selected_wer: 81.3268
+        smollm2_readme_weights_wer: 82.3096
+      t15_mixed_105trials_all3days:
+        greedy_per: 65.4655
+        kenlm_wer: 85.5019
+        smollm2_selected_wer: 83.4572
+        smollm2_readme_weights_wer: 83.829
+        table2_125k_2day_equal_day_mean_wer: 94.7963
+        table2_125k_2day_pooled_wer: 93.4097
+      t16_mixed_85trials_all2days:
+        greedy_per: 60.9027
+        kenlm_wer: 74.1935
+        smollm2_selected_wer: 75.6824
+        smollm2_readme_weights_wer: 75.6824
+        table2_125k_1day_wer: 97.1963
+  resources:
+    stage1_train_wall_min: 395.47
+    stage1_infer_wall_min: 0.53
+    stage1_peak_vram_gb: 4.8
+    stage1_peak_ram_gb: 2.19
+    stage2a_kenlm_wall_min: 0.81
+    stage2a_peak_ram_gb: 1.72
+    stage2b_llm_wall_min: 1.45
+    stage2b_peak_vram_gb: 3.41
+  committed_artifacts:
+  - 20250821_kunz/logs/02_03_extract_and_prepare_hdf5.log
+  - 20250821_kunz/logs/04_train_t12_t15_t16_mixed_10k.log
+  - 20250821_kunz/logs/04b_train_t15_t16_mixed_10k_accum4.log
+  - 20250821_kunz/logs/05_06a_eval_infer_kenlm5.log
+  - 20250821_kunz/logs/06b_07_smollm2_rescore_and_export.log
+  - 20250821_kunz/t12/final.tsv
+  - 20250821_kunz/t12/smollm2_readme_weights.tsv
+  - 20250821_kunz/t12/smollm2_readme_weights.upperhyp.tsv
+  - 20250821_kunz/t12/smollm2_selected.tsv
+  - 20250821_kunz/t12/smollm2_selected.upperhyp.tsv
+  - 20250821_kunz/t12/summary.json
+  - 20250821_kunz/t12/trials.csv
+  - 20250821_kunz/t12/val_greedy_per_trial.csv
+  - 20250821_kunz/t15/final.tsv
+  - 20250821_kunz/t15/smollm2_readme_weights.tsv
+  - 20250821_kunz/t15/smollm2_readme_weights.upperhyp.tsv
+  - 20250821_kunz/t15/smollm2_selected.tsv
+  - 20250821_kunz/t15/smollm2_selected.upperhyp.tsv
+  - 20250821_kunz/t15/summary.json
+  - 20250821_kunz/t15/trials.csv
+  - 20250821_kunz/t15/val_greedy_per_trial.csv
+  - 20250821_kunz/t16/final.tsv
+  - 20250821_kunz/t16/smollm2_readme_weights.tsv
+  - 20250821_kunz/t16/smollm2_readme_weights.upperhyp.tsv
+  - 20250821_kunz/t16/smollm2_selected.tsv
+  - 20250821_kunz/t16/smollm2_selected.upperhyp.tsv
+  - 20250821_kunz/t16/summary.json
+  - 20250821_kunz/t16/trials.csv
+  - 20250821_kunz/t16/val_greedy_per_trial.csv
+  deviations_and_issues:
+  - 'Completed full Steps 2-7 across all 3 participants (T12: 100 trials, T15: 105
+    trials, T16: 85 trials; total 290 trials across 6 eval sessions) in WSL2 Ubuntu
+    22.04 + RTX 4060 Laptop 8 GB, including Step 7 HDF5 session export and 200/200
+    trial validation PASS.'
+  - 'Following 16GB-RAM-6GB-VRAM-WINDOWS-LAPTOP.md §7, T15 and T16 (which include long
+    125k-word sentences that overflow 8 GB laptop VRAM into WDDM shared memory at
+    batch_size=64, ~20.8s/step) were trained for 10,000 full-batch-equivalent optimizer
+    steps using BrainToTextDecoder_Trainer native gradient accumulation (micro_batch=16
+    x accum=4 = 64, restoring ~0.10-0.24s GPU step time and 0 swaps).'
+  - 'Following 16GB-RAM-6GB-VRAM-WINDOWS-LAPTOP.md §5.2, prepended "\n" (token id
+    198) to candidate strings when calling opt_rescore.py with SmolLM2-1.7B because
+    SmolLM2 GPT2TokenizerFast has add_bos_token=False and empty 1st-pass candidates
+    ("") otherwise encode to 0-length tensors [B, 0] in LlamaAttention.forward().'
+readme_feedback:
+  followed_doc: 16GB-RAM-6GB-VRAM-WINDOWS-LAPTOP.md + studies/20210512_willett/README.md + studies/20250821_kunz/README.md
+  clarity_rating_1_to_5: 5
+  issues_found:
+  - 'studies/20210512_willett/code/torch_port/train.py holds both the 10-session float64
+    cubes (~11 GB) and fancy-indexed float64 copies (~11 GB) simultaneously (~23.5
+    GB RSS), causing Linux OOM inside the documented .wslconfig (memory=10GB, swap=4GB).'
+  - 'studies/20210512_willett/code/torch_port/infer.py (line 29) and step6_make_kaldimat.py
+    (line 27) use a hardcoded Windows backslash r"open_source_code_for_reference\handwritingBCI",
+    requiring PYTHONPATH when running inside WSL2 Linux.'
+  - 'studies/20250821_kunz/code/train_kunz.py does not expose gradient_accumulation_steps
+    (unlike train_btot25.py), so default batch_size=64 overflows 6-8 GB laptop VRAM
+    into WDDM shared memory on T15/T16 long 125k-word trials.'
+  - 'shared/tools/opt_rescore.py crashes with RuntimeError ([B, 0, -1, 64] reshape)
+    on SmolLM2-1.7B when nbest.tsv contains empty candidates ("") because SmolLM2
+    tokenizer does not add a BOS token unless a prefix such as "\n" is prepended.'
+  - 'nltk==3.10.4 pathsec.urlopen blocks 198.18.0.0/15 Fake-IP addresses commonly
+    used by Windows TUN proxies during python -m nltk.downloader; curl zip extraction
+    into ~/nltk_data works reliably.'
+  suggestions:
+  - 'Cast per-session train/val slices to float32 and delete the temporary float64
+    cubes inside Willett 2021 torch_port/train.py, and replace backslashes with forward
+    slashes in infer.py and step6_make_kaldimat.py.'
+  - 'Expose an optional accum argument in Kunz 2025 train_kunz.py (mirroring Card
+    2024 train_btot25.py) and add an optional --prefix "\n" (or non-empty guard) in
+    shared/tools/opt_rescore.py for BOS-less tokenizers like SmolLM2-1.7B.'
